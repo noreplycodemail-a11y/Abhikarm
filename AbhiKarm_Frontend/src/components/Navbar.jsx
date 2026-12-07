@@ -1,0 +1,148 @@
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { STUDIO_INFO } from '../data/studioData';
+import { smoothScrollTo } from '../utils/scroll';
+
+const NAV_ITEMS = [
+  { label: 'Studio', href: '#studio' },
+  { label: 'Disciplines', href: '#disciplines' },
+  { label: 'Work', href: '#work' },
+  { label: 'Process', href: '#process' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Blogs', href: '#blog' },
+];
+
+export default function Navbar({ onOpenContact }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleLinkClick = (e, href) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    smoothScrollTo(href);
+  };
+
+  return (
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? 'bg-[#F7F6F2]/96 backdrop-blur-sm border-b border-[#E2DFD7] text-[#0B0F17] shadow-xs'
+            : 'bg-gradient-to-b from-black/30 via-black/10 to-transparent text-white'
+        }`}
+      >
+        <div className="mx-auto flex h-20 max-w-[1380px] items-center justify-between px-5 md:px-10">
+          <a
+            href="#hero"
+            onClick={(e) => handleLinkClick(e, '#hero')}
+            className="flex items-center gap-3 focus:outline-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+          >
+            <img
+              src={scrolled ? STUDIO_INFO.logoDark : STUDIO_INFO.logoLight}
+              alt="Abhikarm Architects"
+              className="h-9 md:h-10 w-auto object-contain transition-opacity duration-300"
+            />
+          </a>
+
+          {/* Nav Links: Sleek frosted glass pill over hero, clean flat links when scrolled */}
+          <nav
+            className={`hidden md:flex items-center gap-7 transition-all duration-500 ${
+              scrolled
+                ? ''
+                : 'rounded-full border border-white/20 bg-[#0B0F17]/55 px-7 py-2.5 backdrop-blur-md shadow-lg'
+            }`}
+          >
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
+                className={`hover-line text-[12px] font-medium tracking-[0.1em] uppercase transition-colors ${
+                  scrolled ? 'text-[#0B0F17] hover:text-[#8E6234]' : 'text-white/95 hover:text-[#F0CFA4]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className={`hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12px] font-mono tracking-[0.12em] uppercase transition-all duration-300 cursor-pointer shadow-md ${
+                scrolled
+                  ? 'bg-[#0B0F17] text-white hover:bg-[#B4834E]'
+                  : 'bg-white text-[#0B0F17] hover:bg-[#B4834E] hover:text-white'
+              }`}
+            >
+              <span>Contact</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Toggle Menu"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className={`md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+                scrolled
+                  ? 'border-[#0B0F17]/25 text-[#0B0F17]'
+                  : 'border-white/30 bg-[#0B0F17]/50 text-white backdrop-blur-md'
+              }`}
+            >
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0B0F17] text-[#F7F6F2] px-6 pt-28 pb-10 md:hidden"
+          >
+            <div className="flex flex-col divide-y divide-white/10">
+              {NAV_ITEMS.map((item, idx) => (
+                <motion.a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleLinkClick(e, item.href)}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: idx * 0.05 }}
+                  className="flex items-baseline justify-between py-5 font-display text-3xl"
+                >
+                  <span>{item.label}</span>
+                  <span className="font-mono text-xs text-[#B4834E]">0{idx + 1}</span>
+                </motion.a>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenContact();
+              }}
+              className="w-full rounded-full bg-[#B4834E] py-4 font-mono text-xs tracking-[0.16em] uppercase text-white"
+            >
+              Start a Conversation
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

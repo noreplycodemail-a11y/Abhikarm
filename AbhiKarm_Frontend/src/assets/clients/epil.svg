@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" fill="none">
+  <rect x="44" y="12" width="92" height="76" rx="14" fill="#0F4C81"/>
+  <path d="M62 72l28-46 28 46H62z" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" fill="none"/>
+  <path d="M73 56h34" stroke="#E6C59C" stroke-width="3.6" stroke-linecap="round"/>
+  <text x="90" y="70" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">EPI</text>
+</svg>
