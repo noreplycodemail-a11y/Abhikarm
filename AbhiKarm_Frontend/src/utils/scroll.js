@@ -8,7 +8,7 @@ function getTrueDocumentTop(target) {
     let top = main.getBoundingClientRect().top + window.scrollY;
     for (const child of main.children) {
       if (child === layer) break;
-      top += child.getBoundingClientRect().height;
+      top += child.offsetHeight;
     }
     if (el !== layer) {
       top += el.getBoundingClientRect().top - layer.getBoundingClientRect().top;

@@ -21,10 +21,8 @@ import gal4 from '../assets/media/gal-4.jpg';
 import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.jpg';
 import aabhaResidenceExterior from '../assets/pdf-projects/aabha-residence-exterior.jpg';
 import townhouseArchedFacade from '../assets/pdf-projects/townhouse-arched-facade.jpg';
-import ayodhyaGuesthouseArches from '../assets/pdf-projects/ayodhya-guesthouse-arches.jpg';
 import dhanachuliHillResort from '../assets/pdf-projects/dhanachuli-hill-resort.jpg';
 import gomtiCommercialComplex from '../assets/pdf-projects/gomti-commercial-complex.jpg';
-import modelTehsilCampus from '../assets/pdf-projects/model-tehsil-campus.jpg';
 import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.jpg';
 import civicComplex from '../assets/portfolio/civic-complex.jpg';
 import corporateHub from '../assets/portfolio/corporate-hub.jpg';
@@ -254,34 +252,34 @@ export const FEATURED_PROJECTS = [
       'Dressed Himalayan stone retaining wings and cantilevered glazed administrative pavilions stepped cleanly into mountain slopes.',
     deliverables: ['Campus Architecture', 'Structural Coordination', 'Green Design'],
   },
-  {
-    id: 'guest-houses',
-    index: '11 / CIVIC GUEST HOUSES',
-    title: 'Guest Houses & Pavilions',
-    verticalTag: 'GUEST HOUSES',
-    location: 'Ayodhya, Uttar Pradesh',
-    category: 'Hospitality',
-    area: '14,200 sq.ft',
-    year: 'Completed',
-    image: ayodhyaGuesthouseArches,
-    summary:
-      'Warm sandstone arched verandahs and patterned jali balustrades blending regional heritage proportions with modern guest comfort.',
-    deliverables: ['Heritage Architecture', 'Interior Planning', 'Turnkey PMC'],
-  },
-  {
-    id: 'townships-campuses',
-    index: '12 / TOWNSHIPS & ATRIUMS',
-    title: 'Township & Atrium Planning',
-    verticalTag: 'MASTER PLANS',
-    location: 'Sitapur & Lucknow Region',
-    category: 'Architecture',
-    area: '1,20,000 sq.ft',
-    year: 'Completed',
-    image: modelTehsilCampus,
-    summary:
-      'Large-scale campus zoning, central green quadrangles, and structured circulation networks integrating public and administrative buildings.',
-    deliverables: ['Urban Master Planning', 'Campus Zoning', 'Execution PMC'],
-  },
+  // {
+  //   id: 'guest-houses',
+  //   index: '11 / CIVIC GUEST HOUSES',
+  //   title: 'Guest Houses & Pavilions',
+  //   verticalTag: 'GUEST HOUSES',
+  //   location: 'Ayodhya, Uttar Pradesh',
+  //   category: 'Hospitality',
+  //   area: '14,200 sq.ft',
+  //   year: 'Completed',
+  //   image: ayodhyaGuesthouseArches,
+  //   summary:
+  //     'Warm sandstone arched verandahs and patterned jali balustrades blending regional heritage proportions with modern guest comfort.',
+  //   deliverables: ['Heritage Architecture', 'Interior Planning', 'Turnkey PMC'],
+  // },
+  // {
+  //   id: 'townships-campuses',
+  //   index: '12 / TOWNSHIPS & ATRIUMS',
+  //   title: 'Township & Atrium Planning',
+  //   verticalTag: 'MASTER PLANS',
+  //   location: 'Sitapur & Lucknow Region',
+  //   category: 'Architecture',
+  //   area: '1,20,000 sq.ft',
+  //   year: 'Completed',
+  //   image: modelTehsilCampus,
+  //   summary:
+  //     'Large-scale campus zoning, central green quadrangles, and structured circulation networks integrating public and administrative buildings.',
+  //   deliverables: ['Urban Master Planning', 'Campus Zoning', 'Execution PMC'],
+  // },
 ];
 
 export const GALLERY_STRIP = [

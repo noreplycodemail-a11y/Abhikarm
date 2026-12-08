@@ -48,7 +48,7 @@ export default function Navbar({ onOpenContact }) {
             <img
               src={scrolled ? STUDIO_INFO.logoDark : STUDIO_INFO.logoLight}
               alt="Abhikarm Architects"
-              className="h-9 md:h-10 w-auto object-contain transition-opacity duration-300"
+              className="h-16 md:h-18 w-auto object-contain transition-opacity duration-300"
             />
           </a>
 

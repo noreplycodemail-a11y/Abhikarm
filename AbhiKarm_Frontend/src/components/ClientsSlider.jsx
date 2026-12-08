@@ -5,7 +5,7 @@ function ClientCard({ client }) {
   return (
     <div
       title={client.name}
-      className="group flex h-24 w-[156px] shrink-0 items-center justify-center rounded-xl border border-[#E2DFD7] bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#B4834E]/70 hover:shadow-md md:h-28 md:w-[176px]"
+      className="group flex h-24 w-[156px] shrink-0 items-center justify-center border border-[#E2DFD7] bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:border-[#B4834E]/70 hover:shadow-md md:h-28 md:w-[176px]"
     >
       <img
         src={client.logo}

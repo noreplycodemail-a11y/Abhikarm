@@ -54,7 +54,7 @@ export default function BlogSection({ onModalToggle }) {
               transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setActivePost(post)}
               data-cursor="READ"
-              className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_8px_30px_rgba(11,15,23,0.04)] transition-all duration-400 hover:-translate-y-1.5 hover:shadow-[0_20px_48px_rgba(11,15,23,0.09)] cursor-pointer"
+              className="group flex flex-col overflow-hidden border border-[#E2DFD7] bg-white shadow-[0_8px_30px_rgba(11,15,23,0.04)] transition-all duration-400 hover:-translate-y-1.5 hover:border-[#B4834E]/60 hover:shadow-[0_20px_48px_rgba(11,15,23,0.09)] cursor-pointer"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E8E5DC]">
                 <img
@@ -64,7 +64,7 @@ export default function BlogSection({ onModalToggle }) {
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <span className="absolute top-4 right-4 rounded-full bg-[#0B0F17]/65 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                <span className="absolute top-4 right-4 bg-[#0B0F17]/75 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
                   {post.readTime}
                 </span>
               </div>

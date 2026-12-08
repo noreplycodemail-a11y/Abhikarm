@@ -55,7 +55,7 @@ export default function Footer({ onOpenContact }) {
           />
         </div>
 
-        {/* Directional gradient scrim keeping left text crisp while showcasing the warm glowing pavilion */}
+        {/* Directional gradient scrim */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#070A10]/75 via-[#070A10]/30 to-[#070A10]/40" />
 
         {/* Expanded vertical height */}
@@ -116,15 +116,20 @@ export default function Footer({ onOpenContact }) {
             </button>
           </div>
 
-          {/* Column 2: Large Logo Center */}
-          <div className="flex flex-col items-center justify-center border-b border-gray-200 p-8 md:border-b-0 md:border-r lg:p-12">
-            <img
-              src={STUDIO_INFO.logoLight}
-              alt="Abhikarm Logo"
-              className="h-14 w-auto object-contain brightness-0 md:h-20"
-            />
-            <p className="mt-4 text-center font-grotesk text-sm tracking-widest text-gray-500 uppercase">
-              architects
+          {/* Column 2: Large Logo Center (Fixed Visibility) */}
+          <div className="flex flex-col items-center justify-center border-b border-gray-200 p-8 md:border-b-0 md:border-r lg:p-12 bg-white">
+            {/* Increased padding & set rounded-xl to show white text clearly */}
+            <div className="rounded-xl bg-[#0B0F17] px-8 py-5 md:px-10 md:py-6 shadow-xl transition-transform duration-300 hover:scale-105">
+              <img
+                src={STUDIO_INFO.logoLight}
+                alt="Abhikarm Logo"
+                // Logo height kept responsive so text inside image scales clearly
+                className="h-12 w-auto object-contain md:h-16"
+              />
+            </div>
+
+            <p className="mt-6 text-center font-grotesk text-sm font-medium tracking-[0.2em] text-gray-800 uppercase">
+              Architects
             </p>
           </div>
 
@@ -207,18 +212,19 @@ export default function Footer({ onOpenContact }) {
             </SocialIcon>
           </div>
 
-          {/* Right: Developer Credit */}
+          {/* Right: Developer Credit (Logo Increased) */}
           <a
             href="https://codecrafter.co.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 font-mono text-[10px] tracking-wider text-gray-500 uppercase transition-colors hover:text-[#0B0F17]"
+            className="group flex items-center gap-3 font-mono text-[10px] tracking-wider text-gray-500 uppercase transition-colors hover:text-[#0B0F17]"
           >
             <span>Designed & Developed By</span>
             <img
               src={STUDIO_INFO.codeCrafterLogo}
               alt="CodeCrafter"
-              className="h-5 w-auto object-contain brightness-0 opacity-60 transition-opacity group-hover:opacity-100"
+              // Increased height from h-5 to h-8
+              className="h-8 w-auto object-contain brightness-0 opacity-60 transition-opacity group-hover:opacity-100"
             />
           </a>
         </div>

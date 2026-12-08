@@ -17,6 +17,7 @@ import ProcessSection from './components/ProcessSection';
 import ClientsSlider from './components/ClientsSlider';
 import BlogSection from './components/BlogSection';
 import Footer from './components/Footer';
+import StickyCurtain from './components/StickyCurtain';
 import ScrollToTop from './components/ScrollToTop';
 import ProjectDrawer from './components/ProjectDrawer';
 import ContactModal from './components/ContactModal';
@@ -88,19 +89,31 @@ export default function App() {
       <Navbar onOpenContact={() => setContactOpen(true)} />
 
       <main>
-        <Hero ready={ready} />
-        <div className="relative z-20 bg-[#F7F6F2]">
+        <Hero ready={ready} onOpenContact={() => setContactOpen(true)} />
+        <StickyCurtain zIndex={2}>
           <StudioStatement />
+        </StickyCurtain>
+        <StickyCurtain zIndex={3}>
           <DisciplinesIndex />
-          <OurProcessSection />
+        </StickyCurtain>
+        <StickyCurtain zIndex={4}>
           <ProjectsShowcase onSelectProject={setSelectedProject} />
-          {/* <GalleryStrip />
-          <ProjectsSection onModalToggle={setPortfolioModalOpen} /> */}
-          <ProcessSection />
+        </StickyCurtain>
+        {/* <GalleryStrip />
+        <ProjectsSection onModalToggle={setPortfolioModalOpen} /> */}
+        <StickyCurtain zIndex={5}>
+          <OurProcessSection />
+        </StickyCurtain>
+        {/* <ProcessSection /> */}
+        <StickyCurtain zIndex={6}>
           <ClientsSlider />
+        </StickyCurtain>
+        <StickyCurtain zIndex={7}>
           <BlogSection onModalToggle={setBlogModalOpen} />
+        </StickyCurtain>
+        <StickyCurtain zIndex={8} isLast>
           <Footer onOpenContact={() => setContactOpen(true)} />
-        </div>
+        </StickyCurtain>
       </main>
 
       <ScrollToTop />
