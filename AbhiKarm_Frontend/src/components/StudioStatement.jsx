@@ -34,7 +34,10 @@ function AnimatedNumber({ target, suffix }) {
 
 export default function StudioStatement() {
   return (
-    <section id="studio" className="bg-white text-[#0B0F17]">
+    <section
+      id="studio"
+      className="bg-white text-[#0B0F17] shadow-[0_-24px_60px_rgba(7,10,16,0.22)]"
+    >
       <div className="mx-auto max-w-[1380px] px-5 py-20 md:px-10 md:py-28">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -49,7 +52,7 @@ export default function StudioStatement() {
 
           <h2 className="max-w-4xl font-display text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.16] tracking-[-0.018em] text-[#0B0F17]">
             Abhikarm designs{' '}
-            <span className="italic text-[#8E6234]">residences, workspaces, and landmarks</span>{' '}
+            <span className=" text-[#8E6234]">residences, workspaces, and landmarks</span>{' '}
             rooted in sustainability, precision engineering, and timeless form.
           </h2>
         </motion.div>

@@ -21,6 +21,15 @@ import gal4 from '../assets/media/gal-4.jpg';
 import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.jpg';
 import aabhaResidenceExterior from '../assets/pdf-projects/aabha-residence-exterior.jpg';
 import townhouseArchedFacade from '../assets/pdf-projects/townhouse-arched-facade.jpg';
+import ayodhyaGuesthouseArches from '../assets/pdf-projects/ayodhya-guesthouse-arches.jpg';
+import dhanachuliHillResort from '../assets/pdf-projects/dhanachuli-hill-resort.jpg';
+import gomtiCommercialComplex from '../assets/pdf-projects/gomti-commercial-complex.jpg';
+import modelTehsilCampus from '../assets/pdf-projects/model-tehsil-campus.jpg';
+import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.jpg';
+import civicComplex from '../assets/portfolio/civic-complex.jpg';
+import corporateHub from '../assets/portfolio/corporate-hub.jpg';
+import infraHq from '../assets/portfolio/infra-hq.jpg';
+import executiveSuite from '../assets/portfolio/executive-suite.jpg';
 
 export const STUDIO_INFO = {
   name: 'ABHIKARM',
@@ -106,52 +115,172 @@ export const DISCIPLINES = [
 
 export const FEATURED_PROJECTS = [
   {
-    id: 'gomti-commercial-pavilion',
-    index: '01 / COMMERCIAL & HOSPITALITY',
-    title: 'Twilight Reflection Pavilion',
-    location: 'Gomti Nagar, Lucknow',
-    category: 'Commercial',
-    area: '32,500 sq.ft',
-    year: 'Completed',
-    image: gal3,
-    summary: 'Cantilevered teak soffits and floor-to-ceiling black steel glazing anchored beside an illuminated reflecting pool courtyard.',
-    deliverables: ['Architectural Design', 'Facade Engineering', 'Turnkey PMC'],
-  },
-  {
-    id: 'dhanachuli-timber-retreat',
-    index: '02 / HOSPITALITY & HILLS',
-    title: 'Timber Verandah Hill Retreat',
-    location: 'Dhanachuli, Nainital (U.K.)',
-    category: 'Hospitality',
-    area: '18,500 sq.ft',
-    year: 'Completed',
-    image: gal1,
-    summary: 'Exposed deodar timber colonnades, stepped hardwood decks, and deep mountain eaves shaped for shaded hillside dining.',
-    deliverables: ['Site Planning', 'Timber Joinery', 'Landscape'],
-  },
-  {
-    id: 'aabha-residence-lucknow',
-    index: '03 / BESPOKE RESIDENCE',
-    title: 'Terracotta & Timber Louver Residence',
+    id: 'residential-villas',
+    index: '01 / BESPOKE RESIDENCES',
+    title: 'Bespoke Residences',
+    verticalTag: 'RESIDENTIAL',
     location: 'Gomti Nagar, Lucknow',
     category: 'Residential',
     area: '6,400 sq.ft',
     year: 'Completed',
     image: aabhaResidenceExterior,
-    summary: 'Actual Lucknow residence uniting warm terracotta cladding, vertical timber privacy screens, glass balconies, and a trellis pergola.',
-    deliverables: ['Architecture', 'Bespoke Interiors', 'Vastu Planning'],
+    summary:
+      'Custom private residences uniting warm terracotta cladding, vertical timber privacy screens, glass balconies, and daylight courtyards.',
+    deliverables: ['Architectural Design', 'Bespoke Interiors', 'Vastu Planning'],
   },
   {
-    id: 'surya-timber-lounge',
-    index: '04 / BOUTIQUE INTERIORS',
-    title: 'Sculpted Timber Hospitality Lounge',
+    id: 'corporate-banking',
+    index: '02 / CORPORATE & BANKING',
+    title: 'Corporate & Banking Hubs',
+    verticalTag: 'COMMERCIAL',
+    location: 'Hazratganj & Gomti Nagar, Lucknow',
+    category: 'Commercial',
+    area: '42,000 sq.ft',
+    year: 'Completed',
+    image: corporateHub,
+    summary:
+      'Vertical sandstone fins paired with double-height warm glazed podiums and landscaped plazas for modern corporate campuses.',
+    deliverables: ['Architecture', 'Turnkey Interiors', 'MEP Engineering'],
+  },
+  {
+    id: 'group-housing',
+    index: '03 / GROUP HOUSING',
+    title: 'Group Housing Towers',
+    verticalTag: 'HOUSING',
+    location: 'Gomti Nagar Ext., Lucknow',
+    category: 'Residential',
+    area: '2,40,000 sq.ft',
+    year: 'Completed',
+    image: hestiaHousingExt,
+    summary:
+      'Symmetric multi-tower residential developments planned for cross-ventilation, solar orientation, and landscaped central greens.',
+    deliverables: ['Master Planning', 'Tower Architecture', 'Landscape'],
+  },
+  {
+    id: 'civic-cultural',
+    index: '04 / CIVIC & CULTURAL',
+    title: 'Civic & Institutional',
+    verticalTag: 'INSTITUTIONAL',
+    location: 'Lucknow & Kanpur, UP',
+    category: 'Architecture',
+    area: '65,000 sq.ft',
+    year: 'Completed',
+    image: civicComplex,
+    summary:
+      'Red sandstone colonnades, overhead steel pergola trellises, and perimeter reflection basins engineered for sunlit public gatherings.',
+    deliverables: ['Master Planning', 'Sandstone Facade', 'Water Court'],
+  },
+  {
+    id: 'hill-resorts',
+    index: '05 / HILL HOSPITALITY',
+    title: 'Hill Resorts & Retreats',
+    verticalTag: 'HOSPITALITY',
+    location: 'Dhanachuli, Nainital (U.K.)',
+    category: 'Hospitality',
+    area: '24,000 sq.ft',
+    year: 'Completed',
+    image: dhanachuliHillResort,
+    summary:
+      'Stepped stone masonry, pitched hill eaves, and timber balconies tailored to rugged Himalayan terrain and panoramic valley views.',
+    deliverables: ['Hill Architecture', 'Site Grading', 'Timber Joinery'],
+  },
+  {
+    id: 'boutique-hotels',
+    index: '06 / BOUTIQUE HOTELS',
+    title: 'Boutique Hotels & Suites',
+    verticalTag: 'HERITAGE',
+    location: 'Husainganj, Lucknow',
+    category: 'Hospitality',
+    area: '18,500 sq.ft',
+    year: 'Completed',
+    image: townhouseArchedFacade,
+    summary:
+      'Classical arched urban hotel facades reimagined with tall glazed entry portals and warm hospitality interiors.',
+    deliverables: ['Facade Design', 'Hospitality Interiors', 'Lighting'],
+  },
+  {
+    id: 'commercial-retail',
+    index: '07 / RETAIL & OFFICES',
+    title: 'Commercial & Retail Hubs',
+    verticalTag: 'MIXED-USE',
+    location: 'Vibhuti Khand, Lucknow',
+    category: 'Commercial',
+    area: '36,000 sq.ft',
+    year: 'Completed',
+    image: gomtiCommercialComplex,
+    summary:
+      'Cantilevered timber soffits, angled metal screening, and high-visibility glazed retail podiums engineered for urban footfall.',
+    deliverables: ['Commercial Architecture', 'Facade Screening', 'PMC'],
+  },
+  {
+    id: 'executive-interiors',
+    index: '08 / EXECUTIVE INTERIORS',
+    title: 'Corporate & Lounge Interiors',
+    verticalTag: 'INTERIORS',
     location: 'Kanpur, Uttar Pradesh',
     category: 'Interiors',
-    area: '8,200 sq.ft',
+    area: '12,000 sq.ft',
     year: 'Completed',
-    image: studio3,
-    summary: 'Curved layered oak ceiling planes, warm travertine floors, and sun-drenched lounge alcoves crafted for calm acoustic flow.',
+    image: executiveSuite,
+    summary:
+      'Fluted walnut wall paneling, honed stone surfaces, concealed perimeter ceiling coves, and acoustic workspace planning.',
     deliverables: ['Interior Architecture', 'Lighting Design', 'Custom Joinery'],
+  },
+  {
+    id: 'vastu-climate-villas',
+    index: '09 / VASTU & CLIMATE',
+    title: 'Jaali & Vastu Homes',
+    verticalTag: 'VASTU DESIGN',
+    location: 'Sushant Golf City, Lucknow',
+    category: 'Residential',
+    area: '5,800 sq.ft',
+    year: 'Completed',
+    image: sushantJaaliVilla,
+    summary:
+      'Perforated architectural jaali screens, planted terrace gardens, and Vastu-calibrated plans for natural daylight and privacy.',
+    deliverables: ['Vastu Planning', 'Climate Facades', 'Terrace Landscape'],
+  },
+  {
+    id: 'public-infrastructure',
+    index: '10 / HILL INFRASTRUCTURE',
+    title: 'Public & Hill Campuses',
+    verticalTag: 'INFRASTRUCTURE',
+    location: 'Dehradun & Nainital, U.K.',
+    category: 'Architecture',
+    area: '54,000 sq.ft',
+    year: 'Ongoing',
+    image: infraHq,
+    summary:
+      'Dressed Himalayan stone retaining wings and cantilevered glazed administrative pavilions stepped cleanly into mountain slopes.',
+    deliverables: ['Campus Architecture', 'Structural Coordination', 'Green Design'],
+  },
+  {
+    id: 'guest-houses',
+    index: '11 / CIVIC GUEST HOUSES',
+    title: 'Guest Houses & Pavilions',
+    verticalTag: 'GUEST HOUSES',
+    location: 'Ayodhya, Uttar Pradesh',
+    category: 'Hospitality',
+    area: '14,200 sq.ft',
+    year: 'Completed',
+    image: ayodhyaGuesthouseArches,
+    summary:
+      'Warm sandstone arched verandahs and patterned jali balustrades blending regional heritage proportions with modern guest comfort.',
+    deliverables: ['Heritage Architecture', 'Interior Planning', 'Turnkey PMC'],
+  },
+  {
+    id: 'townships-campuses',
+    index: '12 / TOWNSHIPS & ATRIUMS',
+    title: 'Township & Atrium Planning',
+    verticalTag: 'MASTER PLANS',
+    location: 'Sitapur & Lucknow Region',
+    category: 'Architecture',
+    area: '1,20,000 sq.ft',
+    year: 'Completed',
+    image: modelTehsilCampus,
+    summary:
+      'Large-scale campus zoning, central green quadrangles, and structured circulation networks integrating public and administrative buildings.',
+    deliverables: ['Urban Master Planning', 'Campus Zoning', 'Execution PMC'],
   },
 ];
 

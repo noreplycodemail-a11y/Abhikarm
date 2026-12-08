@@ -8,10 +8,11 @@ import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StudioStatement from './components/StudioStatement';
+import OurProcessSection from './components/OurProcessSection';
 import DisciplinesIndex from './components/DisciplinesIndex';
 import ProjectsShowcase from './components/ProjectsShowcase';
-import GalleryStrip from './components/GalleryStrip';
-import ProjectsSection from './components/ProjectsSection';
+//import GalleryStrip from './components/GalleryStrip';
+//mport ProjectsSection from './components/ProjectsSection';
 import ProcessSection from './components/ProcessSection';
 import ClientsSlider from './components/ClientsSlider';
 import BlogSection from './components/BlogSection';
@@ -87,18 +88,21 @@ export default function App() {
       <Navbar onOpenContact={() => setContactOpen(true)} />
 
       <main>
-        <Hero ready={ready} onOpenContact={() => setContactOpen(true)} />
-        <StudioStatement />
-        <DisciplinesIndex />
-        <ProjectsShowcase onSelectProject={setSelectedProject} />
-        <GalleryStrip />
-        <ProjectsSection onModalToggle={setPortfolioModalOpen} />
-        <ProcessSection />
-        <ClientsSlider />
-        <BlogSection onModalToggle={setBlogModalOpen} />
+        <Hero ready={ready} />
+        <div className="relative z-20 bg-[#F7F6F2]">
+          <StudioStatement />
+          <DisciplinesIndex />
+          <OurProcessSection />
+          <ProjectsShowcase onSelectProject={setSelectedProject} />
+          {/* <GalleryStrip />
+          <ProjectsSection onModalToggle={setPortfolioModalOpen} /> */}
+          <ProcessSection />
+          <ClientsSlider />
+          <BlogSection onModalToggle={setBlogModalOpen} />
+          <Footer onOpenContact={() => setContactOpen(true)} />
+        </div>
       </main>
 
-      <Footer onOpenContact={() => setContactOpen(true)} />
       <ScrollToTop />
 
       <ProjectDrawer

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { GALLERY_STRIP } from '../data/studioData';
@@ -63,43 +64,47 @@ export default function GalleryStrip() {
       </div>
 
       {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B0F17]/90 p-5 backdrop-blur-md"
-          >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] max-w-4xl w-full"
-            >
-              <button
-                type="button"
-                aria-label="Close preview"
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selected && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setSelected(null)}
-                className="absolute -top-12 right-0 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white hover:bg-white hover:text-[#0B0F17] cursor-pointer"
+                className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0B0F17]/90 p-5 backdrop-blur-md"
               >
-                <X className="h-4 w-4" />
-              </button>
-              <img
-                src={selected.image}
-                alt={selected.caption}
-                className="max-h-[78vh] w-full object-contain"
-              />
-              <p className="mt-3 font-mono text-xs tracking-[0.1em] uppercase text-white/75">
-                {selected.caption}
-              </p>
-            </motion.div>
-          </motion.div>
+                <motion.div
+                  initial={{ scale: 0.94, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.94, opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative max-h-[88vh] max-w-4xl w-full"
+                >
+                  <button
+                    type="button"
+                    aria-label="Close preview"
+                    onClick={() => setSelected(null)}
+                    className="absolute -top-12 right-0 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white hover:bg-white hover:text-[#0B0F17] cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                  <img
+                    src={selected.image}
+                    alt={selected.caption}
+                    className="max-h-[78vh] w-full object-contain"
+                  />
+                  <p className="mt-3 font-mono text-xs tracking-[0.1em] uppercase text-white/75">
+                    {selected.caption}
+                  </p>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

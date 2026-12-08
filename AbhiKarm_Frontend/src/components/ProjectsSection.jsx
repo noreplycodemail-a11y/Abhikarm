@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, MapPin, Building2, X, CheckCircle2, Clock } from 'lucide-react';
 import { PROJECTS, PROJECT_CATEGORIES } from '../data/projectsData';
@@ -167,15 +168,17 @@ export default function ProjectsSection({ onModalToggle }) {
       </div>
 
       {/* Architectural Project Sheet Modal */}
-      <AnimatePresence>
-        {activeProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F17]/80 p-4 backdrop-blur-md md:p-8"
-          >
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeProject && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setActiveProject(null)}
+                className="fixed inset-0 z-[75] flex items-center justify-center bg-[#0B0F17]/80 p-4 backdrop-blur-md md:p-8"
+              >
             <motion.div
               data-lenis-prevent
               initial={{ opacity: 0, y: 24, scale: 0.97 }}
@@ -259,7 +262,9 @@ export default function ProjectsSection({ onModalToggle }) {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+    )}
     </section>
   );
 }

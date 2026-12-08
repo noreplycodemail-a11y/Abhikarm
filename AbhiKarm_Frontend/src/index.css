@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-grotesk: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Jost", system-ui, -apple-system, sans-serif;
+  --font-grotesk: "Jost", system-ui, -apple-system, sans-serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-mono: "Jost", system-ui, -apple-system, sans-serif;
 
   --color-canvas: #F7F6F2;
   --color-surface: #FFFFFF;
@@ -24,7 +24,7 @@
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

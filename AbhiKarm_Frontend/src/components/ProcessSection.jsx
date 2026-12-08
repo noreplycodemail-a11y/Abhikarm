@@ -11,7 +11,7 @@ export default function ProcessSection() {
   const nextQuote = () => setQuoteIdx((prev) => (prev + 1) % TESTIMONIALS.length);
 
   return (
-    <section id="process" className="bg-[#101520] text-[#F7F6F2]">
+    <section id="process-steps" className="bg-[#101520] text-[#F7F6F2]">
       {/* 4-Step Minimal Process (Dark Contrast Band) */}
       <div className="mx-auto max-w-[1380px] px-5 py-20 md:px-10 md:py-24">
         <div className="mb-12 flex flex-col justify-between gap-4 md:mb-14 md:flex-row md:items-end">
