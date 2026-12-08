@@ -114,15 +114,16 @@ export default function Hero({ ready, onOpenContact }) {
         {/* Center Text Area */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="flex h-[100svh] min-h-[560px] flex-col items-center justify-center pt-16 text-center md:pt-20 mt-12 md:mt-24"
+          className="relative top-24 flex h-[100svh] min-h-[560px] flex-col items-center justify-center px-4 text-center pt-20 md:top-32 md:px-6 md:pt-24"
         >
           {/* Heading - Font size optimized to fit in one line, tracking reduced */}
-          <div className="overflow-hidden px-1 py-1 w-full">
+          <div className="w-full max-w-[1280px] px-1 py-1">
             <motion.h1
               initial={{ y: '105%' }}
               animate={ready ? { y: '0%' } : {}}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-className="font-display text-[clamp(2.25rem,5.5vw,5.5rem)] font-semibold leading-[1.1] tracking-[0.02em] md:tracking-[0.05em] text-white [word-spacing:0.05em] [text-shadow:0_4px_26px_rgba(0,0,0,0.85)]"            >
+              className="mx-auto font-display text-[clamp(2.15rem,4.7vw,4.75rem)] font-semibold leading-[1.08] tracking-[0.02em] text-white md:tracking-[0.04em] md:whitespace-nowrap [word-spacing:0.05em] [text-shadow:0_4px_26px_rgba(0,0,0,0.85)]"
+            >
               Create. Design. Inspire.
             </motion.h1>
           </div>
@@ -131,7 +132,7 @@ className="font-display text-[clamp(2.25rem,5.5vw,5.5rem)] font-semibold leading
             initial={{ scaleX: 0, opacity: 0 }}
             animate={ready ? { scaleX: 1, opacity: 1 } : {}}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="my-5 h-[1px] w-12 bg-white/60 md:my-7 md:w-14"
+            className="my-7 h-[1px] w-12 bg-white/60 md:my-10 md:w-14"
           />
 
           {/* Subtext - Increased Font Size */}
