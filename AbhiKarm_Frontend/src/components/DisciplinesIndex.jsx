@@ -104,7 +104,7 @@ export default function DisciplinesIndex() {
               >
                 <div className="relative flex h-full w-full flex-col pt-4 pl-4 md:pt-5 md:pl-5">
                   {/* Oversized Counting Number in Top-Left Notch */}
-                  <span className="pointer-events-none absolute top-0 left-0 z-20 font-display text-[2.75rem] font-semibold leading-[0.82] tracking-[-0.04em] tabular-nums text-[#0B0F17] transition-colors duration-300 group-hover:text-[#8E6234] md:text-[3.5rem]">
+                  <span className="pointer-events-none absolute top-0 left-0 z-20 font-display text-[2.75rem] font-semibold leading-[0.82] tracking-[-0.04em] tabular-nums text-[#8E6234] transition-colors duration-300 group-hover:text-[#B4834E] md:text-[3.5rem]">
                     {card.id}
                   </span>
 
@@ -139,16 +139,16 @@ export default function DisciplinesIndex() {
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#F7F6F2]/80 via-[#F7F6F2]/55 to-[#F7F6F2]/20 transition-all duration-300 group-hover:from-[#F7F6F2]/72 group-hover:via-[#F7F6F2]/42 group-hover:to-[#F7F6F2]/10" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/50 via-[#0B0F17]/30 to-[#0B0F17]/15 transition-all duration-300 group-hover:from-[#0B0F17]/74 group-hover:via-[#0B0F17]/50 group-hover:to-[#0B0F17]/24" />
                     </div>
 
                     {/* Minimal Bold Typography Interior */}
                     <div className="relative z-10 flex min-h-[190px] h-full flex-col justify-end bg-transparent px-7 pt-12 pb-8 transition-all duration-300 group-hover:shadow-[0_18px_40px_rgba(11,15,23,0.08)] md:min-h-[220px] md:px-8 md:pt-14 md:pb-9">
-                      <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0B0F17] transition-colors duration-300 group-hover:text-[#8E6234]">
+                      <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-white transition-colors duration-300">
                         {card.title}
                       </h3>
 
-                      <p className="mt-3 text-base font-medium leading-relaxed text-[#343A40] transition-colors duration-300 group-hover:text-[#1D232C] md:text-[17px]">
+                      <p className="mt-3 text-base font-medium leading-relaxed text-white/90 transition-colors duration-300 group-hover:text-white md:text-[17px]">
                         {card.summary}
                       </p>
                     </div>

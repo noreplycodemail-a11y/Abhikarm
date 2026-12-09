@@ -26,6 +26,12 @@
   body {
     overflow-x: clip;
   }
+
+  a,
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
 }
 
 /* Infinite horizontal gallery strip */

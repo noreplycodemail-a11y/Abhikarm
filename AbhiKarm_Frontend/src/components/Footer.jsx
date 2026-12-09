@@ -1,15 +1,14 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { STUDIO_INFO } from '../data/studioData';
-import { smoothScrollTo } from '../utils/scroll';
-import footerCtaBg from '../assets/media/footer-cta-bg.jpg';
 
 const QUICK_LINKS = [
-  { label: 'About Us', href: '#studio' },
-  { label: 'Disciplines', href: '#disciplines' },
-  { label: 'Projects', href: '#work' },
-  { label: 'Clients', href: '#clients' },
-  { label: 'Journal & Blog', href: '#blog' },
+  { label: 'About Us', to: '/studio' },
+  { label: 'Disciplines', to: '/disciplines' },
+  { label: 'Projects', to: '/work' },
+  { label: 'Clients', to: '/#clients' },
+  { label: 'Journal & Blog', to: '/blogs' },
 ];
 
 const SERVICES_LINKS = [
@@ -29,7 +28,7 @@ function SocialIcon({ label, href, children }) {
       aria-label={label}
       whileHover={{ y: -2, scale: 1.06 }}
       whileTap={{ scale: 0.96 }}
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-300 text-gray-600 transition-colors duration-300 hover:border-[#B4834E] hover:bg-[#B4834E] hover:text-white"
+      className="flex h-8 w-8 items-center justify-center rounded-full border border-gray-400 text-gray-800 transition-colors duration-300 hover:border-[#B4834E] hover:bg-[#B4834E] hover:text-white"
     >
       {children}
     </motion.a>
@@ -37,69 +36,31 @@ function SocialIcon({ label, href, children }) {
 }
 
 export default function Footer({ onOpenContact }) {
-  const scrollTo = (e, href) => {
-    e.preventDefault();
-    smoothScrollTo(href);
-  };
-
   return (
     <footer id="contact" className="relative bg-white text-[#0B0F17]">
-      
-      {/* 1. TOP CTA STRIP */}
-      <div className="relative overflow-hidden bg-[#0B0F17]">
-        <div className="absolute inset-0">
-          <img
-            src={footerCtaBg}
-            alt="Twilight architectural pavilion with reflecting courtyard"
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
-
-        {/* Directional gradient scrim */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070A10]/75 via-[#070A10]/30 to-[#070A10]/40" />
-
-        {/* Expanded vertical height */}
-        <div className="relative z-10 mx-auto flex min-h-[380px] max-w-[1380px] flex-col items-start justify-between gap-8 px-5 py-24 sm:px-10 md:min-h-[460px] md:flex-row md:items-center md:py-40">
-          <div className="max-w-2xl">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#F7CE86] uppercase">
-              A Unique Vision With Unlimited Possibilities
-            </span>
-            <h2 className="mt-3 font-display text-4xl font-medium tracking-tight text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.65)] sm:text-5xl md:text-6xl">
-              Let's work together
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenContact}
-            className="group flex items-center gap-3 bg-white px-8 py-4 text-xs font-mono tracking-[0.1em] uppercase text-[#0B0F17] shadow-xl transition-all hover:bg-[#B4834E] hover:text-white cursor-pointer"
-          >
-            <span>Free Consultation</span>
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </button>
-        </div>
-      </div>
 
       {/* 2. MAIN FOOTER GRID (White Background) */}
-      <div className="mx-auto max-w-[1380px] border-x border-gray-200">
-        <div className="grid grid-cols-1 border-b border-gray-200 md:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1.5fr]">
+      <div className="mx-auto max-w-[1380px] border-x border-gray-300">
+        <div className="grid grid-cols-1 border-b border-gray-300 md:grid-cols-3 lg:grid-cols-[1.2fr_1fr_1.5fr]">
           
           {/* Column 1: Contact Info */}
-          <div className="flex flex-col justify-between border-b border-gray-200 p-8 md:border-b-0 md:border-r lg:p-12">
+          <div className="flex flex-col justify-between border-b border-gray-300 p-8 md:border-b-0 md:border-r lg:p-12">
             <div className="space-y-6">
               <a
                 href={`mailto:${STUDIO_INFO.email}`}
-                className="group inline-block border-b border-gray-300 pb-1 font-mono text-sm tracking-wide text-[#0B0F17] transition-colors hover:border-[#B4834E] hover:text-[#B4834E]"
+                className="group inline-block border-b border-gray-400 pb-1 font-mono text-sm tracking-wide text-[#0B0F17] transition-colors hover:border-[#B4834E] hover:text-[#B4834E]"
               >
                 {STUDIO_INFO.email}
               </a>
               <div className="space-y-2">
                 <a
                   href={`tel:${STUDIO_INFO.phone}`}
-                  className="block font-mono text-sm tracking-wide text-gray-600 transition-colors hover:text-[#B4834E]"
+                  className="block font-mono text-sm tracking-wide text-[#2E3440] transition-colors hover:text-[#B4834E]"
                 >
                   {STUDIO_INFO.phone}
                 </a>
-                <p className="text-xs leading-relaxed text-gray-500">
+                {/* Address text made darker */}
+                <p className="text-xs leading-relaxed text-[#5A606D]">
                   2/75-A, Vibhuti Khand,
                   <br />
                   Gomti Nagar, Lucknow - 226016
@@ -117,13 +78,20 @@ export default function Footer({ onOpenContact }) {
           </div>
 
           {/* Column 2: Large Logo Center (Fixed Visibility) */}
-          <div className="flex flex-col items-center justify-center border-b border-gray-200 bg-white p-8 md:border-b-0 md:border-r lg:p-12">
+          <div className="flex flex-col items-center justify-center border-b border-gray-300 bg-white p-8 md:border-b-0 md:border-r lg:p-12">
             <div className="transition-transform duration-300 hover:scale-105">
               <span className="relative inline-flex">
                 <img
                   src={STUDIO_INFO.logoDark}
                   alt="Abhikarm Logo"
                   className="h-12 w-auto object-contain grayscale brightness-[4] drop-shadow-[1px_0_0_#000] drop-shadow-[-1px_0_0_#000] drop-shadow-[0_1px_0_#000] drop-shadow-[0_-1px_0_#000] md:h-16"
+                />
+                <img
+                  src={STUDIO_INFO.logoDark}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-contain brightness-0"
+                  style={{ clipPath: 'inset(0 75% 0 0)' }}
                 />
                 <span
                   aria-hidden="true"
@@ -132,7 +100,8 @@ export default function Footer({ onOpenContact }) {
               </span>
             </div>
 
-            <p className="mt-6 text-center font-grotesk text-sm font-medium tracking-[0.2em] text-gray-800 uppercase">
+            {/* Text made darker */}
+            <p className="mt-6 text-center font-grotesk text-sm font-medium tracking-[0.2em] text-[#0B0F17] uppercase">
               Architects
             </p>
           </div>
@@ -141,19 +110,19 @@ export default function Footer({ onOpenContact }) {
           <div className="grid grid-cols-2 gap-8 p-8 lg:p-12">
             {/* Quick Links */}
             <div>
-              <h3 className="font-mono text-[11px] tracking-[0.2em] uppercase text-gray-400 mb-6">
+              {/* Heading made darker */}
+              <h3 className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E6234] mb-6 font-semibold">
                 About
               </h3>
               <ul className="space-y-4">
                 {QUICK_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onClick={(e) => scrollTo(e, link.href)}
-                      className="text-sm text-gray-700 transition-colors hover:text-[#B4834E]"
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="text-sm font-medium text-[#2E3440] transition-colors hover:text-[#B4834E]"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -161,19 +130,19 @@ export default function Footer({ onOpenContact }) {
 
             {/* Services Links */}
             <div>
-              <h3 className="font-mono text-[11px] tracking-[0.2em] uppercase text-gray-400 mb-6">
+              {/* Heading made darker */}
+              <h3 className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#8E6234] mb-6 font-semibold">
                 Services
               </h3>
               <ul className="space-y-4">
                 {SERVICES_LINKS.map((svc) => (
                   <li key={svc}>
-                    <a
-                      href="#disciplines"
-                      onClick={(e) => scrollTo(e, '#disciplines')}
-                      className="text-sm text-gray-700 transition-colors hover:text-[#B4834E]"
+                    <Link
+                      to="/disciplines"
+                      className="text-sm font-medium text-[#2E3440] transition-colors hover:text-[#B4834E]"
                     >
                       {svc}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -183,10 +152,10 @@ export default function Footer({ onOpenContact }) {
       </div>
 
       {/* 3. BOTTOM BAR */}
-      <div className="mx-auto max-w-[1380px] border-x border-gray-200">
+      <div className="mx-auto max-w-[1380px] border-x border-gray-300">
         <div className="flex flex-col items-center justify-between gap-6 px-8 py-8 md:flex-row lg:px-12">
-          {/* Left: Copyright */}
-          <p className="font-mono text-[10px] tracking-wider text-gray-500 uppercase">
+          {/* Left: Copyright (Made darker) */}
+          <p className="font-mono text-[10px] tracking-wider text-[#5A606D] uppercase">
             © {new Date().getFullYear()} Abhikarm. All Rights Reserved.
           </p>
 
@@ -216,19 +185,18 @@ export default function Footer({ onOpenContact }) {
             </SocialIcon>
           </div>
 
-          {/* Right: Developer Credit (Logo Increased) */}
+          {/* Right: Developer Credit (Made darker) */}
           <a
             href="https://codecrafter.co.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 font-mono text-[10px] tracking-wider text-gray-500 uppercase transition-colors hover:text-[#0B0F17]"
+            className="group flex items-center gap-3 font-mono text-[10px] tracking-wider text-[#5A606D] uppercase transition-colors hover:text-[#0B0F17]"
           >
             <span>Designed & Developed By</span>
             <img
               src={STUDIO_INFO.codeCrafterLogo}
               alt="CodeCrafter"
-              // Increased height from h-5 to h-8
-              className="h-8 w-auto object-contain brightness-0 opacity-60 transition-opacity group-hover:opacity-100"
+              className="h-8 w-auto object-contain brightness-0 opacity-70 transition-opacity group-hover:opacity-100"
             />
           </a>
         </div>

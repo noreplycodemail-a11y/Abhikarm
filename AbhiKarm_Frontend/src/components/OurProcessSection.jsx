@@ -56,7 +56,7 @@ export default function OurProcessSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <div className="order-2 flex w-full flex-col justify-end lg:order-1 lg:min-h-[470px]">
+          <div className="order-2 flex w-full flex-col justify-start lg:order-1 lg:pt-32">
             <div>
               {PROCESS_ITEMS.map((item, idx) => {
                 const isOpen = openIdx === idx;

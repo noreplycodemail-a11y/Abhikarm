@@ -1,34 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Lenis from 'lenis';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import CustomCursor from './components/CustomCursor';
-import FluidCursor from './components/FluidCursor';
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import StudioStatement from './components/StudioStatement';
-import OurProcessSection from './components/OurProcessSection';
-import DisciplinesIndex from './components/DisciplinesIndex';
-import ProjectsShowcase from './components/ProjectsShowcase';
-//import GalleryStrip from './components/GalleryStrip';
-//mport ProjectsSection from './components/ProjectsSection';
-import ProcessSection from './components/ProcessSection';
-import ClientsSlider from './components/ClientsSlider';
-import BlogSection from './components/BlogSection';
-import Footer from './components/Footer';
-import StickyCurtain from './components/StickyCurtain';
 import ScrollToTop from './components/ScrollToTop';
 import ProjectDrawer from './components/ProjectDrawer';
 import ContactModal from './components/ContactModal';
+import ContactCta from './components/ContactCta';
+import Footer from './components/Footer';
+import { smoothScrollTo } from './utils/scroll';
+import HomePage from './pages/HomePage';
+import StudioPage from './pages/StudioPage';
+import DisciplinesPage from './pages/DisciplinesPage';
+import WorkPage from './pages/WorkPage';
+import ProcessPage from './pages/ProcessPage';
+import GalleryPage from './pages/GalleryPage';
+import BlogsPage from './pages/BlogsPage';
 
 export default function App() {
   const [ready, setReady] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [blogModalOpen, setBlogModalOpen] = useState(false);
-  const [portfolioModalOpen, setPortfolioModalOpen] = useState(false);
   const lenisRef = useRef(null);
+  const location = useLocation();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
@@ -59,9 +57,20 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const modalOpen = Boolean(
-      selectedProject || contactOpen || blogModalOpen || portfolioModalOpen
-    );
+    if (location.hash) {
+      const frame = requestAnimationFrame(() => smoothScrollTo(location.hash));
+      return () => cancelAnimationFrame(frame);
+    }
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const modalOpen = Boolean(selectedProject || contactOpen || blogModalOpen);
     if (modalOpen) {
       lenisRef.current?.stop();
       document.body.style.overflow = 'hidden';
@@ -72,7 +81,7 @@ export default function App() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject, contactOpen, blogModalOpen, portfolioModalOpen]);
+  }, [selectedProject, contactOpen, blogModalOpen]);
 
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-[#0B0F17]">
@@ -84,37 +93,55 @@ export default function App() {
       />
 
       <Preloader onComplete={() => setReady(true)} />
-      <FluidCursor />
       <CustomCursor />
       <Navbar onOpenContact={() => setContactOpen(true)} />
 
-      <main>
-        <Hero ready={ready} onOpenContact={() => setContactOpen(true)} />
-        <StickyCurtain zIndex={2}>
-          <StudioStatement />
-        </StickyCurtain>
-        <StickyCurtain zIndex={3}>
-          <DisciplinesIndex />
-        </StickyCurtain>
-        <StickyCurtain zIndex={4}>
-          <ProjectsShowcase onSelectProject={setSelectedProject} />
-        </StickyCurtain>
-        {/* <GalleryStrip />
-        <ProjectsSection onModalToggle={setPortfolioModalOpen} /> */}
-        <StickyCurtain zIndex={5}>
-          <OurProcessSection />
-        </StickyCurtain>
-        {/* <ProcessSection /> */}
-        <StickyCurtain zIndex={6}>
-          <ClientsSlider />
-        </StickyCurtain>
-        <StickyCurtain zIndex={7}>
-          <BlogSection onModalToggle={setBlogModalOpen} />
-        </StickyCurtain>
-        <StickyCurtain zIndex={8} isLast>
-          <Footer onOpenContact={() => setContactOpen(true)} />
-        </StickyCurtain>
-      </main>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              ready={ready}
+              onOpenContact={() => setContactOpen(true)}
+              onSelectProject={setSelectedProject}
+              onToggleBlogModal={setBlogModalOpen}
+            />
+          }
+        />
+        <Route
+          path="/studio"
+          element={<StudioPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/disciplines"
+          element={<DisciplinesPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/work"
+          element={
+            <WorkPage
+              onOpenContact={() => setContactOpen(true)}
+              onSelectProject={setSelectedProject}
+            />
+          }
+        />
+        <Route
+          path="/process"
+          element={<ProcessPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/gallery"
+          element={<GalleryPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/blogs"
+          element={<BlogsPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+
+      <ContactCta onOpenContact={() => setContactOpen(true)} />
+      <Footer onOpenContact={() => setContactOpen(true)} />
 
       <ScrollToTop />
 
