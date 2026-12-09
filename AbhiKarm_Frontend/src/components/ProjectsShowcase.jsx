@@ -54,17 +54,18 @@ export default function ProjectsShowcase({ onSelectProject }) {
             {/* Card Content Overlay */}
             <div className="relative z-10 flex h-full flex-col justify-between p-5 md:p-6">
               {/* Horizontal project title */}
-              <div className="transition-all duration-300 lg:opacity-0 lg:-translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
-                <h3 className="font-sans text-sm font-medium uppercase tracking-[0.12em] text-white md:text-base">
+              <div className="w-full text-center transition-all duration-300 lg:opacity-0 lg:-translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
+                <h3 className="mx-auto max-w-[90%] font-sans text-sm font-medium uppercase tracking-[0.12em] text-white md:text-base">
                   {item.title}
                 </h3>
               </div>
 
               {/* Vertical category label */}
-              <div className="absolute bottom-6 left-5 transition-all duration-300 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
+              <div className="absolute bottom-6 left-5 flex flex-col items-center gap-4 transition-all duration-300 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
                 <span className="block [writing-mode:vertical-rl] rotate-180 font-mono text-[12px] tracking-[0.2em] text-white uppercase md:text-[13px]">
                   {item.verticalTag}
                 </span>
+                <span aria-hidden="true" className="h-8 w-px bg-white/80" />
               </div>
             </div>
           </motion.button>

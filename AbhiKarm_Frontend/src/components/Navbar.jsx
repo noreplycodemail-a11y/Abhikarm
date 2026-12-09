@@ -45,19 +45,29 @@ export default function Navbar({ onOpenContact }) {
             onClick={(e) => handleLinkClick(e, '#hero')}
             className="flex items-center gap-3 focus:outline-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
           >
-            <img
-              src={scrolled ? STUDIO_INFO.logoDark : STUDIO_INFO.logoLight}
-              alt="Abhikarm Architects"
-              className="h-16 md:h-18 w-auto object-contain transition-opacity duration-300"
-            />
+            <span className="relative inline-flex">
+              <img
+                src={scrolled ? STUDIO_INFO.logoDark : STUDIO_INFO.logoLight}
+                alt="Abhikarm Architects"
+                className={`h-16 md:h-18 w-auto object-contain grayscale brightness-[10] transition-opacity duration-300 ${
+                  scrolled
+                    ? 'drop-shadow-[1px_0_0_#000] drop-shadow-[-1px_0_0_#000] drop-shadow-[0_1px_0_#000] drop-shadow-[0_-1px_0_#000]'
+                    : 'drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]'
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[13%] top-[33%] aspect-square w-[6%] rounded-full border border-[#0B0F17] bg-[#B4834E]"
+              />
+            </span>
           </a>
 
           {/* Nav Links: Sleek frosted glass pill over hero, clean flat links when scrolled */}
           <nav
-            className={`hidden md:flex items-center gap-7 transition-all duration-500 ${
+            className={`hidden md:flex items-center gap-8 transition-all duration-500 ${
               scrolled
                 ? ''
-                : 'rounded-full border border-white/20 bg-[#0B0F17]/55 px-7 py-2.5 backdrop-blur-md shadow-lg'
+                : 'rounded-full border border-white/20 bg-[#0B0F17]/55 px-8 py-2.5 backdrop-blur-md shadow-lg'
             }`}
           >
             {NAV_ITEMS.map((item) => (
@@ -65,7 +75,7 @@ export default function Navbar({ onOpenContact }) {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href)}
-                className={`hover-line text-[12px] font-medium tracking-[0.1em] uppercase transition-colors ${
+                className={`hover-line text-[13px] font-medium tracking-[0.1em] uppercase transition-colors ${
                   scrolled ? 'text-[#0B0F17] hover:text-[#8E6234]' : 'text-white/95 hover:text-[#F0CFA4]'
                 }`}
               >

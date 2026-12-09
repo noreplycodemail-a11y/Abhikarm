@@ -117,15 +117,19 @@ export default function Footer({ onOpenContact }) {
           </div>
 
           {/* Column 2: Large Logo Center (Fixed Visibility) */}
-          <div className="flex flex-col items-center justify-center border-b border-gray-200 p-8 md:border-b-0 md:border-r lg:p-12 bg-white">
-            {/* Increased padding & set rounded-xl to show white text clearly */}
-            <div className="rounded-xl bg-[#0B0F17] px-8 py-5 md:px-10 md:py-6 shadow-xl transition-transform duration-300 hover:scale-105">
-              <img
-                src={STUDIO_INFO.logoLight}
-                alt="Abhikarm Logo"
-                // Logo height kept responsive so text inside image scales clearly
-                className="h-12 w-auto object-contain md:h-16"
-              />
+          <div className="flex flex-col items-center justify-center border-b border-gray-200 bg-white p-8 md:border-b-0 md:border-r lg:p-12">
+            <div className="transition-transform duration-300 hover:scale-105">
+              <span className="relative inline-flex">
+                <img
+                  src={STUDIO_INFO.logoDark}
+                  alt="Abhikarm Logo"
+                  className="h-12 w-auto object-contain grayscale brightness-[4] drop-shadow-[1px_0_0_#000] drop-shadow-[-1px_0_0_#000] drop-shadow-[0_1px_0_#000] drop-shadow-[0_-1px_0_#000] md:h-16"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-[13%] top-[33%] aspect-square w-[6%] rounded-full border border-[#0B0F17] bg-[#B4834E]"
+                />
+              </span>
             </div>
 
             <p className="mt-6 text-center font-grotesk text-sm font-medium tracking-[0.2em] text-gray-800 uppercase">

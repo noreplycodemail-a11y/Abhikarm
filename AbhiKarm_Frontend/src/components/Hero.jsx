@@ -5,7 +5,7 @@ import {
   useMotionValue,
   useTransform,
 } from 'framer-motion';
-import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowRight } from 'lucide-react';
 import { HERO_HIGHLIGHTS } from '../data/studioData';
 import { smoothScrollTo } from '../utils/scroll';
 
@@ -144,6 +144,16 @@ export default function Hero({ ready, onOpenContact }) {
           >
             We’re an architecture firm helping growing organizations.
           </motion.p>
+
+          <motion.button
+            type="button"
+            aria-label="Scroll to studio section"
+            onClick={() => smoothScrollTo('#studio')}
+            whileHover={{ y: 3 }}
+            className="mt-18 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer"
+          >
+            <ArrowDown className="h-5 w-5" />
+          </motion.button>
         </motion.div>
 
         {/* Bottom Bar: Info + Dots + CTAs */}

@@ -23,7 +23,6 @@ export default function CustomCursor() {
   // Smooth trailing outer ring + soft glow
   const ringX = useSpring(rawX, { stiffness: 220, damping: 24, mass: 0.6 });
   const ringY = useSpring(rawY, { stiffness: 220, damping: 24, mass: 0.6 });
-
   useEffect(() => {
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
     if (isTouch) return;
@@ -56,30 +55,25 @@ export default function CustomCursor() {
   return (
     <motion.div
       aria-hidden="true"
-      className={`pointer-events-none fixed top-0 left-0 z-[100] hidden md:flex items-center justify-center -translate-x-1/2 -translate-y-1/2 will-change-transform ${label ? '' : 'mix-blend-difference'
-        }`}
+      className="pointer-events-none fixed top-0 left-0 z-[100] hidden md:flex items-center justify-center -translate-x-1/2 -translate-y-1/2 will-change-transform"
       style={{ x: springX, y: springY }}
     >
       <motion.div
         animate={{
-          width: label ? 84 : hoveringLink ? 38 : 11,
-          height: label ? 32 : hoveringLink ? 38 : 11,
-          backgroundColor: label
-            ? '#0B0F17'
-            : hoveringLink
-              ? 'rgba(255, 255, 255, 0.14)'
-              : '#FFFFFF',
-          borderColor: label
-            ? 'rgba(255,255,255,0.3)'
-            : hoveringLink
-              ? '#FFFFFF'
-              : 'transparent',
-          borderWidth: label || hoveringLink ? 1.5 : 0,
+          width: label ? 84 : hoveringLink ? 44 : 11,
+          height: label ? 34 : hoveringLink ? 44 : 11,
+          backgroundColor: label || hoveringLink ? 'transparent' : '#FFFFFF',
         }}
         transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-        className="flex items-center justify-center rounded-full text-[10px] tracking-[0.16em] uppercase text-white shadow-sm"
+        className="flex items-center justify-center text-[10px] tracking-[0.16em] uppercase text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]"
       >
-        {label && <span>{label}</span>}
+        {label || hoveringLink ? (
+          <div className="flex h-full w-full items-center justify-between gap-2">
+            <span className="h-7 w-2 shrink-0 border-y-2 border-l-2 border-white" />
+            {label && <span>{label}</span>}
+            <span className="h-7 w-2 shrink-0 border-y-2 border-r-2 border-white" />
+          </div>
+        ) : null}
       </motion.div>
     </motion.div>
   );

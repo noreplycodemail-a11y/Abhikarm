@@ -1,31 +1,41 @@
 import { motion } from 'framer-motion';
 import disciplinesBg from '../assets/media/disciplines-bg.jpg';
+import architectureCardImage from '../assets/portfolio/civic-complex.jpg';
+import interiorCardImage from '../assets/media/studio-2.jpg';
+import vastuCardImage from '../assets/pdf-projects/sushant-jaali-villa.jpg';
+import urbanPlanningCardImage from '../assets/portfolio/corporate-hub.jpg';
+import landscapingCardImage from '../assets/media/gal-2.jpg';
 
 const DISCIPLINE_CARDS = [
   {
     id: '01',
     title: 'Architecture',
     summary: 'Climate-responsive residences, campuses & timeless civic landmarks.',
+    image: architectureCardImage,
   },
   {
     id: '02',
     title: 'Interior',
     summary: 'Tactile, light-filled spaces for living, hospitality & workspaces.',
+    image: interiorCardImage,
   },
   {
     id: '03',
     title: 'Vastu',
     summary: 'Harmonizing orientation, daylight & passive thermal comfort.',
+    image: vastuCardImage,
   },
   {
     id: '04',
     title: 'Urban Planning',
     summary: 'Cohesive master plans, townships & civic infrastructure.',
+    image: urbanPlanningCardImage,
   },
   {
     id: '05',
     title: 'Landscaping',
     summary: 'Shaded courtyards, native flora & reflective water courts.',
+    image: landscapingCardImage,
   },
 ];
 
@@ -121,13 +131,24 @@ export default function DisciplinesIndex() {
                       className="pointer-events-none absolute top-[1.85rem] bottom-0 left-0 w-[1.5px] bg-[#0B0F17]/75 transition-colors duration-300 group-hover:bg-[#B4834E] md:top-[2.25rem]"
                     />
 
+                    <div className="pointer-events-none absolute inset-3 overflow-hidden">
+                      <img
+                        src={card.image}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#F7F6F2]/80 via-[#F7F6F2]/55 to-[#F7F6F2]/20 transition-all duration-300 group-hover:from-[#F7F6F2]/72 group-hover:via-[#F7F6F2]/42 group-hover:to-[#F7F6F2]/10" />
+                    </div>
+
                     {/* Minimal Bold Typography Interior */}
-                    <div className="flex min-h-[190px] h-full flex-col justify-end bg-white/88 px-7 pt-12 pb-8 backdrop-blur-sm transition-all duration-300 group-hover:bg-white/95 group-hover:shadow-[0_18px_40px_rgba(11,15,23,0.08)] md:min-h-[220px] md:px-8 md:pt-14 md:pb-9">
-                      <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#0B0F17] transition-colors duration-300 group-hover:text-[#8E6234]">
+                    <div className="relative z-10 flex min-h-[190px] h-full flex-col justify-end bg-transparent px-7 pt-12 pb-8 transition-all duration-300 group-hover:shadow-[0_18px_40px_rgba(11,15,23,0.08)] md:min-h-[220px] md:px-8 md:pt-14 md:pb-9">
+                      <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.35rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0B0F17] transition-colors duration-300 group-hover:text-[#8E6234]">
                         {card.title}
                       </h3>
 
-                      <p className="mt-3 text-base leading-relaxed text-[#5A606D] transition-colors duration-300 group-hover:text-[#2E3440] md:text-[17px]">
+                      <p className="mt-3 text-base font-medium leading-relaxed text-[#343A40] transition-colors duration-300 group-hover:text-[#1D232C] md:text-[17px]">
                         {card.summary}
                       </p>
                     </div>

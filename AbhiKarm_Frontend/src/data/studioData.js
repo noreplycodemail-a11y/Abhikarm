@@ -57,12 +57,12 @@ export const HERO_HIGHLIGHTS = [
     meta: 'Kanpur · Arched Civic Pavilion',
     image: hero2Civic,
   },
-  {
-    label: '03 / COMMERCIAL & URBAN',
-    title: 'Gomti Nagar Corporate Landmark',
-    meta: 'Lucknow · Sandstone & Louvers',
-    image: hero2Commercial,
-  },
+  // {
+  //   label: '03 / COMMERCIAL & URBAN',
+  //   title: 'Gomti Nagar Corporate Landmark',
+  //   meta: 'Lucknow · Sandstone & Louvers',
+  //   image: hero2Commercial,
+  // },
   {
     label: '04 / COURTYARD PAVILION',
     title: 'Timber & Reflecting Water Villa',
