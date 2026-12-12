@@ -34,6 +34,28 @@
   }
 }
 
+/* @keyframes cursor-color-flow {
+  0%,
+  100% {
+    border-color: #8ad8ff;
+    filter: drop-shadow(0 0 5px rgba(138, 216, 255, 0.95));
+  }
+  33% {
+    
+    border-color: #d6b889;
+    filter: drop-shadow(0 0 5px rgba(214, 184, 137, 0.95));
+  }
+  66% {
+    border-color: #809cff;
+    filter: drop-shadow(0 0 5px rgba(128, 156, 255, 0.95));
+  }
+} */
+
+.cursor-color-bracket {
+  animation: cursor-color-flow 2.4s ease-in-out infinite;
+  transition: border-color 180ms ease, filter 180ms ease;
+}
+
 /* Infinite horizontal gallery strip */
 @keyframes marquee-scroll {
   0% {

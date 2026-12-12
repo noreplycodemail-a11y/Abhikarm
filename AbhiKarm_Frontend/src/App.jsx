@@ -4,6 +4,7 @@ import Lenis from 'lenis';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import CustomCursor from './components/CustomCursor';
+import FluidCursor from './components/FluidCursor';
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
@@ -16,9 +17,14 @@ import HomePage from './pages/HomePage';
 import StudioPage from './pages/StudioPage';
 import DisciplinesPage from './pages/DisciplinesPage';
 import WorkPage from './pages/WorkPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import CanttParkingDetailPage from './pages/CanttParkingDetailPage';
+import WarMuseumDetailPage from './pages/WarMuseumDetailPage';
 import ProcessPage from './pages/ProcessPage';
 import GalleryPage from './pages/GalleryPage';
 import BlogsPage from './pages/BlogsPage';
+import GangaSinchaiProjectPage from './pages/GangaSinchaiProjectPage';
+import SportsCentreProjectPage from './pages/SportsCentreProjectPage';
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -94,6 +100,7 @@ export default function App() {
 
       <Preloader onComplete={() => setReady(true)} />
       <CustomCursor />
+      <FluidCursor />
       <Navbar onOpenContact={() => setContactOpen(true)} />
 
       <Routes>
@@ -124,6 +131,26 @@ export default function App() {
               onSelectProject={setSelectedProject}
             />
           }
+        />
+        <Route
+          path="/projects/csjm-community-centre"
+          element={<ProjectDetailPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/projects/cantt-multilevel-parking"
+          element={<CanttParkingDetailPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/projects/war-museum-lucknow"
+          element={<WarMuseumDetailPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/work/ganga-sinchai-bhawan"
+          element={<GangaSinchaiProjectPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/work/sports-centre-cantt-lucknow"
+          element={<SportsCentreProjectPage onOpenContact={() => setContactOpen(true)} />}
         />
         <Route
           path="/process"

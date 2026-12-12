@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FEATURED_PROJECTS } from '../data/studioData';
 
 const PROJECT_CATEGORIES = ['All', ...new Set(FEATURED_PROJECTS.map((project) => project.category))];
@@ -48,34 +49,50 @@ function WorkPage({ onOpenContact, onSelectProject }) {
         </div>
 
         <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <button
-              key={project.id}
-              type="button"
-              onClick={() => onSelectProject(project)}
-              className="group text-left"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#E4E1D9]">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
-                <span className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.16em] text-white uppercase">
-                  View project <span aria-hidden="true">↗</span>
-                </span>
-              </div>
-              <p className="mt-5 font-mono text-[10px] tracking-[0.15em] text-[#8E6234] uppercase">
-                {project.index}
-              </p>
-              <h2 className="mt-2 font-display text-2xl tracking-[-0.02em] transition-colors group-hover:text-[#8E6234]">
-                {project.title}
-              </h2>
-              <p className="mt-2 text-sm text-[#6A707A]">{project.location}</p>
-            </button>
-          ))}
+          {projects.map((project) => {
+            const cardInner = (
+              <>
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#E4E1D9]">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
+                  <span className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.16em] text-white uppercase">
+                    View project <span aria-hidden="true">↗</span>
+                  </span>
+                </div>
+                <p className="mt-5 font-mono text-[10px] tracking-[0.15em] text-[#8E6234] uppercase">
+                  {project.index}
+                </p>
+                <h2 className="mt-2 font-display text-2xl tracking-[-0.02em] transition-colors group-hover:text-[#8E6234]">
+                  {project.title}
+                </h2>
+                <p className="mt-2 text-sm text-[#6A707A]">{project.location}</p>
+              </>
+            );
+
+            return project.detailRoute ? (
+              <Link
+                key={project.id}
+                to={project.detailRoute}
+                className="group block text-left"
+              >
+                {cardInner}
+              </Link>
+            ) : (
+              <button
+                key={project.id}
+                type="button"
+                onClick={() => onSelectProject(project)}
+                className="group text-left"
+              >
+                {cardInner}
+              </button>
+            );
+          })}
         </div>
 
         <div className="mt-16 flex flex-col gap-5 border-t border-[#D8D6D1] pt-8 md:flex-row md:items-center md:justify-between">

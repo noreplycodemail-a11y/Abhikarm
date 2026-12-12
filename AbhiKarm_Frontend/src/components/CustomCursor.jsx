@@ -59,9 +59,9 @@ export default function CustomCursor() {
         transition={{ type: 'spring', stiffness: 380, damping: 28 }}
         className="flex items-center justify-between gap-2 text-[10px] tracking-[0.16em] uppercase text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]"
       >
-        <span className="h-7 w-2 shrink-0 border-y-2 border-l-2 border-white" />
+        <span className="cursor-color-bracket h-7 w-2 shrink-0 border-y-2 border-l-2 border-white" />
         {label ? <span className="whitespace-nowrap">{label}</span> : null}
-        <span className="h-7 w-2 shrink-0 border-y-2 border-r-2 border-white" />
+        <span className="cursor-color-bracket h-7 w-2 shrink-0 border-y-2 border-r-2 border-white" />
       </motion.div>
     </motion.div>
   );
