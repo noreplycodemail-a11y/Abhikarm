@@ -35,6 +35,9 @@ import canttProposedSite from '../assets/cantt/proposed-site-plan.jpg';
 import warMuseumAerial from '../assets/war-museum/aerial-courtyard.jpg';
 import gangaSinchaiLobby from '../assets/pdf-projects/ganga-sinchai-page-11.jpg';
 import gangaSinchaiSolar from '../assets/pdf-projects/ganga-sinchai-page-25.jpg';
+import { HOSPITALITY_PROJECTS } from './hospitalityProjectsData';
+import { RESIDENTIAL_PROJECTS } from './residentialProjectsData';
+import { COMMERCIAL_PROJECTS } from './commercialProjectsData';
 
 export const STUDIO_INFO = {
   name: 'ABHIKARM',
@@ -196,51 +199,11 @@ export const FEATURED_PROJECTS = [
       'A 31.135-acre civic memorial and military heritage campus organized around Pancha Mahabhuta five-element gallery wings, naval courtyard, and Light & Sound amphitheatre.',
     deliverables: ['Museum Architecture', 'Master Planning', 'Memorial Plaza'],
   },
-  {
-    id: 'hill-resorts',
-    index: '06 / HILL HOSPITALITY',
-    title: 'Hill Resorts & Retreats',
-    verticalTag: 'HOSPITALITY',
-    location: 'Dhanachuli, Nainital (U.K.)',
-    category: 'Hospitality',
-    area: '24,000 sq.ft',
-    year: 'Completed',
-    image: dhanachuliHillResort,
-    summary:
-      'Stepped stone masonry, pitched hill eaves, and timber balconies tailored to rugged Himalayan terrain and panoramic valley views.',
-    deliverables: ['Hill Architecture', 'Site Grading', 'Timber Joinery'],
-  },
-  {
-    id: 'boutique-hotels',
-    index: '07 / BOUTIQUE HOTELS',
-    title: 'Boutique Hotels & Suites',
-    verticalTag: 'HERITAGE',
-    location: 'Husainganj, Lucknow',
-    category: 'Hospitality',
-    area: '18,500 sq.ft',
-    year: 'Completed',
-    image: townhouseArchedFacade,
-    summary:
-      'Classical arched urban hotel facades reimagined with tall glazed entry portals and warm hospitality interiors.',
-    deliverables: ['Facade Design', 'Hospitality Interiors', 'Lighting'],
-  },
-  {
-    id: 'commercial-retail',
-    index: '08 / RETAIL & OFFICES',
-    title: 'Commercial & Retail Hubs',
-    verticalTag: 'MIXED-USE',
-    location: 'Vibhuti Khand, Lucknow',
-    category: 'Commercial',
-    area: '36,000 sq.ft',
-    year: 'Completed',
-    image: gomtiCommercialComplex,
-    summary:
-      'Cantilevered timber soffits, angled metal screening, and high-visibility glazed retail podiums engineered for urban footfall.',
-    deliverables: ['Commercial Architecture', 'Facade Screening', 'PMC'],
-  },
+  ...HOSPITALITY_PROJECTS,
+  ...COMMERCIAL_PROJECTS,
   {
     id: 'executive-interiors',
-    index: '09 / EXECUTIVE INTERIORS',
+    index: '20 / EXECUTIVE INTERIORS',
     title: 'Corporate & Lounge Interiors',
     verticalTag: 'INTERIORS',
     location: 'Kanpur, Uttar Pradesh',
@@ -252,20 +215,7 @@ export const FEATURED_PROJECTS = [
       'Fluted walnut wall paneling, honed stone surfaces, concealed perimeter ceiling coves, and acoustic workspace planning.',
     deliverables: ['Interior Architecture', 'Lighting Design', 'Custom Joinery'],
   },
-  {
-    id: 'vastu-climate-villas',
-    index: '10 / VASTU & CLIMATE',
-    title: 'Jaali & Vastu Homes',
-    verticalTag: 'VASTU DESIGN',
-    location: 'Sushant Golf City, Lucknow',
-    category: 'Residential',
-    area: '5,800 sq.ft',
-    year: 'Completed',
-    image: sushantJaaliVilla,
-    summary:
-      'Perforated architectural jaali screens, planted terrace gardens, and Vastu-calibrated plans for natural daylight and privacy.',
-    deliverables: ['Vastu Planning', 'Climate Facades', 'Terrace Landscape'],
-  },
+  ...RESIDENTIAL_PROJECTS,
   // {
   //   id: 'public-infrastructure',
   //   index: '11 / HILL INFRASTRUCTURE',

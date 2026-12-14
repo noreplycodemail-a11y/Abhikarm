@@ -24,8 +24,7 @@ export default function ProjectsShowcase({ onSelectProject }) {
         </div>
       </div>
 
-      {/* Zero-Gap Mosaic (5 Columns on Desktop) */}
-      {/* Changed lg:grid-cols-4 to lg:grid-cols-5 */}
+      {/* Zero-Gap Mosaic (5 Columns on Desktop for balanced 5x6 grid) */}
       <div className="grid w-full grid-cols-1 gap-0 bg-[#0B0F17] sm:grid-cols-2 lg:grid-cols-5">
         {FEATURED_PROJECTS.map((item, idx) => {
           const targetRoute =
@@ -71,9 +70,7 @@ export default function ProjectsShowcase({ onSelectProject }) {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              // Delay calculation adjusted for 5 items per row
               transition={{ duration: 0.5, delay: (idx % 5) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              // Slightly adjusted height for 5 columns so they don't look too stretched
               className="group relative h-[280px] w-full overflow-hidden border-r border-b border-white/10 bg-[#0B0F17] sm:h-[300px] lg:h-[340px]"
             >
               {targetRoute ? (

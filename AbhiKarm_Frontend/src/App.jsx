@@ -25,6 +25,7 @@ import GalleryPage from './pages/GalleryPage';
 import BlogsPage from './pages/BlogsPage';
 import GangaSinchaiProjectPage from './pages/GangaSinchaiProjectPage';
 import SportsCentreProjectPage from './pages/SportsCentreProjectPage';
+import HospitalityProjectDetailPage from './pages/HospitalityProjectDetailPage';
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -151,6 +152,10 @@ export default function App() {
         <Route
           path="/work/sports-centre-cantt-lucknow"
           element={<SportsCentreProjectPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/work/:slug"
+          element={<HospitalityProjectDetailPage onOpenContact={() => setContactOpen(true)} />}
         />
         <Route
           path="/process"
