@@ -146,33 +146,71 @@ function StudioPage({ onOpenContact }) {
             </p>
           </div>
 
-          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* Portrait & Direct Contact */}
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#E2DFD7] bg-[#F7F6F2] p-3">
-                <div className="overflow-hidden rounded-xl bg-[#E4E1D9]">
-                  <img
-                    src={anshuPortrait}
-                    alt="Ar. Anshu Singh — Architect & Urban Planner, Co-Founder of Abhikarm"
-                    className="aspect-[3/4] w-full object-cover object-top"
-                  />
+          {/* Co-Founder 01: Ar. Anshu Singh */}
+          <div>
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              {/* Portrait */}
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-[#E2DFD7] bg-[#F7F6F2] p-3">
+                  <div className="overflow-hidden rounded-xl bg-[#E4E1D9]">
+                    <img
+                      src={anshuPortrait}
+                      alt="Ar. Anshu Singh — Architect & Urban Planner, Co-Founder of Abhikarm"
+                      className="aspect-[4/5] w-full object-cover object-top"
+                    />
+                  </div>
                 </div>
-                <div className="mt-3 space-y-2.5 rounded-xl border border-[#E2DFD7] bg-white p-4 md:p-5">
+              </div>
+
+              {/* Bio & Direct Contact */}
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
+                  Architect · Urban Planner
+                </p>
+                <h3 className="mt-2 font-display text-[clamp(2.2rem,4.2vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#0B0F17]">
+                  Ar. Anshu Singh
+                </h3>
+
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-4 py-2 text-xs text-[#424852]">
+                  <GraduationCap className="h-4 w-4 shrink-0 text-[#8E6234]" />
+                  <span>B.Arch, Government College of Architecture, Lucknow (1997)</span>
+                </div>
+
+                <div className="mt-7 space-y-5 text-base leading-[1.8] text-[#424852] md:text-[1.05rem]">
+                  <p>
+                    Anshu Singh holds a Bachelor of Architecture degree from the Government College of
+                    Architecture, Lucknow (1997). An architect and urban planner with practices in both
+                    Lucknow and the National Capital Region (NCR), her firm offers comprehensive
+                    architectural and project management consultancy services to a diverse clientele across
+                    the public and private sectors.
+                  </p>
+                  <p>
+                    With a distinguished career spanning over 27 years, the practice has undertaken a wide
+                    array of projects—varying in scale from single-family dwellings to multistoreyed
+                    apartment complexes, encompassing residential, commercial, industrial, and hospitality
+                    sectors. One of the hallmarks of her practice is the seamless integration of outdoor
+                    and indoor environments, creating a harmonious blend that incorporates natural elements
+                    into the built environment.
+                  </p>
+                </div>
+
+                {/* Direct Contact Bar */}
+                <div className="mt-7 grid gap-3 rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] p-4 sm:grid-cols-3 md:p-5">
                   <a
                     href="tel:+919628460460"
-                    className="flex items-center gap-3 text-sm text-[#0B0F17] transition-colors hover:text-[#8E6234]"
+                    className="flex items-start gap-2.5 text-sm text-[#0B0F17] transition-colors hover:text-[#8E6234]"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-[#8E6234]" />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8E6234]" />
                     <span className="font-mono text-xs tracking-[0.04em]">+91 96284 60460</span>
                   </a>
                   <a
                     href="mailto:anshusingh11@yahoo.co.in"
-                    className="flex items-center gap-3 text-sm text-[#0B0F17] transition-colors hover:text-[#8E6234]"
+                    className="flex items-start gap-2.5 text-sm text-[#0B0F17] transition-colors hover:text-[#8E6234]"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#8E6234]" />
-                    <span className="break-all text-sm">anshusingh11@yahoo.co.in</span>
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#8E6234]" />
+                    <span className="break-all text-xs md:text-sm">anshusingh11@yahoo.co.in</span>
                   </a>
-                  <div className="flex items-start gap-3 text-sm text-[#5A606D]">
+                  <div className="flex items-start gap-2.5 text-xs leading-snug text-[#5A606D] md:text-sm">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8E6234]" />
                     <span>2/75A, Vibhuti Khand, Gomti Nagar, Lucknow</span>
                   </div>
@@ -180,72 +218,39 @@ function StudioPage({ onOpenContact }) {
               </div>
             </div>
 
-            {/* Bio & Professional Affiliations */}
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-                Architect · Urban Planner
+            {/* Full-Width Leadership & Affiliations Below Portrait */}
+            <div className="mt-10 border-t border-[#E2DFD7] pt-8">
+              <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
+                Leadership &amp; Affiliations
               </p>
-              <h3 className="mt-2 font-display text-[clamp(2.2rem,4.2vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#0B0F17]">
-                Ar. Anshu Singh
-              </h3>
-
-              <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-4 py-2 text-xs text-[#424852]">
-                <GraduationCap className="h-4 w-4 shrink-0 text-[#8E6234]" />
-                <span>B.Arch, Government College of Architecture, Lucknow (1997)</span>
-              </div>
-
-              <div className="mt-7 space-y-5 text-base leading-[1.8] text-[#424852] md:text-[1.05rem]">
-                <p>
-                  Anshu Singh holds a Bachelor of Architecture degree from the Government College of
-                  Architecture, Lucknow (1997). An architect and urban planner with practices in both
-                  Lucknow and the National Capital Region (NCR), her firm offers comprehensive
-                  architectural and project management consultancy services to a diverse clientele across
-                  the public and private sectors.
-                </p>
-                <p>
-                  With a distinguished career spanning over 27 years, the practice has undertaken a wide
-                  array of projects—varying in scale from single-family dwellings to multistoreyed
-                  apartment complexes, encompassing residential, commercial, industrial, and hospitality
-                  sectors. One of the hallmarks of her practice is the seamless integration of outdoor
-                  and indoor environments, creating a harmonious blend that incorporates natural elements
-                  into the built environment.
-                </p>
-              </div>
-
-              {/* Roles & Institutional Affiliations */}
-              <div className="mt-9">
-                <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                  Leadership &amp; Affiliations
-                </p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {[
-                    [Building2, 'Co-Founder', 'Abhikarm — The Architect Studio'],
-                    [Compass, 'Director', 'KCAD, Bareilly (U.P.)'],
-                    [Award, 'Associate Member', 'ITPI (Institute of Town Planners, India)'],
-                    [Award, 'Vice President', 'LSR Team, LAA (Lucknow Architects Association)'],
-                  ].map(([Icon, role, org]) => (
-                    <div
-                      key={`${role}-${org}`}
-                      className="flex items-start gap-3.5 rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] p-4 md:p-5"
-                    >
-                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#8E6234]" />
-                      <div>
-                        <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
-                          {role}
-                        </p>
-                        <p className="mt-1 text-sm font-medium leading-snug text-[#0B0F17]">{org}</p>
-                      </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  [Building2, 'Co-Founder', 'Abhikarm — The Architect Studio'],
+                  [Compass, 'Director', 'KCAD, Bareilly (U.P.)'],
+                  [Award, 'Associate Member', 'ITPI (Institute of Town Planners, India)'],
+                  [Award, 'Vice President', 'LSR Team, LAA (Lucknow Architects Association)'],
+                ].map(([Icon, role, org]) => (
+                  <div
+                    key={`${role}-${org}`}
+                    className="flex items-start gap-3.5 rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] p-4 md:p-5"
+                  >
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#8E6234]" />
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
+                        {role}
+                      </p>
+                      <p className="mt-1 text-sm font-medium leading-snug text-[#0B0F17]">{org}</p>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
           {/* Co-Founder 02: Ar. Prashant Pal Singh */}
           <div className="mt-16 border-t border-[#E2DFD7] pt-16 md:mt-24 md:pt-20">
-            <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-              {/* Bio, Expertise & Achievements */}
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              {/* Bio, Pioneer Note & Core Expertise */}
               <div className="order-2 lg:order-1 lg:col-span-7">
                 <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
                   Co-Founder · Principal Architect
@@ -298,52 +303,55 @@ function StudioPage({ onOpenContact }) {
                     ))}
                   </div>
                 </div>
-
-                {/* Key Achievements */}
-                <div className="mt-8 rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] p-5 md:p-6">
-                  <p className="font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                    Key Achievements
-                  </p>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#424852]">
-                    <li className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B4834E]" />
-                      <span>
-                        Spearheaded the design and execution of diverse projects, contributing
-                        significantly to architectural evolution.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B4834E]" />
-                      <span>
-                        Pioneered sustainable design practices, integrating environmental considerations
-                        into project development.
-                      </span>
-                    </li>
-                  </ul>
-                </div>
               </div>
 
-              {/* Portrait & Professional Philosophy */}
+              {/* Portrait */}
               <div className="order-1 lg:order-2 lg:col-span-5">
                 <div className="overflow-hidden rounded-2xl border border-[#E2DFD7] bg-[#F7F6F2] p-3">
                   <div className="overflow-hidden rounded-xl bg-[#E4E1D9]">
                     <img
                       src={prashantPortrait}
                       alt="Ar. Prashant Pal Singh — Co-Founder & Principal Architect of Abhikarm"
-                      className="aspect-[3/4] w-full object-cover object-top"
+                      className="aspect-[4/5] w-full object-cover object-top"
                     />
                   </div>
-                  <div className="mt-3 rounded-xl bg-[#0B0F17] p-5 text-white md:p-6">
-                    <p className="font-mono text-[10px] tracking-[0.16em] text-[#E6C59C] uppercase">
-                      Professional Philosophy
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-white/85 md:text-base">
-                      Passionate about creating spaces that inspire and endure—believing in pushing the
-                      boundaries of design while maintaining a steadfast commitment to functionality,
-                      sustainability, and client satisfaction.
-                    </p>
-                  </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Key Achievements & Professional Philosophy Aligned Full Width Below Portrait */}
+            <div className="mt-10 grid items-stretch gap-5 lg:grid-cols-12">
+              <div className="flex flex-col justify-center rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] p-6 md:p-7 lg:col-span-7">
+                <p className="font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
+                  Key Achievements
+                </p>
+                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#424852] md:text-base">
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B4834E]" />
+                    <span>
+                      Spearheaded the design and execution of diverse projects, contributing
+                      significantly to architectural evolution.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B4834E]" />
+                    <span>
+                      Pioneered sustainable design practices, integrating environmental considerations
+                      into project development.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="flex flex-col justify-center rounded-xl bg-[#0B0F17] p-6 text-white md:p-7 lg:col-span-5">
+                <p className="font-mono text-[10px] tracking-[0.16em] text-[#E6C59C] uppercase">
+                  Professional Philosophy
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-white/85 md:text-base">
+                  Passionate about creating spaces that inspire and endure—believing in pushing the
+                  boundaries of design while maintaining a steadfast commitment to functionality,
+                  sustainability, and client satisfaction.
+                </p>
               </div>
             </div>
 

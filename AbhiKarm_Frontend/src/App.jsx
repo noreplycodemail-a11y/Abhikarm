@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Lenis from 'lenis';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 
 import CustomCursor from './components/CustomCursor';
 import FluidCursor from './components/FluidCursor';
@@ -9,13 +9,13 @@ import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import ScrollToTop from './components/ScrollToTop';
 import ProjectDrawer from './components/ProjectDrawer';
-import ContactModal from './components/ContactModal';
 import ContactCta from './components/ContactCta';
 import Footer from './components/Footer';
 import { smoothScrollTo } from './utils/scroll';
 import HomePage from './pages/HomePage';
 import StudioPage from './pages/StudioPage';
 import DisciplinesPage from './pages/DisciplinesPage';
+import DisciplineDetailPage from './pages/DisciplineDetailPage';
 import WorkPage from './pages/WorkPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import CanttParkingDetailPage from './pages/CanttParkingDetailPage';
@@ -27,14 +27,19 @@ import BlogDetailPage from './components/BlogDetailComponent/BlogDetailPage';
 import GangaSinchaiProjectPage from './pages/GangaSinchaiProjectPage';
 import SportsCentreProjectPage from './pages/SportsCentreProjectPage';
 import HospitalityProjectDetailPage from './pages/HospitalityProjectDetailPage';
+import ContactPage from './pages/ContactPage';
 
 export default function App() {
   const [ready, setReady] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [contactOpen, setContactOpen] = useState(false);
   const [blogModalOpen, setBlogModalOpen] = useState(false);
   const lenisRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleOpenContact = () => {
+    navigate('/contact');
+  };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
@@ -78,7 +83,7 @@ export default function App() {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    const modalOpen = Boolean(selectedProject || contactOpen || blogModalOpen);
+    const modalOpen = Boolean(selectedProject || blogModalOpen);
     if (modalOpen) {
       lenisRef.current?.stop();
       document.body.style.overflow = 'hidden';
@@ -89,7 +94,7 @@ export default function App() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedProject, contactOpen, blogModalOpen]);
+  }, [selectedProject, blogModalOpen]);
 
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-[#0B0F17]">
@@ -103,7 +108,7 @@ export default function App() {
       <Preloader onComplete={() => setReady(true)} />
       <CustomCursor />
       <FluidCursor />
-      <Navbar onOpenContact={() => setContactOpen(true)} />
+      <Navbar onOpenContact={handleOpenContact} />
 
       <Routes>
         <Route
@@ -111,7 +116,7 @@ export default function App() {
           element={
             <HomePage
               ready={ready}
-              onOpenContact={() => setContactOpen(true)}
+              onOpenContact={handleOpenContact}
               onSelectProject={setSelectedProject}
               onToggleBlogModal={setBlogModalOpen}
             />
@@ -119,76 +124,82 @@ export default function App() {
         />
         <Route
           path="/studio"
-          element={<StudioPage onOpenContact={() => setContactOpen(true)} />}
+          element={<StudioPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/disciplines"
-          element={<DisciplinesPage onOpenContact={() => setContactOpen(true)} />}
+          element={<DisciplinesPage onOpenContact={handleOpenContact} />}
+        />
+        <Route
+          path="/disciplines/:slug"
+          element={<DisciplineDetailPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/work"
           element={
             <WorkPage
-              onOpenContact={() => setContactOpen(true)}
+              onOpenContact={handleOpenContact}
               onSelectProject={setSelectedProject}
             />
           }
         />
         <Route
           path="/projects/csjm-community-centre"
-          element={<ProjectDetailPage onOpenContact={() => setContactOpen(true)} />}
+          element={<ProjectDetailPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/projects/cantt-multilevel-parking"
-          element={<CanttParkingDetailPage onOpenContact={() => setContactOpen(true)} />}
+          element={<CanttParkingDetailPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/projects/war-museum-lucknow"
-          element={<WarMuseumDetailPage onOpenContact={() => setContactOpen(true)} />}
+          element={<WarMuseumDetailPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/work/ganga-sinchai-bhawan"
-          element={<GangaSinchaiProjectPage onOpenContact={() => setContactOpen(true)} />}
+          element={<GangaSinchaiProjectPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/work/sports-centre-cantt-lucknow"
-          element={<SportsCentreProjectPage onOpenContact={() => setContactOpen(true)} />}
+          element={<SportsCentreProjectPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/work/:slug"
-          element={<HospitalityProjectDetailPage onOpenContact={() => setContactOpen(true)} />}
+          element={<HospitalityProjectDetailPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/process"
-          element={<ProcessPage onOpenContact={() => setContactOpen(true)} />}
+          element={<ProcessPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/gallery"
-          element={<GalleryPage onOpenContact={() => setContactOpen(true)} />}
+          element={<GalleryPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/blogs"
-          element={<BlogsPage onOpenContact={() => setContactOpen(true)} />}
+          element={<BlogsPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/blogs/:slug"
-          element={<BlogDetailPage onOpenContact={() => setContactOpen(true)} />}
+          element={<BlogDetailPage onOpenContact={handleOpenContact} />}
         />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <ContactCta onOpenContact={() => setContactOpen(true)} />
-      <Footer onOpenContact={() => setContactOpen(true)} />
+      {location.pathname !== '/contact' && <ContactCta onOpenContact={handleOpenContact} />}
+      <Footer onOpenContact={handleOpenContact} />
 
       <ScrollToTop />
 
       <ProjectDrawer
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-        onInquire={() => setContactOpen(true)}
+        onInquire={() => {
+          setSelectedProject(null);
+          handleOpenContact();
+        }}
       />
-
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }

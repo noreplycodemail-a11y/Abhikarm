@@ -8,10 +8,12 @@ const HOME_SHOWCASE_IDS = [
   'pristine-tower',
   'rahi-hotel-deoria',
   'kinder-closet-showroom',
+  'sports-centre-cantt-lucknow',
   'dr-office-ayodhya',
   'ayodhya-guest-house',
   'hestia-housing-lucknow',
   'residence-aliganj-rati-vyas',
+  'hardoi-residence',
 ];
 
 const HOME_SHOWCASE_PROJECTS = HOME_SHOWCASE_IDS.map((id) =>
@@ -44,8 +46,8 @@ export default function ProjectsShowcase({ onSelectProject }) {
         </div>
       </div>
 
-      {/* Zero-Gap 4x2 Mosaic (8 Curated Real Projects) */}
-      <div className="grid w-full grid-cols-1 gap-0 bg-[#0B0F17] sm:grid-cols-2 lg:grid-cols-4">
+      {/* Zero-Gap 5x2 Mosaic (10 Curated Real Projects) */}
+      <div className="grid w-full grid-cols-1 gap-0 bg-[#0B0F17] sm:grid-cols-2 lg:grid-cols-5">
         {HOME_SHOWCASE_PROJECTS.map((item, idx) => {
           const targetRoute =
             item.detailRoute || (idx === 0 ? '/projects/csjm-community-centre' : null);
@@ -90,7 +92,7 @@ export default function ProjectsShowcase({ onSelectProject }) {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.5, delay: (idx % 4) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.5, delay: (idx % 5) * 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="group relative aspect-[4/3] w-full overflow-hidden border-r border-b border-white/10 bg-[#0B0F17]"
             >
               {targetRoute ? (

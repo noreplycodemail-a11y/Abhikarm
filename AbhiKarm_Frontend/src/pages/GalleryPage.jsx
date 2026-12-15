@@ -19,7 +19,7 @@ function GalleryPage({ onOpenContact }) {
           </p>
         </div>
 
-        <div className="grid auto-rows-[230px] gap-4 sm:grid-cols-2 md:auto-rows-[260px] lg:grid-cols-3">
+        <div className="grid auto-rows-[280px] gap-4 sm:auto-rows-[320px] sm:grid-cols-2 lg:auto-rows-[360px] lg:grid-cols-3">
           {GALLERY_STRIP.map((item, idx) => {
             const spanClass =
               idx === 0 || idx === 5

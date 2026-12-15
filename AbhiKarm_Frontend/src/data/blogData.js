@@ -2,6 +2,11 @@ import ratiVyasAliganj from '../assets/residential/Residence at Aliganj For Rati
 import sportsCanttCover from '../assets/pdf-projects/sports-cantt-cover.jpg';
 import sandeepDrawingRoom from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.JPG';
 import gangaSinchaiCover from '../assets/pdf-projects/ganga-sinchai-cover.jpg';
+import pristineTowerFacade from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).jpg';
+import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.jpg';
+import brijeshBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.jpeg';
+import warMuseumAerial from '../assets/war-museum/aerial-courtyard.jpg';
+import hardoiAtriumHero from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.jpg';
 
 export const BLOG_POSTS = [
   {
@@ -86,6 +91,111 @@ export const BLOG_POSTS = [
       'Incorporate rhythmic glazed arches and double-height atriums to cut daytime lighting loads.',
       'Specify campus-wide rainwater harvesting recharge pits and granite forecourts.',
       'Balance ceremonial civic scale with shaded entry aprons and low-maintenance stone facades.',
+    ],
+  },
+  {
+    id: 'high-street-mixed-use-lounges',
+    category: 'Commercial',
+    date: 'Jul 2026',
+    readTime: '4 min read',
+    author: 'Abhikarm Commercial Desk',
+    title: 'High-Street Retail & Rooftop Hospitality on Urban Corner Plots',
+    excerpt:
+      'Transforming tight commercial corners into multi-level destinations with shaded colonnades and tensile rooftop lounges.',
+    image: pristineTowerFacade,
+    content: [
+      'Urban corner sites across rapidly growing Indian cities offer immense commercial visibility—yet frequently struggle with pedestrian clutter, unshaded shopfronts, and underutilized upper terrace levels.',
+      'At projects like Pristine Tower in Lucknow, our studio introduces a double-tier colonnaded retail arcade sheltered beneath a continuous curved podium soffit, while pulling vertical lift and stair circulation into an expressive glazed core.',
+      'By crowning the building with a lightweight tensile fabric canopy, previously harsh open terraces transform into high-value evening lounges and open-air dining decks.',
+    ],
+    takeaways: [
+      'Use continuous curved podium canopies to give multi-brand retail facades visual unity.',
+      'Separate customer circulation cores along bright corner towers to maximize shop frontage.',
+      'Activate rooftop decks with tensile shade structures for year-round evening hospitality.',
+    ],
+  },
+  {
+    id: 'jaali-screens-solar-control',
+    category: 'Architecture',
+    date: 'Jun 2026',
+    readTime: '3 min read',
+    author: 'Abhikarm Climate Lab',
+    title: 'Perforated Jaali Screens: Turning Harsh Western Sun into Soft Daylight',
+    excerpt:
+      'Why contemporary metal and stone jaalis remain one of North India’s smartest tools for privacy, airflow, and thermal comfort.',
+    image: sushantJaaliVilla,
+    content: [
+      'Full-height windows bring welcome brightness to urban homes, but unshaded south- and west-facing glass quickly overheats bedrooms and forces reliance on opaque blackout curtains.',
+      'Drawing from timeless North Indian architectural craft, perforated jaali panels act as a breathable thermal skin—breaking direct glare while allowing gentle dusk breezes to circulate across recessed balconies.',
+      'Whether laser-cut in powder-coated aluminum or carved in stone, a thoughtfully scaled jaali layer frames greenery outside while protecting indoor serenity.',
+    ],
+    takeaways: [
+      'Mount jaali screens 18–30 inches ahead of glazing to create a self-shading air cushion.',
+      'Pair recessed planter ledges behind perforated panels to naturally cool incoming air.',
+      'Coordinate aperture density with bedroom privacy needs facing neighboring streets.',
+    ],
+  },
+  {
+    id: 'bedroom-suites-natural-timber',
+    category: 'Interiors',
+    date: 'May 2026',
+    readTime: '4 min read',
+    author: 'Abhikarm Interiors Studio',
+    title: 'Restorative Residential Suites: Timber Ceilings & Balcony Thresholds',
+    excerpt:
+      'Designing sunlit personal bedrooms where layered draperies, warm wood soffits, and terrace greens foster daily calm.',
+    image: brijeshBedroom,
+    content: [
+      'A truly restful bedroom balances soft acoustic warmth with an effortless visual connection to natural morning light and greenery outside.',
+      'In bespoke residences such as Brijesh Ji’s home, we articulate overhead planes with richly grained timber ceiling coffers integrated alongside concealed HVAC slots and flush warm recessed downlights.',
+      'Paired with full-height sliding glass doors opening onto planted balcony sit-outs and dual sheer-and-blackout linen layers, every suite shifts smoothly from sunlit mornings to quiet evenings.',
+    ],
+    takeaways: [
+      'Treat the bedroom ceiling as a fifth elevation using inset walnut or teak wood veneers.',
+      'Combine translucent sheer curtains with full blackout tracks for flexible daylight control.',
+      'Extend indoor floor tiles onto compact planted balconies to visually enlarge compact suites.',
+    ],
+  },
+  {
+    id: 'civic-masterplans-urban-green',
+    category: 'Planning',
+    date: 'Apr 2026',
+    readTime: '5 min read',
+    author: 'Ar. Anshu Singh · ITPI',
+    title: 'Master Planning Civic Campuses Around Pedestrian Spines & Heritage Identity',
+    excerpt:
+      'How multi-acre cultural and institutional campuses balance monumental form, barrier-free circulation, and ecological lawns.',
+    image: warMuseumAerial,
+    content: [
+      'Large civic campuses often feel overwhelming when buildings are dropped into isolated parking lots with little attention to how visitors walk between galleries, lawns, and memorials.',
+      'In proposals such as the 31.135-acre War Memorial Museum campus in Lucknow, concentric gallery wings wrap around a tranquil central water courtyard—turning movement itself into a choreographed spatial sequence.',
+      'By keeping service and coach parking discreetly on the outer ring, the heart of the campus stays shaded, pedestrian-safe, and rooted in ecological calm.',
+    ],
+    takeaways: [
+      'Anchor large multi-acre sites with one unmistakable central courtyard or reflective water court.',
+      'Separate tour bus and service vehicular loops at the campus edge for safe pedestrian plazas.',
+      'Plan rainwater catchment swales alongside outdoor amphitheatres and ceremonial walkways.',
+    ],
+  },
+  {
+    id: 'double-height-atriums-craft',
+    category: 'Architecture',
+    date: 'Mar 2026',
+    readTime: '4 min read',
+    author: 'Ar. Prashant Pal Singh',
+    title: 'Double-Height Atriums: Bringing Sky, Volume & Grandeur Inside Homes',
+    excerpt:
+      'Using clerestory domes, sculptural staircases, and stacked galleries to anchor multigenerational Indian residences.',
+    image: hardoiAtriumHero,
+    content: [
+      'In multi-storey family residences across Uttar Pradesh, individual floors can easily feel disconnected if circulation is tucked inside dark staircase wells.',
+      'By carving out a central double-height lobby beneath sunlit clerestory windows or a coffered skylight dome, the home gains a radiant shared heart where light filters cleanly down to the ground floor.',
+      'Beyond visual drama, stacked central volumes promote natural thermal stack effect—allowing warm indoor air to rise cleanly upward while connecting family life across every level.',
+    ],
+    takeaways: [
+      'Use upper-level clerestory glazing inside central atriums to illuminate deep floor plates.',
+      'Keep upper-floor gallery balustrades visually light with sleek timber handrails and tempered glass.',
+      'Leverage vertical atrium height for passive warm-air exhaust and seasonal comfort.',
     ],
   },
 ];
