@@ -23,6 +23,7 @@ import WarMuseumDetailPage from './pages/WarMuseumDetailPage';
 import ProcessPage from './pages/ProcessPage';
 import GalleryPage from './pages/GalleryPage';
 import BlogsPage from './pages/BlogsPage';
+import BlogDetailPage from './components/BlogDetailComponent/BlogDetailPage';
 import GangaSinchaiProjectPage from './pages/GangaSinchaiProjectPage';
 import SportsCentreProjectPage from './pages/SportsCentreProjectPage';
 import HospitalityProjectDetailPage from './pages/HospitalityProjectDetailPage';
@@ -168,6 +169,10 @@ export default function App() {
         <Route
           path="/blogs"
           element={<BlogsPage onOpenContact={() => setContactOpen(true)} />}
+        />
+        <Route
+          path="/blogs/:slug"
+          element={<BlogDetailPage onOpenContact={() => setContactOpen(true)} />}
         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

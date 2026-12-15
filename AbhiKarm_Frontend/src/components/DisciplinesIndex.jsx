@@ -78,7 +78,7 @@ export default function DisciplinesIndex() {
               <span>What We Do</span>
             </div>
             <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.06] tracking-[-0.02em] text-[#0B0F17]">
-              Five core disciplines
+              Five Core Disciplines
             </h2>
           </div>
         </div>

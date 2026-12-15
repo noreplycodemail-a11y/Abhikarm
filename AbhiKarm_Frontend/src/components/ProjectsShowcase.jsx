@@ -1,6 +1,22 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { FEATURED_PROJECTS } from '../data/studioData';
+
+const HOME_SHOWCASE_IDS = [
+  'sarojini-nagar-a17-villa',
+  'pristine-tower',
+  'rahi-hotel-deoria',
+  'kinder-closet-showroom',
+  'dr-office-ayodhya',
+  'ayodhya-guest-house',
+  'hestia-housing-lucknow',
+  'residence-aliganj-rati-vyas',
+];
+
+const HOME_SHOWCASE_PROJECTS = HOME_SHOWCASE_IDS.map((id) =>
+  FEATURED_PROJECTS.find((project) => project.id === id)
+).filter(Boolean);
 
 export default function ProjectsShowcase({ onSelectProject }) {
   return (
@@ -14,19 +30,23 @@ export default function ProjectsShowcase({ onSelectProject }) {
               <span>Selected Work &amp; Services</span>
             </div>
             <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.06] tracking-[-0.02em] text-[#0B0F17]">
-              Built &amp; ongoing Projects
+              Built &amp; Ongoing Projects
             </h2>
           </div>
 
-          {/* <p className="font-mono text-xs tracking-[0.14em] uppercase text-[#5A606D]">
-            10 Practice Sectors
-          </p> */}
+          <Link
+            to="/work"
+            className="inline-flex w-fit items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase text-[#5A606D] transition-colors hover:text-[#8E6234]"
+          >
+            <span>View All {FEATURED_PROJECTS.length} Projects</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
 
-      {/* Zero-Gap Mosaic (5 Columns on Desktop for balanced 5x6 grid) */}
-      <div className="grid w-full grid-cols-1 gap-0 bg-[#0B0F17] sm:grid-cols-2 lg:grid-cols-5">
-        {FEATURED_PROJECTS.map((item, idx) => {
+      {/* Zero-Gap 4x2 Mosaic (8 Curated Real Projects) */}
+      <div className="grid w-full grid-cols-1 gap-0 bg-[#0B0F17] sm:grid-cols-2 lg:grid-cols-4">
+        {HOME_SHOWCASE_PROJECTS.map((item, idx) => {
           const targetRoute =
             item.detailRoute || (idx === 0 ? '/projects/csjm-community-centre' : null);
 
@@ -41,24 +61,24 @@ export default function ProjectsShowcase({ onSelectProject }) {
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
-              {/* Hover Dark Scrim */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/90 via-[#070A10]/35 to-[#070A10]/15 transition-opacity duration-400 lg:opacity-0 lg:group-hover:opacity-100" />
+              {/* Hover Dark Scrim for clear text visibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/70 via-[#070A10]/20 to-[#070A10]/50 transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100" />
 
               {/* Card Content Overlay */}
               <div className="relative z-10 flex h-full flex-col justify-between p-5 md:p-6">
                 {/* Horizontal project title */}
                 <div className="w-full text-center transition-all duration-300 lg:opacity-0 lg:-translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
-                  <h3 className="mx-auto max-w-[90%] font-sans text-sm font-medium uppercase tracking-[0.12em] text-white md:text-base">
+                  <h3 className="mx-auto max-w-[92%] font-sans text-sm font-semibold uppercase tracking-[0.12em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)] md:text-base">
                     {item.title}
                   </h3>
                 </div>
 
                 {/* Vertical category label */}
                 <div className="absolute bottom-6 left-5 flex flex-col items-center gap-4 transition-all duration-300 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0">
-                  <span className="block [writing-mode:vertical-rl] rotate-180 font-mono text-[12px] tracking-[0.2em] text-white uppercase md:text-[13px]">
+                  <span className="block [writing-mode:vertical-rl] rotate-180 font-mono text-[12px] tracking-[0.2em] text-white uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)] md:text-[13px]">
                     {item.verticalTag}
                   </span>
-                  <span aria-hidden="true" className="h-8 w-px bg-white/80" />
+                  <span aria-hidden="true" className="h-8 w-px bg-white/85" />
                 </div>
               </div>
             </>
@@ -70,8 +90,8 @@ export default function ProjectsShowcase({ onSelectProject }) {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.5, delay: (idx % 5) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative h-[280px] w-full overflow-hidden border-r border-b border-white/10 bg-[#0B0F17] sm:h-[300px] lg:h-[340px]"
+              transition={{ duration: 0.5, delay: (idx % 4) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative aspect-[4/3] w-full overflow-hidden border-r border-b border-white/10 bg-[#0B0F17]"
             >
               {targetRoute ? (
                 <Link

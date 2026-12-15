@@ -1,3 +1,4 @@
+import DisciplinesIndex from '../components/DisciplinesIndex';
 import { PROCESS_STEPS, STUDIO_INFO } from '../data/studioData';
 
 function ProcessPage({ onOpenContact }) {
@@ -56,6 +57,8 @@ function ProcessPage({ onOpenContact }) {
           </button>
         </div>
       </section>
+
+      <DisciplinesIndex />
     </main>
   );
 }

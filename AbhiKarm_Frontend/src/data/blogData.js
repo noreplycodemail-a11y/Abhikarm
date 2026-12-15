@@ -1,7 +1,7 @@
-import hero3Villa from '../assets/hero/hero-3-villa.jpg';
-import hero2Commercial from '../assets/hero/hero-2-commercial.jpg';
-import gal4 from '../assets/media/gal-4.jpg';
-import hero1Civic from '../assets/hero/hero-1-civic.jpg';
+import ratiVyasAliganj from '../assets/residential/Residence at Aliganj For Rati vyas.jpg';
+import sportsCanttCover from '../assets/pdf-projects/sports-cantt-cover.jpg';
+import sandeepDrawingRoom from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.JPG';
+import gangaSinchaiCover from '../assets/pdf-projects/ganga-sinchai-cover.jpg';
 
 export const BLOG_POSTS = [
   {
@@ -13,7 +13,7 @@ export const BLOG_POSTS = [
     title: 'Climate-Responsive Courtyards for North Indian Summers',
     excerpt:
       'How shaded water courts, sandstone thermal mass, and deep cantilevers reduce indoor heat gain naturally.',
-    image: hero3Villa,
+    image: ratiVyasAliganj,
     content: [
       'Across North India, peak summer temperatures demand architecture that responds to sun path and wind direction before relying on mechanical cooling.',
       'By introducing shaded courtyard verandas, serene reflecting water planes, and cantilevered concrete overhangs, buildings create micro-climatic cooling that naturally softens afternoon heat.',
@@ -34,7 +34,7 @@ export const BLOG_POSTS = [
     title: 'Vastu & Daylight: Balancing Sandstone Mass with Modern Glass',
     excerpt:
       'Aligning traditional spatial geometry with deep metal louvers and warm golden-hour natural illumination.',
-    image: hero2Commercial,
+    image: sportsCanttCover,
     content: [
       'Modern commercial campuses and homes often wonder whether crisp contemporary glass facades and Vastu Shastra principles can coexist comfortably in Indian climates.',
       'When viewed through an architectural lens, Vastu aligns naturally with solar geometry—welcoming low-angle morning light in the north-east while shielding glazed corners with vertical bronze louvers and sandstone mass.',
@@ -55,7 +55,7 @@ export const BLOG_POSTS = [
     title: 'Fluid Timber Ceilings & Warm Stone: Craft That Ages Gracefully',
     excerpt:
       'Pairing sculpted natural oak geometry with honed limestone and warm 2700K indirect cove lighting.',
-    image: gal4,
+    image: sandeepDrawingRoom,
     content: [
       'Overly ornate interior finishes quickly feel dated, whereas honest materials—sculpted oak ceiling planes, travertine flooring, and lime-plastered walls—gain patina over decades.',
       'The key to serene interior craft lies in tactile continuity: balancing expansive glazing with warm acoustic timber ribbons and low-glare cove illumination.',
@@ -76,7 +76,7 @@ export const BLOG_POSTS = [
     title: 'Daylit Civic Arches & Rainwater Harvesting in Public Campuses',
     excerpt:
       'Designing university and public buildings that combine timeless monumental geometry with water & energy resilience.',
-    image: hero1Civic,
+    image: gangaSinchaiCover,
     content: [
       'Large civic complexes, offices, and university centers carry decades of operational energy demand—making early architectural decisions the highest-leverage sustainability tool.',
       'Building on our early rainwater harvesting initiatives at Amausi Airport and Dr. Ram Manohar Lohia Park in Lucknow since 2002, our practice integrates groundwater recharge and full-height arched daylight atriums as core infrastructure.',
