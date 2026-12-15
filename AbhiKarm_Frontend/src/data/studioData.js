@@ -6,18 +6,9 @@ import hero1Civic from '../assets/hero/hero-1-civic.jpg';
 import hero2Civic from '../assets/hero/hero-2-civic.jpg';
 import hero2Commercial from '../assets/hero/hero-2-commercial.jpg';
 import hero3Villa from '../assets/hero/hero-3-villa.jpg';
-import proj1 from '../assets/pdf-projects/csjm-community-front.jpg';
-import proj2 from '../assets/media/proj-2.jpg';
-import studio1 from '../assets/media/studio-1.jpg';
-import studio2 from '../assets/media/studio-2.jpg';
 import studio3 from '../assets/media/studio-3.jpg';
-import svc2 from '../assets/media/svc-2.jpg';
-import svc3 from '../assets/media/svc-3.jpg';
-import svc5 from '../assets/media/svc-5.jpg';
 import gal1 from '../assets/media/gal-1.jpg';
-import gal2 from '../assets/media/gal-2.jpg';
 import gal3 from '../assets/media/gal-3.jpg';
-import gal4 from '../assets/media/gal-4.jpg';
 import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.jpg';
 import aabhaResidenceExterior from '../assets/pdf-projects/aabha-residence-exterior.jpg';
 import townhouseArchedFacade from '../assets/pdf-projects/townhouse-arched-facade.jpg';
@@ -35,6 +26,11 @@ import canttProposedSite from '../assets/cantt/proposed-site-plan.jpg';
 import warMuseumAerial from '../assets/war-museum/aerial-courtyard.jpg';
 import gangaSinchaiLobby from '../assets/pdf-projects/ganga-sinchai-page-11.jpg';
 import gangaSinchaiSolar from '../assets/pdf-projects/ganga-sinchai-page-25.jpg';
+import pristineTowerFacade from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).jpg';
+import drSandeepInterior from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.JPG';
+import naveenCommercialPortrait from '../assets/Commercial/naveen ji comm/final.jpg';
+import chitrakootCourtyard from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).jpg';
+import brijeshSunlitBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.jpeg';
 import { HOSPITALITY_PROJECTS } from './hospitalityProjectsData';
 import { RESIDENTIAL_PROJECTS } from './residentialProjectsData';
 import { COMMERCIAL_PROJECTS } from './commercialProjectsData';
@@ -93,31 +89,31 @@ export const DISCIPLINES = [
     id: '01',
     title: 'Architecture',
     scope: 'Residential · Commercial · Institutional',
-    image: proj1,
+    image: pristineTowerFacade,
   },
   {
     id: '02',
     title: 'Interiors',
     scope: 'Hospitality · Living · Workspaces',
-    image: studio2,
+    image: drSandeepInterior,
   },
   {
     id: '03',
     title: 'Vastu & Climate',
     scope: 'Orientation · Daylight · Passive Cooling',
-    image: gal2,
+    image: sushantJaaliVilla,
   },
   {
     id: '04',
     title: 'Master Planning',
     scope: 'Townships · Campuses · Urban Rehabilitation',
-    image: studio1,
+    image: warMuseumAerial,
   },
   {
     id: '05',
     title: 'Turnkey & PMC',
     scope: 'Execution · Engineering · Delivery',
-    image: svc5,
+    image: gangaSinchaiCover,
   },
 ];
 
@@ -261,13 +257,14 @@ export const FEATURED_PROJECTS = [
 ];
 
 export const GALLERY_STRIP = [
-  { image: hestiaHousingExt, caption: 'Hestia Residential Towers · Gomti Nagar Ext., Lucknow' },
+  { image: dhanachuliHillResort, caption: 'Dhanachuli Hill Resort · Nainital Valley Terrace' },
   { image: townhouseArchedFacade, caption: 'OYO Town House · Arched Boutique Facade, Husainganj' },
-  { image: proj2, caption: 'Private Residence Lounge · Warm Cove Illumination' },
-  { image: svc2, caption: 'Sculptural Parametric Gallery · Form Study' },
-  { image: svc3, caption: 'Executive Penthouse · Bespoke Sculpted Chandelier' },
-  { image: gal4, caption: 'Organic Timber Salon · Fluid Acoustic Ceiling' },
-  { image: gal2, caption: 'Deep Overhang Timber Deck · Passive Climate Study' },
+  { image: naveenCommercialPortrait, caption: 'Naveen Ji Commercial Complex · Cantilevered Louver Canopy' },
+  { image: drSandeepInterior, caption: 'Dr. Sandeep Tiwari Residence · Double-Height Drawing Room' },
+  { image: chitrakootCourtyard, caption: 'Residence at Chitrakoot · Travertine & Timber Elevation' },
+  { image: csjmHero, caption: 'CSJM University Community Centre · Louvered Institutional Facade' },
+  { image: brijeshSunlitBedroom, caption: 'Brijesh Ji Residence · Sunlit Timber-Coffered Suite' },
+  { image: warMuseumAerial, caption: 'War Memorial Museum, Lucknow · Central Reflective Courtyard' },
 ];
 
 export const PROCESS_STEPS = [

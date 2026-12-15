@@ -21,15 +21,19 @@ function GalleryPage({ onOpenContact }) {
 
         <div className="grid auto-rows-[230px] gap-4 sm:grid-cols-2 md:auto-rows-[260px] lg:grid-cols-3">
           {GALLERY_STRIP.map((item, idx) => {
-            const wide = idx === 0 || idx === 4;
-            const tall = idx === 2 || idx === 5;
+            const spanClass =
+              idx === 0 || idx === 5
+                ? 'sm:col-span-2 lg:col-span-2'
+                : idx === 7
+                  ? 'lg:col-span-2'
+                  : idx === 2
+                    ? 'lg:row-span-2'
+                    : '';
 
             return (
               <figure
                 key={`${item.caption}-${idx}`}
-                className={`group relative overflow-hidden bg-[#D8D6D1] ${
-                  wide ? 'sm:col-span-2 lg:col-span-2' : ''
-                } ${tall ? 'row-span-2' : ''}`}
+                className={`group relative overflow-hidden bg-[#D8D6D1] ${spanClass}`}
               >
                 <img
                   src={item.image}
