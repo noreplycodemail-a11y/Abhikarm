@@ -32,7 +32,7 @@ export default function ContactCta({ onOpenContact }) {
         className="absolute inset-0 bg-gradient-to-t from-[#070A10]/40 via-transparent to-[#070A10]/10"
       />
 
-      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1380px] flex-col justify-center gap-10 px-5 py-24 md:px-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1380px] flex-col justify-end gap-10 px-5 py-20 md:px-10 md:py-28 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
         <div className="max-w-4xl">
           <div className="mb-6 flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-[#F7CE86] uppercase md:text-xs drop-shadow-md">
             <span className="h-px w-9 bg-[#F7CE86]" />
@@ -53,10 +53,14 @@ export default function ContactCta({ onOpenContact }) {
         <button
           type="button"
           onClick={onOpenContact}
-          className="group inline-flex w-fit shrink-0 items-center gap-4 bg-white px-7 py-4 font-mono text-xs tracking-[0.12em] text-[#0B0F17] uppercase shadow-xl transition-colors hover:bg-[#B4834E] hover:text-white md:px-8 md:py-5"
+          className="group inline-flex w-fit shrink-0 items-center gap-5 rounded-full border border-[#F0CFA4]/45 bg-[#070A10]/70 p-2 pl-7 text-white shadow-[0_14px_40px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F0CFA4] hover:bg-[#B4834E] cursor-pointer"
         >
-          <span>Free Consultation</span>
-          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+          <span className="font-mono text-xs tracking-[0.16em] uppercase">
+            Free Consultation
+          </span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B4834E] text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#0B0F17]">
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
         </button>
       </div>
     </section>

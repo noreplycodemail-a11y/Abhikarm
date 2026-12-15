@@ -1,4 +1,6 @@
 import { Compass, Layers, PenTool, Ruler, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { STUDIO_INFO } from '../data/studioData';
 import sitePlanImg from '../assets/cantt/proposed-site-plan.jpg';
 import conceptFacadeImg from '../assets/csjm/facade-opt4-main.jpg';
@@ -72,86 +74,80 @@ const PROCESS_PHASES = [
 function ProcessPage({ onOpenContact }) {
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
-      <section className="mx-auto max-w-[1380px] px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-20">
-        {/* Header */}
-        <div className="grid gap-8 border-b border-[#D8D6D1] pb-10 md:grid-cols-[1fr_0.55fr] md:items-end md:pb-14">
-          <div>
-            <p className="mb-4 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-              Our 5-Stage Process
-            </p>
-            <h1 className="max-w-4xl font-display text-[clamp(2.5rem,5vw,4.8rem)] leading-[0.98] tracking-[-0.045em]">
-              From first question
-              <span className="block text-[#8E6234]">to built reality.</span>
-            </h1>
-          </div>
-          <p className="max-w-xl text-base leading-relaxed text-[#5A606D] md:justify-self-end md:text-lg">
-            {STUDIO_INFO.manifesto}
-          </p>
-        </div>
+      <PageHero
+        image={workingDrawingImg}
+        imageAlt="Ganga Sinchai Bhawan architectural elevation by Abhikarm"
+        projectCredit="Ganga Sinchai Bhawan · Lucknow"
+        breadcrumb="Process"
+        eyebrow="Our 5-Stage Process"
+        title="From first question"
+        accentTitle="to built reality."
+        description={STUDIO_INFO.manifesto}
+      />
 
+      <section className="mx-auto max-w-[1380px] px-5 pb-20 pt-12 md:px-10 md:pb-28 md:pt-16">
         {/* 5 Architectural Process Stages */}
-        <div className="mt-12 space-y-6 md:mt-16 md:space-y-8">
-          {PROCESS_PHASES.map((step) => {
+        <div className="space-y-6 md:space-y-8">
+          {PROCESS_PHASES.map((step, idx) => {
             const Icon = step.icon;
             return (
-              <article
-                key={step.num}
-                className="group grid items-center gap-6 rounded-2xl border border-[#E2DFD7] bg-white p-5 transition-colors hover:border-[#B4834E]/60 sm:p-7 lg:grid-cols-12 lg:gap-10 lg:p-9"
-              >
-                {/* Text & Deliverables */}
-                <div className="lg:col-span-7">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-display text-3xl font-medium tracking-[-0.04em] text-[#B4834E] md:text-4xl">
-                      {step.num}
-                    </span>
-                    <span className="h-4 w-px bg-[#D8D6D1]" />
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                      <Icon className="h-3.5 w-3.5" />
-                      {step.phase}
-                    </span>
-                    <span className="ml-auto rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-[#5A606D] uppercase">
-                      {step.timeline}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-4 font-display text-2xl font-medium tracking-[-0.025em] text-[#0B0F17] md:text-3xl">
-                    {step.title}
-                  </h2>
-
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5A606D] md:text-base">
-                    {step.description}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {step.deliverables.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.1em] text-[#0B0F17] uppercase"
-                      >
-                        {item}
+              <RevealBlock key={step.num} delay={idx * 0.05}>
+                <article className="group grid items-center gap-6 border border-[#E2DFD7] bg-white p-5 transition-colors hover:border-[#B4834E]/60 sm:p-7 lg:grid-cols-12 lg:gap-10 lg:p-9">
+                  {/* Text & Deliverables */}
+                  <div className="lg:col-span-7">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-display text-3xl font-medium tracking-[-0.04em] text-[#B4834E] md:text-4xl">
+                        {step.num}
                       </span>
-                    ))}
-                  </div>
-                </div>
+                      <span className="h-4 w-px bg-[#D8D6D1]" />
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
+                        <Icon className="h-3.5 w-3.5" />
+                        {step.phase}
+                      </span>
+                      <span className="ml-auto border border-[#E2DFD7] bg-[#F7F6F2] px-3 py-1 font-mono text-[10px] tracking-[0.12em] text-[#5A606D] uppercase">
+                        {step.timeline}
+                      </span>
+                    </div>
 
-                {/* Visual Plate */}
-                <div className="lg:col-span-5">
-                  <div className="overflow-hidden rounded-xl border border-[#E2DFD7] bg-[#F7F6F2]">
-                    <img
-                      src={step.image}
-                      alt={step.imageAlt}
-                      loading="lazy"
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <h2 className="mt-4 font-display text-2xl font-medium tracking-[-0.025em] text-[#0B0F17] md:text-3xl">
+                      {step.title}
+                    </h2>
+
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5A606D] md:text-base">
+                      {step.description}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {step.deliverables.map((item) => (
+                        <span
+                          key={item}
+                          className="border border-[#E2DFD7] bg-[#F7F6F2] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.1em] text-[#0B0F17] uppercase"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </article>
+
+                  {/* Visual Plate with Architectural Curtain Wipe */}
+                  <CurtainPlate delay={0.1} className="lg:col-span-5">
+                    <div className="overflow-hidden border border-[#E2DFD7] bg-[#F7F6F2]">
+                      <img
+                        src={step.image}
+                        alt={step.imageAlt}
+                        loading="lazy"
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                  </CurtainPlate>
+                </article>
+              </RevealBlock>
             );
           })}
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-12 flex flex-col gap-6 rounded-2xl bg-[#0B0F17] p-7 text-white md:mt-16 md:flex-row md:items-center md:justify-between md:p-10">
+        <RevealBlock className="mt-12 flex flex-col gap-6 bg-[#0B0F17] p-7 text-white md:mt-16 md:flex-row md:items-center md:justify-between md:p-10">
           <div>
             <p className="font-mono text-[10px] tracking-[0.16em] text-[#E6C59C] uppercase">
               Ready to begin?
@@ -168,7 +164,7 @@ function ProcessPage({ onOpenContact }) {
             <span>Start a conversation</span>
             <ArrowUpRight className="h-4 w-4" />
           </button>
-        </div>
+        </RevealBlock>
       </section>
     </main>
   );

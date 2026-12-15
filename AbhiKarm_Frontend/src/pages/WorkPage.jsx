@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import PageHero from '../components/PageHero';
+import { RevealBlock } from '../components/ArchitecturalMotion';
 import { FEATURED_PROJECTS } from '../data/studioData';
+import workHeroImg from '../assets/csjm/facade-opt4-main.jpg';
 
 const PROJECT_CATEGORIES = ['All', ...new Set(FEATURED_PROJECTS.map((project) => project.category))];
 
@@ -13,22 +17,18 @@ function WorkPage({ onOpenContact, onSelectProject }) {
 
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
-      <section className="mx-auto max-w-[1380px] px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-20">
-        <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="mb-4 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-              Selected work
-            </p>
-            <h1 className="max-w-3xl font-display text-[clamp(2.5rem,5vw,5rem)] leading-[0.98] tracking-[-0.045em]">
-              Places made to
-              <span className="block text-[#8E6234]">stand the test of time.</span>
-            </h1>
-          </div>
-          <p className="max-w-lg text-base leading-relaxed text-[#5A606D] md:text-lg">
-            A selection of homes, workplaces, hospitality projects, and civic spaces shaped by their
-            context.
-          </p>
-        </div>
+      <PageHero
+        image={workHeroImg}
+        imageAlt="CSJM University Community Centre architectural elevation by Abhikarm"
+        projectCredit="CSJM University Community Centre · Kanpur"
+        breadcrumb="Work"
+        eyebrow="Selected Work"
+        title="Places made to"
+        accentTitle="stand the test of time."
+        description="A curated archive of residences, hospitality retreats, commercial hubs, and civic campuses shaped by climate and craft."
+      />
+
+      <section className="mx-auto max-w-[1380px] px-5 pb-20 pt-12 md:px-10 md:pb-28 md:pt-14">
 
         <div className="mb-8 flex flex-wrap gap-2" aria-label="Filter projects by category">
           {PROJECT_CATEGORIES.map((category) => (
@@ -49,7 +49,7 @@ function WorkPage({ onOpenContact, onSelectProject }) {
         </div>
 
         <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => {
+          {projects.map((project, idx) => {
             const cardInner = (
               <>
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#E4E1D9]">
@@ -74,28 +74,39 @@ function WorkPage({ onOpenContact, onSelectProject }) {
               </>
             );
 
-            return project.detailRoute ? (
-              <Link
+            return (
+              <motion.div
                 key={project.id}
-                to={project.detailRoute}
-                className="group block text-left"
+                layout
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.5, delay: (idx % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
               >
-                {cardInner}
-              </Link>
-            ) : (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => onSelectProject(project)}
-                className="group text-left"
-              >
-                {cardInner}
-              </button>
+                {project.detailRoute ? (
+                  <Link
+                    to={project.detailRoute}
+                    data-cursor="VIEW"
+                    className="group block text-left"
+                  >
+                    {cardInner}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    data-cursor="VIEW"
+                    onClick={() => onSelectProject(project)}
+                    className="group w-full text-left"
+                  >
+                    {cardInner}
+                  </button>
+                )}
+              </motion.div>
             );
           })}
         </div>
 
-        <div className="mt-16 flex flex-col gap-5 border-t border-[#D8D6D1] pt-8 md:flex-row md:items-center md:justify-between">
+        <RevealBlock className="mt-16 flex flex-col gap-5 border-t border-[#D8D6D1] pt-8 md:flex-row md:items-center md:justify-between">
           <p className="max-w-2xl text-sm leading-relaxed text-[#5A606D] md:text-base">
             Every project starts with a conversation about the people, place, and possibilities.
           </p>
@@ -106,7 +117,7 @@ function WorkPage({ onOpenContact, onSelectProject }) {
           >
             Discuss your project
           </button>
-        </div>
+        </RevealBlock>
       </section>
     </main>
   );

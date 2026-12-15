@@ -7,6 +7,13 @@ import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.jpg';
 import brijeshBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.jpeg';
 import warMuseumAerial from '../assets/war-museum/aerial-courtyard.jpg';
 import hardoiAtriumHero from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.jpg';
+import ayodhyaGuestHouse from '../assets/Hospitality/GUEST HOUSE VIEW 1.jpg';
+import chitrakootCourtyard from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).jpg';
+import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.jpg';
+import townhouseFacade from '../assets/pdf-projects/townhouse-arched-facade.jpg';
+import gangaLobby from '../assets/pdf-projects/ganga-sinchai-page-11.jpg';
+import csjmHero from '../assets/csjm/facade-opt4-main.jpg';
+import banquetLawn from '../assets/Hospitality/BANQUET SAROJINI NAGAR/3.jpg';
 
 export const BLOG_POSTS = [
   {
@@ -19,6 +26,7 @@ export const BLOG_POSTS = [
     excerpt:
       'How shaded water courts, sandstone thermal mass, and deep cantilevers reduce indoor heat gain naturally.',
     image: ratiVyasAliganj,
+    bannerImage: chitrakootCourtyard,
     content: [
       'Across North India, peak summer temperatures demand architecture that responds to sun path and wind direction before relying on mechanical cooling.',
       'By introducing shaded courtyard verandas, serene reflecting water planes, and cantilevered concrete overhangs, buildings create micro-climatic cooling that naturally softens afternoon heat.',
@@ -40,6 +48,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Aligning traditional spatial geometry with deep metal louvers and warm golden-hour natural illumination.',
     image: sportsCanttCover,
+    bannerImage: csjmHero,
     content: [
       'Modern commercial campuses and homes often wonder whether crisp contemporary glass facades and Vastu Shastra principles can coexist comfortably in Indian climates.',
       'When viewed through an architectural lens, Vastu aligns naturally with solar geometry—welcoming low-angle morning light in the north-east while shielding glazed corners with vertical bronze louvers and sandstone mass.',
@@ -61,6 +70,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Pairing sculpted natural oak geometry with honed limestone and warm 2700K indirect cove lighting.',
     image: sandeepDrawingRoom,
+    bannerImage: gangaLobby,
     content: [
       'Overly ornate interior finishes quickly feel dated, whereas honest materials—sculpted oak ceiling planes, travertine flooring, and lime-plastered walls—gain patina over decades.',
       'The key to serene interior craft lies in tactile continuity: balancing expansive glazing with warm acoustic timber ribbons and low-glare cove illumination.',
@@ -82,6 +92,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Designing university and public buildings that combine timeless monumental geometry with water & energy resilience.',
     image: gangaSinchaiCover,
+    bannerImage: ayodhyaGuestHouse,
     content: [
       'Large civic complexes, offices, and university centers carry decades of operational energy demand—making early architectural decisions the highest-leverage sustainability tool.',
       'Building on our early rainwater harvesting initiatives at Amausi Airport and Dr. Ram Manohar Lohia Park in Lucknow since 2002, our practice integrates groundwater recharge and full-height arched daylight atriums as core infrastructure.',
@@ -103,6 +114,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Transforming tight commercial corners into multi-level destinations with shaded colonnades and tensile rooftop lounges.',
     image: pristineTowerFacade,
+    bannerImage: townhouseFacade,
     content: [
       'Urban corner sites across rapidly growing Indian cities offer immense commercial visibility—yet frequently struggle with pedestrian clutter, unshaded shopfronts, and underutilized upper terrace levels.',
       'At projects like Pristine Tower in Lucknow, our studio introduces a double-tier colonnaded retail arcade sheltered beneath a continuous curved podium soffit, while pulling vertical lift and stair circulation into an expressive glazed core.',
@@ -124,6 +136,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Why contemporary metal and stone jaalis remain one of North India’s smartest tools for privacy, airflow, and thermal comfort.',
     image: sushantJaaliVilla,
+    bannerImage: banquetLawn,
     content: [
       'Full-height windows bring welcome brightness to urban homes, but unshaded south- and west-facing glass quickly overheats bedrooms and forces reliance on opaque blackout curtains.',
       'Drawing from timeless North Indian architectural craft, perforated jaali panels act as a breathable thermal skin—breaking direct glare while allowing gentle dusk breezes to circulate across recessed balconies.',
@@ -145,6 +158,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Designing sunlit personal bedrooms where layered draperies, warm wood soffits, and terrace greens foster daily calm.',
     image: brijeshBedroom,
+    bannerImage: hestiaHousingExt,
     content: [
       'A truly restful bedroom balances soft acoustic warmth with an effortless visual connection to natural morning light and greenery outside.',
       'In bespoke residences such as Brijesh Ji’s home, we articulate overhead planes with richly grained timber ceiling coffers integrated alongside concealed HVAC slots and flush warm recessed downlights.',
@@ -166,6 +180,7 @@ export const BLOG_POSTS = [
     excerpt:
       'How multi-acre cultural and institutional campuses balance monumental form, barrier-free circulation, and ecological lawns.',
     image: warMuseumAerial,
+    bannerImage: csjmHero,
     content: [
       'Large civic campuses often feel overwhelming when buildings are dropped into isolated parking lots with little attention to how visitors walk between galleries, lawns, and memorials.',
       'In proposals such as the 31.135-acre War Memorial Museum campus in Lucknow, concentric gallery wings wrap around a tranquil central water courtyard—turning movement itself into a choreographed spatial sequence.',
@@ -187,6 +202,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Using clerestory domes, sculptural staircases, and stacked galleries to anchor multigenerational Indian residences.',
     image: hardoiAtriumHero,
+    bannerImage: chitrakootCourtyard,
     content: [
       'In multi-storey family residences across Uttar Pradesh, individual floors can easily feel disconnected if circulation is tucked inside dark staircase wells.',
       'By carving out a central double-height lobby beneath sunlit clerestory windows or a coffered skylight dome, the home gains a radiant shared heart where light filters cleanly down to the ground floor.',

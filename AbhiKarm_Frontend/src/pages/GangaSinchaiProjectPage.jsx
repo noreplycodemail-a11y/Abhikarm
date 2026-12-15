@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Building2, CheckCircle2, Download, IndianRupee, MapPin, ShieldCheck, Sun, Trees, Droplets } from 'lucide-react';
+import { Building2, CheckCircle2, Download, IndianRupee, MapPin, ShieldCheck, Sun, Trees, Droplets } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import gangaFacade from '../assets/pdf-projects/ganga-sinchai-page-9.jpg';
 import gangaExisting from '../assets/pdf-projects/ganga-sinchai-page-8.jpg';
 import gangaLobby from '../assets/pdf-projects/ganga-sinchai-page-11.jpg';
@@ -35,43 +36,33 @@ const scopes = [
   'Rainwater harvesting and landscaped surroundings',
 ];
 
-export default function GangaSinchaiProjectPage({ onOpenContact }) {
+export default function GangaSinchaiProjectPage() {
   return (
-    <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-28">
-      <section className="border-b border-[#E2DFD7] pt-28 md:pt-32">
-        <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <Link
-            to="/work"
-            className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#5A606D] uppercase transition-colors hover:text-[#8E6234]"
+    <main className="bg-[#F7F6F2] text-[#0B0F17]">
+      <PageHero
+        image={gangaGate}
+        imageAlt="Ganga Sinchai Bhawan thematic sluice gate inspired entrance"
+        projectCredit="Sinchai Nirmal Khand-I · Thelibagh, Lucknow"
+        backTo="/work"
+        backLabel="Back to Projects"
+        eyebrow="02 / Institutional Renovation"
+        title="Ganga Sinchai"
+        accentTitle="Bhawan"
+        actions={
+          <a
+            href="/pdf/Ganga_Sinchai_Bhawan-compressed.pdf"
+            download
+            className="inline-flex w-fit items-center gap-2 border border-white/35 bg-white/10 px-5 py-3 font-mono text-[11px] tracking-[0.12em] text-white uppercase backdrop-blur-sm transition-colors hover:border-[#B4834E] hover:bg-[#B4834E]"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Back to projects
-          </Link>
+            <Download className="h-4 w-4" />
+            Download PDF
+          </a>
+        }
+      />
 
-          <div className="grid items-end gap-8 pb-10 md:grid-cols-[1fr_auto] md:pb-14">
-            <div>
-              <p className="mb-4 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-                02 / Institutional Renovation
-              </p>
-              <h1 className="max-w-5xl font-display text-[clamp(2.7rem,6vw,6.2rem)] leading-[0.92] tracking-[-0.055em]">
-                Ganga Sinchai
-                <span className="block text-[#8E6234]">Bhawan</span>
-              </h1>
-            </div>
-            <a
-              href="/pdf/Ganga_Sinchai_Bhawan-compressed.pdf"
-              download
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-[#D8D6D1] bg-white px-5 py-3 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] hover:text-white"
-            >
-              <Download className="h-4 w-4" />
-              Download PDF
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1380px] px-5 pt-7 md:px-10 md:pt-10">
-        <div className="grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
+      <section className="mx-auto max-w-[1380px] px-5 pt-10 md:px-10 md:pt-12">
+        <CurtainPlate>
+          <div className="grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
           <div className="aspect-[16/10] overflow-hidden bg-[#E4E1D9] lg:aspect-auto">
             <img src={gangaFacade} alt="Proposed Ganga Sinchai Bhawan facade" className="h-full w-full object-cover" />
           </div>
@@ -88,11 +79,12 @@ export default function GangaSinchaiProjectPage({ onOpenContact }) {
               </div>
             ))}
           </div>
-        </div>
+          </div>
+        </CurtainPlate>
       </section>
 
       <section className="mx-auto max-w-[1380px] px-5 py-16 md:px-10 md:py-24">
-        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <RevealBlock className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
             <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">Project Brief</p>
           </div>
@@ -106,7 +98,7 @@ export default function GangaSinchaiProjectPage({ onOpenContact }) {
               energy performance, and environmental systems.
             </p>
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       <section className="border-y border-[#E2DFD7] bg-white">
@@ -223,19 +215,6 @@ export default function GangaSinchaiProjectPage({ onOpenContact }) {
               <img src={image} alt={['Conference hall proposal', 'Gate and boundary wall proposal', 'Rooftop solar layout'][index]} className="aspect-[16/10] w-full rounded-xl border border-[#E2DFD7] object-cover" />
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1380px] px-5 md:px-10">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#B4834E] p-7 text-white md:flex-row md:items-end md:p-10">
-          <div>
-            <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/75">Institutional Project</p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl md:text-5xl">Discuss a similar renovation or public campus project.</h2>
-          </div>
-          <button type="button" onClick={onOpenContact} className="inline-flex items-center gap-2 rounded-full bg-[#0B0F17] px-6 py-3.5 font-mono text-xs tracking-[0.12em] uppercase">
-            Start a conversation
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
         </div>
       </section>
     </main>

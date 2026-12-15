@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowUpRight,
   Award,
   Building2,
   Check,
   Compass,
-  Expand,
   Layers,
   X,
 } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { DISCIPLINE_DETAILS } from '../data/disciplinesData';
 
 export default function DisciplineDetailPage({ onOpenContact }) {
@@ -37,43 +37,26 @@ export default function DisciplineDetailPage({ onOpenContact }) {
   }
 
   const otherDisciplines = DISCIPLINE_DETAILS.filter((item) => item.slug !== discipline.slug);
+  const bannerImage = discipline.showcaseProjects?.[1]?.image || discipline.heroImage;
+  const bannerCaption = discipline.showcaseProjects?.[1]?.title || discipline.heroCaption;
 
   return (
     <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-28">
-      {/* Header */}
-      <section className="border-b border-[#E2DFD7] pt-14 md:pt-20">
-        <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <Link
-              to="/disciplines"
-              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#5A606D] uppercase transition-colors hover:text-[#8E6234]"
-            >
-              <ArrowLeft className="h-4 w-4" /> Back to disciplines
-            </Link>
-            <span className="font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-              {discipline.eyebrow}
-            </span>
-          </div>
-
-          <div className="grid items-end gap-8 pb-10 lg:grid-cols-[1.35fr_0.65fr] md:pb-14">
-            <div>
-              <p className="mb-4 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-                {discipline.subtitle}
-              </p>
-              <h1 className="max-w-4xl font-display text-[clamp(2.5rem,5.4vw,5rem)] leading-[0.96] tracking-[-0.045em]">
-                {discipline.title}
-              </h1>
-            </div>
-            <p className="text-base leading-relaxed text-[#5A606D] md:text-lg lg:text-right">
-              {discipline.summary}
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={bannerImage}
+        imageAlt={bannerCaption}
+        projectCredit={bannerCaption}
+        backTo="/disciplines"
+        backLabel="Back to Disciplines"
+        eyebrow={discipline.eyebrow}
+        title={discipline.title}
+        description={discipline.summary}
+      />
 
       {/* Hero Split Plate */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-7 md:px-10 md:pt-10">
-        <div className="grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
+      <section className="mx-auto max-w-[1380px] px-5 pt-10 md:px-10 md:pt-12">
+        <CurtainPlate>
+          <div className="grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
@@ -84,10 +67,6 @@ export default function DisciplineDetailPage({ onOpenContact }) {
               alt={discipline.heroCaption}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
             />
-            <span className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0B0F17]/80 px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-white uppercase backdrop-blur-sm transition-colors group-hover:bg-[#B4834E]">
-              <Expand className="h-3.5 w-3.5" />
-              View Full Plate
-            </span>
           </button>
 
           <div className="grid grid-cols-2 border-t border-[#E2DFD7] lg:grid-cols-1 lg:grid-rows-4 lg:border-t-0 lg:border-l">
@@ -112,7 +91,8 @@ export default function DisciplineDetailPage({ onOpenContact }) {
               </div>
             ))}
           </div>
-        </div>
+          </div>
+        </CurtainPlate>
         <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-[#5A606D] uppercase">
           {discipline.heroCaption}
         </p>
@@ -145,7 +125,7 @@ export default function DisciplineDetailPage({ onOpenContact }) {
 
       {/* Approach Essay, Scope & Design Principles */}
       <section className="mx-auto max-w-[1380px] px-5 py-14 md:px-10 md:py-20">
-        <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+        <RevealBlock className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Practice Philosophy */}
           <article className="flex flex-col justify-between rounded-2xl border border-[#E2DFD7] bg-white p-6 md:p-10 lg:col-span-7">
             <div>
@@ -186,13 +166,14 @@ export default function DisciplineDetailPage({ onOpenContact }) {
               </ul>
             </div>
           </aside>
-        </div>
+        </RevealBlock>
 
         {/* 4 Key Design Principles Full-Width Row */}
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {discipline.principles.map((principle) => (
-            <div
+          {discipline.principles.map((principle, idx) => (
+            <RevealBlock
               key={principle.num}
+              delay={idx * 0.06}
               className="flex flex-col justify-between rounded-2xl border border-[#E2DFD7] bg-white p-6"
             >
               <div>
@@ -206,12 +187,12 @@ export default function DisciplineDetailPage({ onOpenContact }) {
                   {principle.detail}
                 </p>
               </div>
-            </div>
+            </RevealBlock>
           ))}
         </div>
 
         {/* Full-Width Consultation Banner */}
-        <div className="mt-8 flex flex-col gap-6 rounded-2xl bg-[#0B0F17] p-7 text-white md:flex-row md:items-center md:justify-between md:p-10">
+        <RevealBlock className="mt-8 flex flex-col gap-6 rounded-2xl bg-[#0B0F17] p-7 text-white md:flex-row md:items-center md:justify-between md:p-10">
           <div className="max-w-2xl">
             <p className="font-mono text-[10px] tracking-[0.16em] text-[#E6C59C] uppercase">
               Commission Consultation
@@ -233,7 +214,7 @@ export default function DisciplineDetailPage({ onOpenContact }) {
             <span>Schedule a discussion</span>
             <ArrowUpRight className="h-4 w-4" />
           </button>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* Representative Built & Proposed Works */}

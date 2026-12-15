@@ -52,19 +52,24 @@ export default function Footer({ onOpenContact }) {
               >
                 {STUDIO_INFO.email}
               </a>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <a
-                  href={`tel:${STUDIO_INFO.phone}`}
-                  className="block font-mono text-sm tracking-wide text-[#2E3440] transition-colors hover:text-[#B4834E]"
+                  href={`tel:${STUDIO_INFO.phone.replace(/\s+/g, '')}`}
+                  className="inline-block font-mono text-sm tracking-wide text-[#2E3440] transition-colors hover:text-[#B4834E] hover:underline"
                 >
                   {STUDIO_INFO.phone}
                 </a>
-                {/* Address text made darker */}
-                <p className="text-xs leading-relaxed text-[#5A606D]">
+                {/* Clickable Map Redirect */}
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=2%2F75-A%2C+Vibhuti+Khand%2C+Gomti+Nagar%2C+Lucknow+226016"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-xs leading-relaxed text-[#5A606D] transition-colors hover:text-[#B4834E]"
+                >
                   2/75-A, Vibhuti Khand,
                   <br />
                   Gomti Nagar, Lucknow - 226016
-                </p>
+                </a>
               </div>
             </div>
             

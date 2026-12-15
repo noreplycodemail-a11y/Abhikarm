@@ -1,36 +1,18 @@
-import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
   Calendar,
   Clock,
-  Expand,
   UserCheck,
-  X,
 } from 'lucide-react';
+import PageHero from '../../components/PageHero';
+import { CurtainPlate, RevealBlock } from '../../components/ArchitecturalMotion';
 import { BLOG_POSTS } from '../../data/blogData';
 
-export default function BlogDetailPage({ onOpenContact }) {
+export default function BlogDetailPage() {
   const { slug } = useParams();
   const post = BLOG_POSTS.find((item) => item.id === slug);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-
-  useEffect(() => {
-    setLightboxOpen(false);
-  }, [slug]);
-
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setLightboxOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxOpen]);
 
   if (!post) {
     return <Navigate to="/blogs" replace />;
@@ -39,59 +21,29 @@ export default function BlogDetailPage({ onOpenContact }) {
   const relatedPosts = BLOG_POSTS.filter((item) => item.id !== post.id).slice(0, 3);
 
   return (
-    <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-28">
-      {/* Header */}
-      <section className="border-b border-[#E2DFD7] pt-28 md:pt-32">
-        <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <Link
-              to="/blogs"
-              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#5A606D] uppercase transition-colors hover:text-[#8E6234]"
-            >
-              <ArrowLeft className="h-4 w-4" /> Back to journal
-            </Link>
-            <Link
-              to="/#blog"
-              className="font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase hover:underline"
-            >
-              Ideas &amp; Inspiration
-            </Link>
-          </div>
+    <main className="bg-[#F7F6F2] text-[#0B0F17]">
+      <PageHero
+        image={post.bannerImage || post.image}
+        imageAlt={post.title}
+        projectCredit={`${post.category} · ${post.date}`}
+        backTo="/blogs"
+        backLabel="Back to Journal"
+        eyebrow={`${post.category} · ${post.readTime}`}
+        title={post.title}
+        description={post.excerpt}
+      />
 
-          <div className="grid items-end gap-8 pb-10 lg:grid-cols-[1.35fr_0.65fr] md:pb-14">
-            <div>
-              <p className="mb-4 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-                {post.category} · {post.date}
-              </p>
-              <h1 className="max-w-5xl font-display text-[clamp(2.2rem,5vw,4.5rem)] leading-[0.98] tracking-[-0.04em]">
-                {post.title}
-              </h1>
-            </div>
-            <p className="text-base leading-relaxed text-[#5A606D] md:text-lg lg:text-right">
-              {post.excerpt}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Hero Split Plate */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-7 md:px-10 md:pt-10">
-        <div className="grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(true)}
-            className="group relative aspect-[16/10] w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer lg:h-full lg:min-h-[440px]"
-          >
+      {/* Split Feature Plate (Full View without Floating Button) */}
+      <section className="mx-auto max-w-[1380px] px-5 pt-10 md:px-10 md:pt-12">
+        <CurtainPlate>
+          <div className="grid overflow-hidden border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
+          <div className="aspect-[16/10] w-full overflow-hidden bg-[#E4E1D9] lg:h-full lg:min-h-[440px]">
             <img
               src={post.image}
               alt={post.title}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              className="h-full w-full object-cover"
             />
-            <span className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0B0F17]/80 px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-white uppercase backdrop-blur-sm transition-colors group-hover:bg-[#B4834E]">
-              <Expand className="h-3.5 w-3.5" />
-              View Full Plate
-            </span>
-          </button>
+          </div>
 
           <div className="grid grid-cols-2 border-t border-[#E2DFD7] lg:grid-cols-1 lg:grid-rows-4 lg:border-t-0 lg:border-l">
             {[
@@ -115,7 +67,8 @@ export default function BlogDetailPage({ onOpenContact }) {
               </div>
             ))}
           </div>
-        </div>
+          </div>
+        </CurtainPlate>
       </section>
 
       {/* Quick Metadata Strip */}
@@ -147,7 +100,7 @@ export default function BlogDetailPage({ onOpenContact }) {
 
       {/* Editorial Essay & Key Takeaways */}
       <section className="mx-auto max-w-[1380px] px-5 py-14 md:px-10 md:py-20">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <RevealBlock className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <article className="rounded-2xl border border-[#E2DFD7] bg-white p-6 md:p-10 lg:col-span-8">
             <div className="mb-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
               <span className="h-[1px] w-7 bg-[#B4834E]" />
@@ -191,7 +144,7 @@ export default function BlogDetailPage({ onOpenContact }) {
               </div>
             </aside>
           )}
-        </div>
+        </RevealBlock>
       </section>
 
       {/* More Journal Articles */}
@@ -213,113 +166,43 @@ export default function BlogDetailPage({ onOpenContact }) {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {relatedPosts.map((item) => (
-              <Link
-                key={item.id}
-                to={`/blogs/${item.id}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] transition-colors hover:border-[#B4834E]"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#E4E1D9]">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute top-3 right-3 bg-[#0B0F17]/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-                    {item.readTime}
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
-                      {item.category} · {item.date}
-                    </p>
-                    <h3 className="mt-2 line-clamp-2 font-display text-xl text-[#0B0F17] transition-colors group-hover:text-[#8E6234]">
-                      {item.title}
-                    </h3>
+            {relatedPosts.map((item, idx) => (
+              <RevealBlock key={item.id} delay={idx * 0.07}>
+                <Link
+                  to={`/blogs/${item.id}`}
+                  data-cursor="READ"
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] transition-colors hover:border-[#B4834E]"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#E4E1D9]">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <span className="absolute top-3 right-3 bg-[#0B0F17]/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+                      {item.readTime}
+                    </span>
                   </div>
-                  <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-[#0B0F17] uppercase group-hover:text-[#8E6234]">
-                    Read Article <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
+                        {item.category} · {item.date}
+                      </p>
+                      <h3 className="mt-2 line-clamp-2 font-display text-xl text-[#0B0F17] transition-colors group-hover:text-[#8E6234]">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-[#0B0F17] uppercase group-hover:text-[#8E6234]">
+                      Read Article <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              </RevealBlock>
             ))}
           </div>
         </div>
       </section>
-
-      {/* Bottom Commission CTA */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-14 md:px-10 md:pt-20">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#B4834E] p-7 text-white md:flex-row md:items-center md:p-10">
-          <div>
-            <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/75">
-              Abhikarm Design Journal
-            </p>
-            <h2 className="mt-2 max-w-2xl font-display text-3xl md:text-5xl">
-              Have a site, home, or campus idea you’d like to explore?
-            </h2>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Link
-              to="/work"
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 font-mono text-xs tracking-[0.12em] uppercase text-white transition-colors hover:bg-white hover:text-[#0B0F17]"
-            >
-              Explore Work
-            </Link>
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B0F17] px-6 py-3.5 font-mono text-xs tracking-[0.12em] uppercase text-white transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer"
-            >
-              Start a conversation
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Image Lightbox */}
-      <AnimatePresence>
-        {lightboxOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-[#070A10]/92 p-4 backdrop-blur-sm md:p-10"
-            role="dialog"
-            aria-modal="true"
-            aria-label={post.title}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[92vh] w-full max-w-6xl border border-white/15 bg-[#0B0F17] p-3 md:p-5"
-            >
-              <div className="mb-3 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-white/90 uppercase">
-                  {post.title}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(false)}
-                  className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-colors hover:bg-[#B4834E] cursor-pointer"
-                  aria-label="Close image preview"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="flex max-h-[76vh] items-center justify-center overflow-auto bg-[#070A10]">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="max-h-[74vh] w-auto object-contain"
-                />
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </main>
   );
 }

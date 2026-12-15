@@ -2,9 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Building2,
   ChevronLeft,
   ChevronRight,
@@ -14,6 +12,8 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import {
   HOSPITALITY_PROJECTS,
   HOSPITALITY_PROJECT_BY_SLUG,
@@ -39,7 +39,7 @@ function getGalleryGridClass(count) {
   return 'grid gap-5 md:grid-cols-2';
 }
 
-export default function HospitalityProjectDetailPage({ onOpenContact }) {
+export default function HospitalityProjectDetailPage() {
   const { slug } = useParams();
   const project =
     HOSPITALITY_PROJECT_BY_SLUG[slug] ||
@@ -106,52 +106,34 @@ export default function HospitalityProjectDetailPage({ onOpenContact }) {
     visibleGallery.length > 1 && visibleGallery.length % 3 !== 0 && visibleGallery.length % 2 !== 0;
 
   return (
-    <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-28">
-      {/* Header */}
-      <section className="border-b border-[#E2DFD7] pt-28 md:pt-32">
-        <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <Link
-              to="/work"
-              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#5A606D] uppercase transition-colors hover:text-[#8E6234]"
-            >
-              <ArrowLeft className="h-4 w-4" /> Back to projects
-            </Link>
-            <Link
-              to="/#work"
-              className="font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase hover:underline"
-            >
-              Built &amp; Ongoing Showcase
-            </Link>
+    <main className="bg-[#F7F6F2] text-[#0B0F17]">
+      <PageHero
+        image={project.gallery?.[1]?.src || project.image}
+        imageAlt={project.gallery?.[1]?.title || project.title}
+        projectCredit={`${project.location} · ${project.area}`}
+        backTo="/work"
+        backLabel="Back to Projects"
+        eyebrow={project.index}
+        title={project.titleMain}
+        accentTitle={project.titleSub}
+        actions={
+          <div className="flex flex-wrap gap-2 lg:justify-end">
+            {project.deliverables.map((item) => (
+              <span
+                key={item}
+                className="border border-white/25 bg-white/10 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] text-white uppercase backdrop-blur-sm"
+              >
+                {item}
+              </span>
+            ))}
           </div>
-
-          <div className="grid items-end gap-8 pb-10 lg:grid-cols-[1fr_auto] md:pb-14">
-            <div>
-              <p className="mb-4 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-                {project.index}
-              </p>
-              <h1 className="max-w-5xl font-display text-[clamp(2.5rem,5.8vw,5.8rem)] leading-[0.94] tracking-[-0.05em]">
-                {project.titleMain}
-                <span className="block text-[#8E6234]">{project.titleSub}</span>
-              </h1>
-            </div>
-            <div className="flex flex-wrap gap-2 lg:justify-end">
-              {project.deliverables.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-[#D8D6D1] bg-white px-4 py-2 font-mono text-[10px] tracking-[0.12em] text-[#0B0F17] uppercase"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* Hero Split Plate */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-7 md:px-10 md:pt-10">
-        <div className="grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
+      <section className="mx-auto max-w-[1380px] px-5 pt-10 md:px-10 md:pt-12">
+        <CurtainPlate>
+          <div className="grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
           <button
             type="button"
             onClick={openHeroInLightbox}
@@ -162,10 +144,6 @@ export default function HospitalityProjectDetailPage({ onOpenContact }) {
               alt={project.title}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
             />
-            <span className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0B0F17]/80 px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-white uppercase backdrop-blur-sm transition-colors group-hover:bg-[#B4834E]">
-              <Expand className="h-3.5 w-3.5" />
-              View Full Plate
-            </span>
           </button>
 
           <div className="grid grid-cols-2 border-t border-[#E2DFD7] lg:grid-cols-1 lg:grid-rows-4 lg:border-t-0 lg:border-l">
@@ -190,12 +168,13 @@ export default function HospitalityProjectDetailPage({ onOpenContact }) {
               </div>
             ))}
           </div>
-        </div>
+          </div>
+        </CurtainPlate>
       </section>
 
       {/* Project Brief */}
       <section className="mx-auto max-w-[1380px] px-5 py-14 md:px-10 md:py-20">
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <RevealBlock className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="rounded-xl border border-[#E2DFD7] bg-white p-6 lg:col-span-4">
             <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
               Project Brief
@@ -231,7 +210,7 @@ export default function HospitalityProjectDetailPage({ onOpenContact }) {
               {project.briefBody}
             </p>
           </div>
-        </div>
+        </RevealBlock>
       </section>
 
       {/* Metrics Strip */}
@@ -487,36 +466,6 @@ export default function HospitalityProjectDetailPage({ onOpenContact }) {
               </div>
             </Link>
           ))}
-        </div>
-      </section>
-
-      {/* Bottom Commission CTA */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-14 md:px-10 md:pt-20">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[#B4834E] p-7 text-white md:flex-row md:items-center md:p-10">
-          <div>
-            <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-white/75">
-              {project.ctaEyebrow}
-            </p>
-            <h2 className="mt-2 max-w-2xl font-display text-3xl md:text-5xl">
-              {project.ctaHeading}
-            </h2>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Link
-              to="/work"
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 px-6 py-3.5 font-mono text-xs tracking-[0.12em] uppercase text-white transition-colors hover:bg-white hover:text-[#0B0F17]"
-            >
-              All Projects
-            </Link>
-            <button
-              type="button"
-              onClick={onOpenContact}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B0F17] px-6 py-3.5 font-mono text-xs tracking-[0.12em] uppercase text-white transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer"
-            >
-              Start a conversation
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
       </section>
 

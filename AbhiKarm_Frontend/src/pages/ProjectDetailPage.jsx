@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, Compass, Expand, Layers, MapPin, SunMedium, X } from 'lucide-react';
+import { ArrowUpRight, Compass, Layers, MapPin, SunMedium, X } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import { CurtainPlate } from '../components/ArchitecturalMotion';
 import { CSJM_PROJECT } from '../data/csjmProjectData';
 
 export default function ProjectDetailPage({ onOpenContact }) {
@@ -24,55 +25,36 @@ export default function ProjectDetailPage({ onOpenContact }) {
 
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
-      {/* Top Breadcrumb & Title Header */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-28 pb-12 md:px-10 md:pt-36 md:pb-16">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
-          <Link
-            to="/#work"
-            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#5A606D] uppercase transition-colors hover:text-[#0B0F17]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Selected Work
-          </Link>
-          <span className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-            {CSJM_PROJECT.code}
-          </span>
-        </div>
+      <PageHero
+        image={CSJM_PROJECT.secondaryBanner}
+        imageAlt="CSJM University Community Centre Facade Concept Study"
+        projectCredit={CSJM_PROJECT.code}
+        backTo="/work"
+        backLabel="Back to Selected Work"
+        eyebrow="Institutional Commission"
+        title={CSJM_PROJECT.title}
+        description={CSJM_PROJECT.subtitle}
+      />
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <h1 className="font-display text-[clamp(2.4rem,5.2vw,4.75rem)] leading-[0.98] font-medium tracking-[-0.04em] text-[#0B0F17]">
-              {CSJM_PROJECT.title}
-            </h1>
-          </div>
-          <div className="lg:col-span-4">
-            <p className="text-[15px] leading-relaxed text-[#5A606D] md:text-base">
-              {CSJM_PROJECT.subtitle}
-            </p>
-          </div>
-        </div>
-
-        {/* Hero Elevation Render */}
-        <div className="group relative mt-10 overflow-hidden border border-[#E2DFD7] bg-[#0B0F17]">
-          <img
-            src={CSJM_PROJECT.heroImage}
-            alt="Proposed Community Centre facade elevation at CSJM University, Kanpur"
-            className="h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.015] sm:h-[420px] lg:h-[560px]"
-          />
-          <button
-            type="button"
+      {/* Full-View Elevation Render & Specification Strip */}
+      <section className="mx-auto max-w-[1380px] px-5 pt-10 pb-12 md:px-10 md:pt-12 md:pb-14">
+        <CurtainPlate>
+          <div
             onClick={() =>
               setLightboxImage({
                 src: CSJM_PROJECT.heroImage,
                 title: 'Proposed Community Centre — Front Elevation & Fountain Forecourt',
               })
             }
-            className="absolute right-5 bottom-5 inline-flex items-center gap-2 border border-white/25 bg-[#0B0F17]/80 px-4 py-2 font-mono text-[10px] tracking-[0.16em] text-white uppercase backdrop-blur-sm transition-colors hover:bg-[#B4834E]"
+            className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] cursor-pointer"
           >
-            <Expand className="h-3.5 w-3.5" />
-            View Full Plate
-          </button>
-        </div>
+            <img
+              src={CSJM_PROJECT.heroImage}
+              alt="Proposed Community Centre facade elevation at CSJM University, Kanpur"
+              className="h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.015] sm:h-[420px] lg:h-[560px]"
+            />
+          </div>
+        </CurtainPlate>
 
         {/* Architectural Specification Strip */}
         <div className="mt-6 grid grid-cols-2 border border-[#E2DFD7] bg-white sm:grid-cols-3 lg:grid-cols-6">
@@ -494,34 +476,6 @@ export default function ProjectDetailPage({ onOpenContact }) {
               </div>
             </motion.div>
           </AnimatePresence>
-
-          {/* Bottom Commission Action */}
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 border border-[#E2DFD7] bg-[#F7F6F2] p-7 md:flex-row md:items-center md:p-10">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
-                Institutional & Campus Architecture
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.02em] text-[#0B0F17]">
-                Planning a university, civic, or convention facility?
-              </h3>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/work"
-                className="inline-flex items-center gap-2 border border-[#D8D6D1] bg-white px-5 py-3 font-mono text-[11px] tracking-[0.15em] text-[#0B0F17] uppercase transition-colors hover:border-[#0B0F17]"
-              >
-                Explore All Work
-              </Link>
-              <button
-                type="button"
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 bg-[#0B0F17] px-6 py-3 font-mono text-[11px] tracking-[0.15em] text-white uppercase transition-colors hover:bg-[#B4834E]"
-              >
-                Discuss a Project
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 

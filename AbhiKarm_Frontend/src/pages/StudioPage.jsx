@@ -1,39 +1,27 @@
 import { Award, Building2, Compass, Droplets, GraduationCap, Mail, MapPin, Phone } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { STUDIO_INFO, STUDIO_STATS } from '../data/studioData';
+import { AnimatedNumber } from '../components/StudioStatement';
 import anshuPortrait from '../assets/media/anshu-singh-portrait.jpg';
 import prashantPortrait from '../assets/media/prashant-pal-singh-portrait.jpg';
-import ratiVyasVilla from '../assets/residential/Residence at Aliganj For Rati vyas.jpg';
-import sandeepDrawingRoom from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.JPG';
 import pristineTower from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).jpg';
-import ayodhyaGuestHouse from '../assets/Hospitality/GUEST HOUSE VIEW 1.jpg';
-
-const STUDIO_IMAGES = [
-  { src: ratiVyasVilla, alt: 'Contemporary residence at Aliganj, Lucknow designed by Abhikarm' },
-  { src: sandeepDrawingRoom, alt: 'Sunlit double-height drawing room interior by Abhikarm' },
-  { src: pristineTower, alt: 'Pristine Tower commercial and retail complex' },
-  { src: ayodhyaGuestHouse, alt: 'Arched sandstone and jaali guest house pavilion at Ayodhya' },
-];
 
 function StudioPage({ onOpenContact }) {
   return (
     <main>
-      <section className="overflow-hidden bg-[#F7F6F2] text-[#0B0F17]">
-        <div className="mx-auto max-w-[1380px] px-5 pt-[88px] md:px-10 md:pt-24">
-          <div className="grid h-[150px] grid-cols-2 gap-2 overflow-hidden md:h-[230px] md:grid-cols-4">
-            {STUDIO_IMAGES.map((image, idx) => (
-              <figure key={image.alt} className="group relative overflow-hidden bg-[#D8D6D1]">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  loading={idx > 1 ? 'lazy' : 'eager'}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17]/45 to-transparent" />
-              </figure>
-            ))}
-          </div>
-        </div>
+      <PageHero
+        image={pristineTower}
+        imageAlt="Pristine Tower architectural elevation designed by Abhikarm"
+        projectCredit="Pristine Tower · Lucknow"
+        breadcrumb="Studio"
+        eyebrow={STUDIO_INFO.tagline}
+        title="Rooted in craft,"
+        accentTitle="shaping modern India."
+        description={STUDIO_INFO.manifesto}
+      />
 
+      <section className="overflow-hidden bg-[#F7F6F2] text-[#0B0F17]">
         <div className="relative isolate overflow-hidden py-14 md:py-20">
           <div
             aria-hidden="true"
@@ -56,12 +44,12 @@ function StudioPage({ onOpenContact }) {
                 <p className="mb-4 font-mono text-[10px] tracking-[0.16em] uppercase text-[#6A707A]">
                   {STUDIO_INFO.tagline}
                 </p>
-                <h1 className="max-w-3xl font-display text-[clamp(2.5rem,5.4vw,5rem)] font-medium leading-[0.98] tracking-[-0.045em]">
+                <h2 className="max-w-3xl font-display text-[clamp(2.5rem,5.4vw,5rem)] font-medium leading-[0.98] tracking-[-0.045em]">
                   Fearless design.
                   <span className="block text-[#8E6234]">Purposeful action.</span>
-                </h1>
+                </h2>
 
-                <div className="mt-8 max-w-3xl space-y-5 text-base leading-relaxed text-[#424852] md:mt-10 md:text-lg">
+                <div className="mt-8 max-w-3xl space-y-5 text-justify text-base leading-relaxed text-[#424852] md:mt-10 md:text-lg">
                   <p>
                     <strong className="font-semibold text-[#0B0F17]">“ABHI”</strong>, derived
                     from Sanskrit, means “fearless”; <strong className="font-semibold text-[#0B0F17]">“KARM”</strong>{' '}
@@ -102,8 +90,7 @@ function StudioPage({ onOpenContact }) {
               {STUDIO_STATS.map((stat) => (
                 <div key={stat.label} className="border-l border-[#D8D6D1] pl-5 first:border-l-0 first:pl-0 md:pl-7">
                   <p className="font-display text-3xl leading-none tracking-[-0.03em] md:text-4xl">
-                    {stat.value}
-                    {stat.suffix}
+                    <AnimatedNumber target={stat.value} suffix={stat.suffix} />
                   </p>
                   <p className="mt-3 font-mono text-[10px] tracking-[0.12em] uppercase text-[#6A707A]">
                     {stat.label}
@@ -150,20 +137,20 @@ function StudioPage({ onOpenContact }) {
           <div>
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Portrait */}
-              <div className="lg:col-span-5">
+              <CurtainPlate className="lg:col-span-5">
                 <div className="overflow-hidden rounded-2xl border border-[#E2DFD7] bg-[#F7F6F2] p-3">
                   <div className="overflow-hidden rounded-xl bg-[#E4E1D9]">
                     <img
                       src={anshuPortrait}
                       alt="Ar. Anshu Singh — Architect & Urban Planner, Co-Founder of Abhikarm"
-                      className="aspect-[4/5] w-full object-cover object-top"
+                      className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
                     />
                   </div>
                 </div>
-              </div>
+              </CurtainPlate>
 
               {/* Bio & Direct Contact */}
-              <div className="lg:col-span-7">
+              <RevealBlock delay={0.08} className="lg:col-span-7">
                 <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
                   Architect · Urban Planner
                 </p>
@@ -176,7 +163,7 @@ function StudioPage({ onOpenContact }) {
                   <span>B.Arch, Government College of Architecture, Lucknow (1997)</span>
                 </div>
 
-                <div className="mt-7 space-y-5 text-base leading-[1.8] text-[#424852] md:text-[1.05rem]">
+                <div className="mt-7 space-y-5 text-justify text-base leading-[1.8] text-[#424852] md:text-[1.05rem]">
                   <p>
                     Anshu Singh holds a Bachelor of Architecture degree from the Government College of
                     Architecture, Lucknow (1997). An architect and urban planner with practices in both
@@ -210,16 +197,21 @@ function StudioPage({ onOpenContact }) {
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#8E6234]" />
                     <span className="break-all text-xs md:text-sm">anshusingh11@yahoo.co.in</span>
                   </a>
-                  <div className="flex items-start gap-2.5 text-xs leading-snug text-[#5A606D] md:text-sm">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=2%2F75A%2C+Vibhuti+Khand%2C+Gomti+Nagar%2C+Lucknow"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-start gap-2.5 text-xs leading-snug text-[#5A606D] transition-colors hover:text-[#8E6234] md:text-sm"
+                  >
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8E6234]" />
                     <span>2/75A, Vibhuti Khand, Gomti Nagar, Lucknow</span>
-                  </div>
+                  </a>
                 </div>
-              </div>
+              </RevealBlock>
             </div>
 
             {/* Full-Width Leadership & Affiliations Below Portrait */}
-            <div className="mt-10 border-t border-[#E2DFD7] pt-8">
+            <RevealBlock className="mt-10 border-t border-[#E2DFD7] pt-8">
               <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
                 Leadership &amp; Affiliations
               </p>
@@ -244,14 +236,14 @@ function StudioPage({ onOpenContact }) {
                   </div>
                 ))}
               </div>
-            </div>
+            </RevealBlock>
           </div>
 
           {/* Co-Founder 02: Ar. Prashant Pal Singh */}
           <div className="mt-16 border-t border-[#E2DFD7] pt-16 md:mt-24 md:pt-20">
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Bio, Pioneer Note & Core Expertise */}
-              <div className="order-2 lg:order-1 lg:col-span-7">
+              <RevealBlock delay={0.06} className="order-2 lg:order-1 lg:col-span-7">
                 <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
                   Co-Founder · Principal Architect
                 </p>
@@ -264,7 +256,7 @@ function StudioPage({ onOpenContact }) {
                   <span>B.Arch (1997) · 27+ Years of Architectural Practice</span>
                 </div>
 
-                <div className="mt-7 space-y-5 text-base leading-[1.8] text-[#424852] md:text-[1.05rem]">
+                <div className="mt-7 space-y-5 text-justify text-base leading-[1.8] text-[#424852] md:text-[1.05rem]">
                   <p>
                     Dynamic and innovative architect with a 27-year career shaping the architectural and
                     social fabric of Lucknow and its satellite towns—combining creativity with technical
@@ -303,24 +295,24 @@ function StudioPage({ onOpenContact }) {
                     ))}
                   </div>
                 </div>
-              </div>
+              </RevealBlock>
 
               {/* Portrait */}
-              <div className="order-1 lg:order-2 lg:col-span-5">
+              <CurtainPlate delay={0.1} className="order-1 lg:order-2 lg:col-span-5">
                 <div className="overflow-hidden rounded-2xl border border-[#E2DFD7] bg-[#F7F6F2] p-3">
                   <div className="overflow-hidden rounded-xl bg-[#E4E1D9]">
                     <img
                       src={prashantPortrait}
                       alt="Ar. Prashant Pal Singh — Co-Founder & Principal Architect of Abhikarm"
-                      className="aspect-[4/5] w-full object-cover object-top"
+                      className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
                     />
                   </div>
                 </div>
-              </div>
+              </CurtainPlate>
             </div>
 
             {/* Key Achievements & Professional Philosophy Aligned Full Width Below Portrait */}
-            <div className="mt-10 grid items-stretch gap-5 lg:grid-cols-12">
+            <RevealBlock className="mt-10 grid items-stretch gap-5 lg:grid-cols-12">
               <div className="flex flex-col justify-center rounded-xl border border-[#E2DFD7] bg-[#F7F6F2] p-6 md:p-7 lg:col-span-7">
                 <p className="font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
                   Key Achievements
@@ -353,10 +345,10 @@ function StudioPage({ onOpenContact }) {
                   sustainability, and client satisfaction.
                 </p>
               </div>
-            </div>
+            </RevealBlock>
 
             {/* Full-Width 3x3 Leadership, Memberships & Recognition Grid */}
-            <div className="mt-10 border-t border-[#E2DFD7] pt-8">
+            <RevealBlock className="mt-10 border-t border-[#E2DFD7] pt-8">
               <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
                 Leadership, Memberships &amp; Recognition
               </p>
@@ -386,7 +378,7 @@ function StudioPage({ onOpenContact }) {
                   </div>
                 ))}
               </div>
-            </div>
+            </RevealBlock>
           </div>
         </div>
       </section>

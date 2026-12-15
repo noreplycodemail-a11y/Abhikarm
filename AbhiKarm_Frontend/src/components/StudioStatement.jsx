@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { STUDIO_STATS, TICKER_TAGS } from '../data/studioData';
 
-function AnimatedNumber({ target, suffix }) {
+export function AnimatedNumber({ target, suffix }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
   const [count, setCount] = useState(0);
