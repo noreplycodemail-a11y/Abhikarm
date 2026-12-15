@@ -46,10 +46,10 @@ export default function App() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.1,
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 1.05,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.15,
     });
     lenisRef.current = lenis;
     window.__lenis = lenis;

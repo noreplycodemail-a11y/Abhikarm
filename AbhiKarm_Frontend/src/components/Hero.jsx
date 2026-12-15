@@ -20,27 +20,50 @@ export default function Hero({ ready, onOpenContact }) {
     const el = sectionRef.current;
     if (!el) return;
 
-    const updateScrollAndSticky = () => {
+    let rafId = 0;
+    let overflowHeight = 0;
+
+    const updateBounds = () => {
       const vh = Math.max(window.innerHeight, 1);
-      const height = el.offsetHeight;
-      const overflowHeight = Math.max(height - vh, 0);
+      overflowHeight = Math.max(el.offsetHeight - vh, 0);
+      const nextTop = Math.round(-overflowHeight);
+      setStickyTop((prev) => (prev === nextTop ? prev : nextTop));
+    };
 
-      setStickyTop(-overflowHeight);
-
+    const updateProgress = () => {
+      rafId = 0;
+      const vh = Math.max(window.innerHeight, 1);
       const next = Math.min(Math.max((window.scrollY - overflowHeight) / vh, 0), 1);
       coverProgress.set(next);
     };
 
-    updateScrollAndSticky();
-    const ro = new ResizeObserver(updateScrollAndSticky);
+    const scheduleProgress = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(updateProgress);
+    };
+
+    updateBounds();
+    updateProgress();
+
+    const ro = new ResizeObserver(() => {
+      updateBounds();
+      scheduleProgress();
+    });
     ro.observe(el);
-    window.addEventListener('scroll', updateScrollAndSticky, { passive: true });
-    window.addEventListener('resize', updateScrollAndSticky);
+
+    const onResize = () => {
+      updateBounds();
+      scheduleProgress();
+    };
+
+    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
-      window.removeEventListener('scroll', updateScrollAndSticky);
-      window.removeEventListener('resize', updateScrollAndSticky);
+      window.removeEventListener('scroll', scheduleProgress);
+      window.removeEventListener('resize', onResize);
     };
   }, [coverProgress]);
 
@@ -61,12 +84,12 @@ export default function Hero({ ready, onOpenContact }) {
       id="hero"
       ref={sectionRef}
       style={{ top: `${stickyTop}px` }}
-      className="sticky z-[1] min-h-[115svh] w-full overflow-hidden bg-[#0B0F17] text-white"
+      className="sticky z-[1] min-h-[100svh] w-full overflow-hidden bg-[#0B0F17] text-white lg:min-h-[115svh]"
     >
       {/* Background Stage */}
       <motion.div
         style={{ scale: stageScale }}
-        className="absolute inset-0 will-change-transform transform-gpu h-full"
+        className="absolute inset-0 h-full will-change-transform transform-gpu"
       >
         <AnimatePresence mode="sync">
           <motion.img
@@ -109,12 +132,12 @@ export default function Hero({ ready, onOpenContact }) {
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 mx-auto flex min-h-[115svh] max-w-[1380px] flex-col px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-5 md:px-10 md:pb-12">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1380px] flex-col px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-5 md:px-10 md:pb-12 lg:min-h-[115svh]">
         
         {/* Center Text Area */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative top-24 flex h-[100svh] min-h-[560px] flex-col items-center justify-center px-4 text-center pt-20 md:top-32 md:px-6 md:pt-24"
+          className="flex flex-1 flex-col items-center justify-center px-2 pt-24 pb-6 text-center md:px-6 lg:relative lg:top-32 lg:h-[100svh] lg:min-h-[560px] lg:flex-none lg:pt-24 lg:pb-0"
         >
           {/* Heading - Font size optimized to fit in one line, tracking reduced */}
           <div className="w-full max-w-[1280px] px-1 py-1">
@@ -150,7 +173,7 @@ export default function Hero({ ready, onOpenContact }) {
             aria-label="Scroll to studio section"
             onClick={() => smoothScrollTo('#studio')}
             whileHover={{ y: 3 }}
-            className="mt-18 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer"
+            className="mt-8 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer lg:mt-18"
           >
             <ArrowDown className="h-5 w-5" />
           </motion.button>
@@ -159,7 +182,7 @@ export default function Hero({ ready, onOpenContact }) {
         {/* Bottom Bar: Info + Dots + CTAs */}
         <motion.div
           style={{ opacity: contentOpacity }}
-          className="mt-auto flex flex-col gap-6 pt-6 md:flex-row md:items-end md:justify-between md:gap-6"
+          className="mt-auto flex flex-col gap-5 pt-4 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-6"
         >
           {/* Left Side: Slide Info & Dots */}
           <div className="min-h-[44px] flex-1 md:min-h-[54px]">

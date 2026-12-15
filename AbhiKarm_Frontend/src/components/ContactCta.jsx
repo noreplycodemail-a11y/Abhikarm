@@ -32,7 +32,7 @@ export default function ContactCta({ onOpenContact }) {
         className="absolute inset-0 bg-gradient-to-t from-[#070A10]/40 via-transparent to-[#070A10]/10"
       />
 
-      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1380px] flex-col justify-end gap-10 px-5 py-20 md:px-10 md:py-28 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1380px] flex-col justify-center gap-8 px-5 py-20 md:px-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:py-28">
         <div className="max-w-4xl">
           <div className="mb-6 flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-[#F7CE86] uppercase md:text-xs drop-shadow-md">
             <span className="h-px w-9 bg-[#F7CE86]" />

@@ -42,7 +42,7 @@ export default function StudioStatement() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="mb-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E6234]">
@@ -64,7 +64,7 @@ export default function StudioStatement() {
               key={stat.label}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: 0.08 }}
               transition={{ duration: 0.6, delay: idx * 0.08 }}
               className="border-b border-[#E2DFD7] py-7 pr-4 md:border-b-0 md:border-r md:last:border-r-0 md:pl-6 md:first:pl-0"
             >

@@ -42,7 +42,7 @@ export default function OurProcessSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="mb-8 max-w-[900px]"
         >
@@ -115,7 +115,7 @@ export default function OurProcessSection() {
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 flex items-center justify-center lg:order-2 lg:min-h-[470px]"
           >

@@ -1,6 +1,5 @@
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 
 const HERO_EASE = [0.22, 1, 0.36, 1];
@@ -18,27 +17,18 @@ export default function PageHero({
   description,
   actions,
 }) {
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-
   return (
     <section
-      ref={sectionRef}
-      className="relative isolate mt-16 flex min-h-[340px] items-end overflow-hidden bg-[#0B0F17] text-white sm:min-h-[390px] md:min-h-[450px]"
+      className="relative isolate mt-16 flex min-h-[45vh] items-end overflow-hidden bg-[#0B0F17] text-white sm:min-h-[45vh] md:h-[45vh] md:min-h-[340px]"
     >
-      {/* Real Project Architectural Background with Subtle Parallax */}
+      {/* Real Project Architectural Background Sized Cleanly Within 45vh */}
       <motion.img
-        initial={{ scale: 1.07 }}
-        animate={{ scale: 1.01 }}
-        transition={{ duration: 0.95, ease: HERO_EASE }}
-        style={{ y: imageY }}
+        initial={{ scale: 1.03 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 0.75, ease: HERO_EASE }}
         src={image}
         alt={imageAlt || title}
-        className="absolute inset-0 z-0 h-full w-full object-cover object-center will-change-transform"
+        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
       />
 
       {/* Balanced Contrast Veils (Keep Project Photo Bright & Clear) */}
