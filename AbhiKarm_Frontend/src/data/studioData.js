@@ -34,6 +34,7 @@ import brijeshSunlitBedroom from '../assets/residential/brijesh ji residence/sun
 import { HOSPITALITY_PROJECTS } from './hospitalityProjectsData';
 import { RESIDENTIAL_PROJECTS } from './residentialProjectsData';
 import { COMMERCIAL_PROJECTS } from './commercialProjectsData';
+import { KENDRIYA_VIDYALAYA_PROJECTS } from './kendriyaVidyalayaData';
 
 export const STUDIO_INFO = {
   name: 'ABHIKARM',
@@ -118,6 +119,7 @@ export const DISCIPLINES = [
 ];
 
 export const FEATURED_PROJECTS = [
+  ...KENDRIYA_VIDYALAYA_PROJECTS,
   {
     id: 'residential-villas',
     detailRoute: '/projects/csjm-community-centre',

@@ -26,6 +26,10 @@ import {
   COMMERCIAL_PROJECTS,
   COMMERCIAL_PROJECT_BY_SLUG,
 } from '../data/commercialProjectsData';
+import {
+  KENDRIYA_VIDYALAYA_PROJECTS,
+  KENDRIYA_VIDYALAYA_PROJECT_BY_SLUG,
+} from '../data/kendriyaVidyalayaData';
 
 const STAT_ICONS = {
   location: MapPin,
@@ -42,9 +46,11 @@ function getGalleryGridClass(count) {
 export default function HospitalityProjectDetailPage() {
   const { slug } = useParams();
   const project =
+    KENDRIYA_VIDYALAYA_PROJECT_BY_SLUG[slug] ||
     HOSPITALITY_PROJECT_BY_SLUG[slug] ||
     RESIDENTIAL_PROJECT_BY_SLUG[slug] ||
     COMMERCIAL_PROJECT_BY_SLUG[slug];
+  const isKendriyaVidyalaya = Boolean(KENDRIYA_VIDYALAYA_PROJECT_BY_SLUG[slug]);
   const isResidential = Boolean(RESIDENTIAL_PROJECT_BY_SLUG[slug]);
   const isCommercial = Boolean(COMMERCIAL_PROJECT_BY_SLUG[slug]);
 
@@ -90,11 +96,13 @@ export default function HospitalityProjectDetailPage() {
   const activeLightboxItem =
     lightboxIndex !== null && visibleGallery[lightboxIndex] ? visibleGallery[lightboxIndex] : null;
 
-  const siblingPool = isResidential
-    ? RESIDENTIAL_PROJECTS
-    : isCommercial
-      ? COMMERCIAL_PROJECTS
-      : HOSPITALITY_PROJECTS;
+  const siblingPool = isKendriyaVidyalaya
+    ? KENDRIYA_VIDYALAYA_PROJECTS
+    : isResidential
+      ? RESIDENTIAL_PROJECTS
+      : isCommercial
+        ? COMMERCIAL_PROJECTS
+        : HOSPITALITY_PROJECTS;
   const siblingProjects = siblingPool.filter((item) => item.slug !== project.slug).slice(0, 3);
 
   const openHeroInLightbox = () => {
@@ -426,11 +434,13 @@ export default function HospitalityProjectDetailPage() {
               Continue Exploring
             </p>
             <h2 className="font-display text-2xl md:text-4xl">
-              {isResidential
-                ? 'More Residential Projects'
-                : isCommercial
-                  ? 'More Commercial Projects'
-                  : 'More Hospitality Projects'}
+              {isKendriyaVidyalaya
+                ? 'More Kendriya Vidyalaya Projects'
+                : isResidential
+                  ? 'More Residential Projects'
+                  : isCommercial
+                    ? 'More Commercial Projects'
+                    : 'More Hospitality Projects'}
             </h2>
           </div>
           <Link

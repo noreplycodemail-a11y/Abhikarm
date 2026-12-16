@@ -80,12 +80,6 @@ export default function PageHero({
               <span className="text-[#F0CFA4]">{breadcrumb || eyebrow}</span>
             </nav>
           )}
-
-          {projectCredit && (
-            <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-white/75">
-              {projectCredit}
-            </span>
-          )}
         </motion.div>
 
         {/* Display Headline & Subcopy */}

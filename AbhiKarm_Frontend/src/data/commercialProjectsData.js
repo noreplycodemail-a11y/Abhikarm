@@ -25,7 +25,6 @@ import kinder8 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5732.
 import kinder9 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5734.JPG';
 
 // Dr. Kopal Pathak Multi-Specialty Dental Clinic & Implant Center
-import dentalVideo from '../assets/Commercial/Dental Clinic/WhatsApp Video 2025-01-06 at 13.59.48.mp4';
 import dentalFront from '../assets/Commercial/Dental Clinic/frames/01-front.jpg';
 import dentalReception from '../assets/Commercial/Dental Clinic/frames/02-reception.jpg';
 import dentalWaiting from '../assets/Commercial/Dental Clinic/frames/03-waiting.jpg';
@@ -355,9 +354,8 @@ export const COMMERCIAL_PROJECTS = [
     location: 'Lucknow, Uttar Pradesh',
     category: 'Commercial',
     area: 'Healthcare & Clinical Suite',
-    year: '3D Walkthrough',
+    year: 'Interior & Clinical Design',
     image: dentalFront,
-    video: dentalVideo,
     summary:
       'Architectural exterior and interior walkthrough for Dr. Kopal Pathak’s Multi-Specialty Dental Clinic & Implant Center — encompassing reception, waiting lounge, consultation room, rest room, and twin operatory.',
     deliverables: ['Clinical Architecture', 'Interior Design', '3D Video Walkthrough'],

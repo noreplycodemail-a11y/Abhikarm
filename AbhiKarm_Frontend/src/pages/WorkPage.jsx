@@ -30,22 +30,37 @@ function WorkPage({ onOpenContact, onSelectProject }) {
 
       <section className="mx-auto max-w-[1380px] px-5 pb-20 pt-12 md:px-10 md:pb-28 md:pt-14">
 
-        <div className="mb-8 flex flex-wrap gap-2" aria-label="Filter projects by category">
-          {PROJECT_CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setActiveCategory(category)}
-              aria-pressed={activeCategory === category}
-              className={`border px-4 py-2 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors ${
-                activeCategory === category
-                  ? 'border-[#B4834E] bg-[#B4834E] text-white'
-                  : 'border-[#D8D6D1] text-[#5A606D] hover:border-[#0B0F17] hover:text-[#0B0F17]'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+        <div
+          className="mb-10 border border-[#D4CCC0] border-l-4 border-l-[#B4834E] bg-white p-4 shadow-[0_12px_30px_-20px_rgba(11,15,23,0.18)] md:px-6 md:py-5"
+          aria-label="Filter projects by category"
+        >
+          <div className="mb-3.5 border-b border-[#ECE8DF] pb-2.5">
+            <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#8E6234] uppercase">
+              Filter by Discipline &amp; Series
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5">
+            {PROJECT_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  aria-pressed={isActive}
+                  className={`border px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.11em] uppercase transition-all ${
+                    isActive
+                      ? 'border-[#B4834E] bg-[#B4834E] text-white shadow-sm'
+                      : 'border-[#C5BEB0] bg-[#FAF8F4] text-[#0B0F17] hover:border-[#0B0F17] hover:bg-[#0B0F17] hover:text-white'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

@@ -93,7 +93,7 @@ export default function ProjectsShowcase({ onSelectProject }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.5, delay: (idx % 5) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative aspect-[4/3] w-full overflow-hidden border-r border-b border-white/10 bg-[#0B0F17]"
+              className="group relative aspect-[5/4] w-full overflow-hidden border-r border-b border-white/10 bg-[#0B0F17] lg:aspect-square"
             >
               {targetRoute ? (
                 <Link
