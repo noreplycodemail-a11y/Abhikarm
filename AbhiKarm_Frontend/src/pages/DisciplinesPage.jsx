@@ -15,7 +15,11 @@ function DisciplinesPage() {
         accentTitle="One considered approach."
         description="From the first site reading to the final planted courtyard, our teams bring architecture, interiors, Vastu, planning, and landscape together."
       />
-      <DisciplinesIndex />
+      <DisciplinesIndex
+        showHeader={false}
+        cardMinHeightClass="min-h-[260px] md:min-h-[320px]"
+        sectionPaddingClass="py-14 md:py-20"
+      />
     </main>
   );
 }

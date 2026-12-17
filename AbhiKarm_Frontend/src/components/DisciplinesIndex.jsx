@@ -4,11 +4,15 @@ import { ArrowUpRight } from 'lucide-react';
 import disciplinesBg from '../assets/media/disciplines-bg.jpg';
 import { DISCIPLINE_DETAILS } from '../data/disciplinesData';
 
-export default function DisciplinesIndex() {
+export default function DisciplinesIndex({
+  showHeader = true,
+  cardMinHeightClass = 'min-h-[190px] md:min-h-[220px]',
+  sectionPaddingClass = 'py-20 md:py-28',
+}) {
   return (
     <section
       id="disciplines"
-      className="relative overflow-hidden border-t border-[#E2DFD7] bg-[#F7F6F2] py-20 md:py-28"
+      className={`relative overflow-hidden border-t border-[#E2DFD7] bg-[#F7F6F2] ${sectionPaddingClass}`}
     >
       {/* Generated Architectural Background Image + Soft Atmospheric Veil */}
       <img
@@ -36,17 +40,19 @@ export default function DisciplinesIndex() {
 
       <div className="relative z-10 mx-auto max-w-[1380px] px-5 md:px-10">
         {/* Section Header */}
-        <div className="mb-12 flex flex-col justify-between gap-4 md:mb-16 md:flex-row md:items-end">
-          <div>
-            <div className="mb-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E6234]">
-              <span className="h-[1px] w-7 bg-[#B4834E]" />
-              <span>What We Do</span>
+        {showHeader && (
+          <div className="mb-12 flex flex-col justify-between gap-4 md:mb-16 md:flex-row md:items-end">
+            <div>
+              <div className="mb-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E6234]">
+                <span className="h-[1px] w-7 bg-[#B4834E]" />
+                <span>What We Do</span>
+              </div>
+              <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.06] tracking-[-0.02em] text-[#0B0F17]">
+                Five Core Disciplines
+              </h2>
             </div>
-            <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.06] tracking-[-0.02em] text-[#0B0F17]">
-              Five Core Disciplines
-            </h2>
           </div>
-        </div>
+        )}
 
         {/* 3 in Row 1 + 2 Centered in Row 2 — Notched Architectural Cards */}
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
@@ -110,7 +116,9 @@ export default function DisciplinesIndex() {
                     </div>
 
                     {/* Minimal Bold Typography Interior */}
-                    <div className="relative z-10 flex min-h-[190px] h-full flex-col justify-between bg-transparent px-7 pt-10 pb-8 transition-all duration-300 group-hover:shadow-[0_18px_40px_rgba(11,15,23,0.08)] md:min-h-[220px] md:px-8 md:pt-12 md:pb-9">
+                    <div
+                      className={`relative z-10 flex h-full flex-col justify-between bg-transparent px-7 pt-10 pb-8 transition-all duration-300 group-hover:shadow-[0_18px_40px_rgba(11,15,23,0.08)] md:px-8 md:pt-12 md:pb-9 ${cardMinHeightClass}`}
+                    >
                       <div className="flex justify-end">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#0B0F17]/55 px-3 py-1 font-mono text-[9px] tracking-[0.14em] text-white uppercase backdrop-blur-sm transition-all duration-300 group-hover:border-[#B4834E] group-hover:bg-[#B4834E]">
                           <span>Explore</span>

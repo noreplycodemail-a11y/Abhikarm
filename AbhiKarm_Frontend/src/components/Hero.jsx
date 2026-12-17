@@ -9,15 +9,15 @@ import { ArrowDown, ArrowDownRight, ArrowRight } from 'lucide-react';
 import { HERO_HIGHLIGHTS } from '../data/studioData';
 import { smoothScrollTo } from '../utils/scroll';
 
-function HeroSlideImage({ slide, variant, transitionProps, className }) {
+function HeroSlideImage({ slide, transitionProps, className }) {
   return (
     <AnimatePresence mode="sync">
       <motion.img
-        key={`${variant}-${slide.image}`}
+        key={slide.image}
         src={slide.image}
         alt={slide.title}
         decoding="async"
-        initial={{ opacity: 0, scale: variant === 'mobile' ? 1.04 : 1.08 }}
+        initial={{ opacity: 0, scale: 1.06 }}
         animate={{ opacity: 1, scale: 1.0 }}
         exit={{ opacity: 0 }}
         transition={transitionProps}
@@ -109,22 +109,21 @@ export default function Hero({ ready, onOpenContact }) {
       id="hero"
       ref={sectionRef}
       style={{ top: `${stickyTop}px` }}
-      className="sticky z-[1] flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#0B0F17] text-white lg:min-h-[115svh]"
+      className="sticky z-[1] min-h-[45svh] w-full overflow-hidden bg-[#0B0F17] text-white md:min-h-[100svh] lg:min-h-[115svh]"
     >
-      {/* Desktop Background Stage */}
+      {/* Background Stage */}
       <motion.div
         style={{ scale: stageScale }}
-        className="absolute inset-0 hidden h-full will-change-transform transform-gpu md:block"
+        className="absolute inset-0 h-full will-change-transform transform-gpu"
       >
         <HeroSlideImage
           slide={activeSlide}
-          variant="desktop"
           transitionProps={SLIDE_TRANSITION}
           className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
         />
 
-        <div className="absolute inset-0 bg-[#070A10]/20" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070A10]/25 via-transparent via-[45%] to-[#070A10]/60" />
+        <div className="absolute inset-0 bg-[#070A10]/35 md:bg-[#070A10]/20" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070A10]/45 via-[#070A10]/25 via-[45%] to-[#070A10]/80 md:from-[#070A10]/25 md:via-transparent md:to-[#070A10]/60" />
 
         {/* Dynamic dimming overlay */}
         <motion.div
@@ -146,27 +145,13 @@ export default function Hero({ ready, onOpenContact }) {
         <div className="h-full" />
       </div>
 
-      {/* Mobile Full-Width 16:9 Architectural Background Stage (Uncropped Below Navbar) */}
-      <div className="relative z-[1] mt-20 aspect-[16/9] max-h-[42svh] w-full shrink-0 overflow-hidden bg-[#070A10] md:hidden">
-        <HeroSlideImage
-          slide={activeSlide}
-          variant="mobile"
-          transitionProps={SLIDE_TRANSITION}
-          className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0F17]/25 via-transparent via-[55%] to-[#0B0F17]"
-        />
-      </div>
-
       {/* Foreground Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-1 flex-col px-4 pt-3 pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:px-5 md:min-h-[100svh] md:flex-none md:px-10 md:pt-0 md:pb-12 lg:min-h-[115svh]">
+      <div className="relative z-10 mx-auto flex min-h-[45svh] max-w-[1380px] flex-col justify-between px-4 pt-20 pb-6 sm:px-5 md:min-h-[100svh] md:px-10 md:pt-0 md:pb-12 lg:min-h-[115svh]">
         
         {/* Center Text Area */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="flex flex-1 flex-col items-center justify-center px-2 py-2 text-center md:px-6 md:pt-24 md:pb-6 lg:relative lg:top-32 lg:h-[100svh] lg:min-h-[560px] lg:flex-none lg:pt-24 lg:pb-0"
+          className="flex flex-1 flex-col items-center justify-center px-2 pt-3 pb-5 text-center md:px-6 md:pt-24 md:pb-6 lg:relative lg:top-32 lg:h-[100svh] lg:min-h-[560px] lg:flex-none lg:pt-24 lg:pb-0"
         >
           {/* Heading - Font size optimized to fit in one line, tracking reduced */}
           <div className="w-full max-w-[1280px] px-1 py-1">
@@ -174,7 +159,7 @@ export default function Hero({ ready, onOpenContact }) {
               initial={{ y: '105%' }}
               animate={ready ? { y: '0%' } : {}}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto font-display text-[clamp(2rem,4.7vw,4.75rem)] font-semibold leading-[1.08] tracking-[0.02em] text-white md:tracking-[0.04em] md:whitespace-nowrap [word-spacing:0.05em] [text-shadow:0_4px_26px_rgba(0,0,0,0.85)]"
+              className="mx-auto font-display text-[clamp(1.85rem,4.7vw,4.75rem)] font-semibold leading-[1.08] tracking-[0.02em] text-white md:tracking-[0.04em] md:whitespace-nowrap [word-spacing:0.05em] [text-shadow:0_4px_26px_rgba(0,0,0,0.85)]"
             >
               Create. Design. Inspire.
             </motion.h1>
@@ -184,7 +169,7 @@ export default function Hero({ ready, onOpenContact }) {
             initial={{ scaleX: 0, opacity: 0 }}
             animate={ready ? { scaleX: 1, opacity: 1 } : {}}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="my-3.5 h-[1px] w-12 bg-white/60 md:my-10 md:w-14"
+            className="my-3 h-[1px] w-12 bg-white/60 md:my-10 md:w-14"
           />
 
           {/* Subtext - Increased Font Size */}
@@ -192,7 +177,7 @@ export default function Hero({ ready, onOpenContact }) {
             initial={{ opacity: 0, y: 12 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.75, delay: 0.4 }}
-            className="max-w-2xl text-[15px] font-normal tracking-[0.04em] text-white/95 [text-shadow:0_2px_16px_rgba(0,0,0,0.85)] sm:text-lg md:text-2xl"
+            className="max-w-2xl text-sm font-normal tracking-[0.04em] text-white/95 [text-shadow:0_2px_16px_rgba(0,0,0,0.85)] sm:text-lg md:text-2xl"
           >
             We’re an architecture firm helping growing organizations.
           </motion.p>
@@ -202,16 +187,16 @@ export default function Hero({ ready, onOpenContact }) {
             aria-label="Scroll to studio section"
             onClick={() => smoothScrollTo('#studio')}
             whileHover={{ y: 3 }}
-            className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer md:mt-8 lg:mt-18"
+            className="mt-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer md:mt-8 md:h-10 md:w-10 lg:mt-18"
           >
-            <ArrowDown className="h-5 w-5" />
+            <ArrowDown className="h-4 w-4 md:h-5 md:w-5" />
           </motion.button>
         </motion.div>
 
         {/* Bottom Bar: Info + Dots + CTAs */}
         <motion.div
           style={{ opacity: contentOpacity }}
-          className="mt-auto flex flex-col gap-4 pt-2 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-6"
+          className="mt-auto flex flex-col gap-3.5 pt-2 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-6"
         >
           {/* Left Side: Slide Info & Dots */}
           <div className="min-h-[44px] flex-1 md:min-h-[54px]">

@@ -35,6 +35,24 @@ import { HOSPITALITY_PROJECTS } from './hospitalityProjectsData';
 import { RESIDENTIAL_PROJECTS } from './residentialProjectsData';
 import { COMMERCIAL_PROJECTS } from './commercialProjectsData';
 import { KENDRIYA_VIDYALAYA_PROJECTS } from './kendriyaVidyalayaData';
+import kvBadamalheraHero from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-01-hero.jpg';
+import brijeshDoubleLobby from '../assets/residential/brijesh ji residence/double height lobby 1.JPG';
+import anandaBhimtalHero from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/1.jpg';
+import kvDarbhangaHero from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-01-hero.jpg';
+import banquetSarojiniEntry from '../assets/Hospitality/BANQUET SAROJINI NAGAR/1.jpg';
+import hardoiAtriumView from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.jpg';
+import kvGarhaHero from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-01-hero.jpg';
+import kinderClosetArch from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5726.JPG';
+import ratiVyasFacade from '../assets/residential/Residence at Aliganj For Rati vyas.jpg';
+import ramayanaSunsetHotel from '../assets/Hospitality/Hotel Ramayana at Chitrakoot/Grand Neoclassical Hotel at Sunset.jpg';
+import dentalReceptionImg from '../assets/Commercial/Dental Clinic/frames/02-reception.jpg';
+import kvHajipurHero from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-01-hero.jpg';
+import hestiaHousingImg from '../assets/residential/Housing/Hestia/3d.JPG';
+import kvMauranipurHero from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-01-hero.jpg';
+import ayodhyaGuestHouseImg from '../assets/Hospitality/GUEST HOUSE VIEW 1.jpg';
+import vaishaliParkingImg from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/1.jpg';
+import drOfficeAyodhyaImg from '../assets/Commercial/DR Office Ayodhya/image3.jpeg';
+import kvNowgongHero from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-01-hero.jpg';
 
 export const STUDIO_INFO = {
   name: 'ABHIKARM',
@@ -267,6 +285,30 @@ export const GALLERY_STRIP = [
   { image: csjmHero, caption: 'CSJM University Community Centre · Louvered Institutional Facade' },
   { image: brijeshSunlitBedroom, caption: 'Brijesh Ji Residence · Sunlit Timber-Coffered Suite' },
   { image: warMuseumAerial, caption: 'War Memorial Museum, Lucknow · Central Reflective Courtyard' },
+];
+
+export const GALLERY_PAGE_ITEMS = [
+  ...GALLERY_STRIP,
+  { image: kvBadamalheraHero, caption: 'Kendriya Vidyalaya, Bada Malhera · Institutional Brick Campus Approach' },
+  { image: pristineTowerFacade, caption: 'Pristine Tower · Glazed Retail Arcade & Rooftop Lounge, Lucknow' },
+  { image: brijeshDoubleLobby, caption: 'Brijesh Ji Residence · Double-Height Lobby & Chandelier Court' },
+  { image: anandaBhimtalHero, caption: 'Ananda Homestays, Bhimtal · Himalayan Valley Retreat Balcony' },
+  { image: kvDarbhangaHero, caption: 'Kendriya Vidyalaya, Darbhanga · Vernacular Brick & Arch Elevation' },
+  { image: sportsCanttCover, caption: 'Sports Centre, Cantt Lucknow · Multipurpose Indoor Arena Elevation' },
+  { image: banquetSarojiniEntry, caption: 'Sarojini Nagar Banquet · Grand Colonnaded Lawn & Entrance' },
+  { image: hardoiAtriumView, caption: 'Hardoi Residence · Double-Height Dome Atrium & Grand Stair' },
+  { image: kvGarhaHero, caption: 'Kendriya Vidyalaya, Garha Jabalpur · Rotunda & Brick Verandah Wing' },
+  { image: kinderClosetArch, caption: 'The Kinder Closet Showroom · Coral-Arched Footwear Boutique' },
+  { image: ratiVyasFacade, caption: 'Aliganj Urban Villa · Perforated Metal Jaali & Planter Balconies' },
+  { image: ramayanaSunsetHotel, caption: 'Hotel Ramayana, Chitrakoot · Neoclassical Sunset Courtyard Facade' },
+  { image: dentalReceptionImg, caption: 'Dr. Kopal Pathak Dental Clinic · Illuminated Reception & Suite' },
+  { image: kvHajipurHero, caption: 'Kendriya Vidyalaya, Hajipur · Chaitya-Arched Campus Elevation' },
+  { image: hestiaHousingImg, caption: 'Hestia Group Housing, Lucknow · Mid-Rise Courtyard Residential Towers' },
+  { image: kvMauranipurHero, caption: 'Kendriya Vidyalaya, Mauranipur Jhansi · Dual-Courtyard Campus & Track' },
+  { image: ayodhyaGuestHouseImg, caption: 'Ayodhya Guest House · Heritage Sandstone Arched Verandah' },
+  { image: vaishaliParkingImg, caption: 'Vaishali Metro Parking · Illuminated Multi-Deck Transit Hub' },
+  { image: drOfficeAyodhyaImg, caption: 'D.R. Office & Rooms, Rampath Ayodhya · Stilt + 4 UPRNSS Complex' },
+  { image: kvNowgongHero, caption: 'Kendriya Vidyalaya, Nowgong Chhatarpur · Terracotta Fin Entrance Pylon' },
 ];
 
 export const PROCESS_STEPS = [
