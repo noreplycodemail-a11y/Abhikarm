@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Jost", system-ui, -apple-system, sans-serif;
+  --font-grotesk: "Jost", system-ui, -apple-system, sans-serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-mono: "Jost", system-ui, -apple-system, sans-serif;
+  --color-canvas: #F7F6F2;
+  --color-ink: #0B0F17;
+  --color-accent: #B4834E;
+  --color-accent-dark: #8E6234;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F7F6F2;
+    color: #0B0F17;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Match SweetAlert2 modal typography with Abhikarm Admin theme */
+.swal2-popup.abhikarm-swal {
+  font-family: "Jost", system-ui, -apple-system, sans-serif;
+  border: 1px solid #E2DFD7;
+  border-radius: 0.75rem;
+}
+
+.swal2-confirm.abhikarm-swal-confirm {
+  background-color: #B4834E !important;
+  color: #ffffff !important;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border-radius: 0.5rem !important;
+}
+
+.swal2-cancel.abhikarm-swal-cancel {
+  background-color: #F1EFEA !important;
+  color: #0B0F17 !important;
+  border: 1px solid #D8D3C8 !important;
+  border-radius: 0.5rem !important;
+}
