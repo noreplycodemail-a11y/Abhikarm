@@ -83,6 +83,10 @@ import hestiaEnt from '../assets/residential/Housing/Hestia/ent..webp';
 import hestiaSide1 from '../assets/residential/Housing/Hestia/side 1.webp';
 import hestiaSide2 from '../assets/residential/Housing/Hestia/side 2.webp';
 
+// United Infracity — United Orchid Heights
+import unitedOrchidCorner from '../assets/residential/Housing/United Infracity/01-corner-elevation.webp';
+import unitedOrchidPark from '../assets/residential/Housing/United Infracity/02-golden-hour-park.webp';
+
 // O. P. Singh Residence
 import opSingh1 from '../assets/residential/o.p.singh/view 1.webp';
 
@@ -974,6 +978,61 @@ export const RESIDENTIAL_PROJECTS = [
     ],
     ctaEyebrow: 'Luxury Mountain Villas',
     ctaHeading: 'Designing a cliffside vacation home or mountain retreat in Nainital?',
+  },
+  {
+    id: 'united-infracity-orchid-heights',
+    slug: 'united-infracity-orchid-heights',
+    detailRoute: '/work/united-infracity-orchid-heights',
+    index: '36 / GROUP HOUSING',
+    title: 'United Orchid Heights — United Infracity',
+    titleMain: 'United Orchid Heights',
+    titleSub: 'United Infracity · High-Rise Residences',
+    verticalTag: 'GROUP HOUSING',
+    location: 'Lucknow, Uttar Pradesh',
+    category: 'Residential',
+    area: 'Multi-Tower G+14 Group Housing',
+    year: '3D Proposal',
+    image: unitedOrchidCorner,
+    summary:
+      'High-rise twin-wing residential towers for United Infracity featuring continuous wrap-around glass balconies, classical cornice crowns, palm-lined arterial frontage, and an ornamental gated podium entrance.',
+    deliverables: ['High-Rise Group Housing', 'Facade & Elevation Design', '3D Visualization'],
+    typology: 'High-Rise Residential Group Housing',
+    clientLabel: 'United Infracity · United Orchid Heights',
+    briefHeading:
+      'Clean neoclassical verticality and generous cantilevered balconies anchored by a grand palm-lined gated enclave.',
+    briefBody:
+      'Designed for United Infracity as United Orchid Heights, this high-rise group housing commission pairs warm sandstone-toned cantilevered balcony decks and toughened glass railings with bold classicist roof cornices and recessed corner bays. At street level, a rhythmic perimeter arcade with wrought-iron entrance gates, stone guard pylons, and illuminated crest signage opens toward manicured foreground parkland and podium amenities.',
+    stats: [
+      { icon: 'location', value: 'Lucknow, U.P.', label: 'High-rise urban residential enclave' },
+      { icon: 'building', value: 'G+14 Towers', label: 'Twin high-rise residential wings' },
+      { icon: 'layers', value: 'Wrap Balconies', label: 'Continuous corner decks & glass rails' },
+      { icon: 'sparkles', value: '2 Perspectives', label: 'Street corner & golden-hour park views' },
+    ],
+    galleryHeading: 'Tower exterior & skyline perspectives',
+    gallerySubheading: 'Daylight street-corner entrance approach alongside a golden-hour park view framing the twin towers.',
+    gallery: [
+      {
+        src: unitedOrchidCorner,
+        group: 'Exterior',
+        title: 'Main Street Corner & Ornamental Gated Entry',
+        caption: 'Corner elevation showcasing the twin G+14 towers, continuous projecting balconies, classical cornice crown, and palm-lined entrance gates.',
+      },
+      {
+        src: unitedOrchidPark,
+        group: 'Exterior',
+        title: 'Golden-Hour Parkland & Skyline Elevation',
+        caption: 'Warm sunset illumination across sandstone balcony fascias overlooking landscaped foreground gardens and walking paths.',
+      },
+    ],
+    programme: [
+      'Twin high-rise residential tower massing optimizing natural daylight and cross-ventilation',
+      'Continuous wrap-around cantilevered balconies fitted with clear frameless glass balustrades',
+      'Classical stepped cornice crown and recessed vertical window bays giving crisp skyline proportion',
+      'Grand perimeter compound featuring dual wrought-iron security gates, guard cabin, and backlit signage pylons',
+      'Landscaped palm avenue along arterial frontage paired with pedestrian green park promenades',
+    ],
+    ctaEyebrow: 'Group Housing & Residential Towers',
+    ctaHeading: 'Planning a high-rise apartment complex, township, or group housing project?',
   },
 ];
 

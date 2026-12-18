@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { STUDIO_STATS, TICKER_TAGS } from '../data/studioData';
@@ -9,6 +10,7 @@ export function AnimatedNumber({ target, suffix }) {
 
   useEffect(() => {
     if (!inView) return;
+
     let frame;
     const start = performance.now();
     const duration = 1200;
@@ -16,11 +18,16 @@ export function AnimatedNumber({ target, suffix }) {
     const tick = (now) => {
       const t = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - t, 3);
+
       setCount(Math.round(eased * target));
-      if (t < 1) frame = requestAnimationFrame(tick);
+
+      if (t < 1) {
+        frame = requestAnimationFrame(tick);
+      }
     };
 
     frame = requestAnimationFrame(tick);
+
     return () => cancelAnimationFrame(frame);
   }, [inView, target]);
 
@@ -36,24 +43,32 @@ export default function StudioStatement() {
   return (
     <section
       id="studio"
-      className="bg-white text-[#0B0F17] shadow-[0_-24px_60px_rgba(7,10,16,0.22)]"
+      className="w-full bg-white text-[#0B0F17] shadow-[0_-24px_60px_rgba(7,10,16,0.22)]"
     >
-      <div className="mx-auto max-w-[1380px] px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto w-full max-w-[1380px] px-5 py-20 md:px-10 md:py-28">
+
+        {/* Studio Statement */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: 0.75,
+            ease: [0.22, 1, 0.36, 1],
+          }}
         >
           <div className="mb-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E6234]">
             <span className="h-[1px] w-7 bg-[#B4834E]" />
             <span>The Practice</span>
           </div>
 
-          <h2 className="max-w-4xl font-display text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.16] tracking-[-0.018em] text-[#0B0F17]">
-            Abhikarm designs{' '}
-            <span className=" text-[#8E6234]">residences, workspaces, and landmarks</span>{' '}
-            rooted in sustainability, precision engineering, and timeless form.
+          <h2 className="w-full max-w-none font-display text-[clamp(1.35rem,2.6vw,2.5rem)] leading-[1.25] tracking-[-0.025em] text-[#0B0F17] text-left md:text-justify">
+            ABHIKARM creates enduring spaces—from{' '}
+            <span className="text-[#8E6234]">
+              intimate residences and workspaces to iconic landmarks
+            </span>
+            —where sustainable thinking, engineering excellence, and timeless design converge.
+            From intimate residences to iconic landmarks, ABHIKARM brings together design intelligence, engineering rigour, and environmental responsibility to shape spaces that transcend time.
           </h2>
         </motion.div>
 
@@ -65,12 +80,19 @@ export default function StudioStatement() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.08 }}
-              transition={{ duration: 0.6, delay: idx * 0.08 }}
+              transition={{
+                duration: 0.6,
+                delay: idx * 0.08,
+              }}
               className="border-b border-[#E2DFD7] py-7 pr-4 md:border-b-0 md:border-r md:last:border-r-0 md:pl-6 md:first:pl-0"
             >
               <div className="font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-none tracking-[-0.025em] text-[#0B0F17]">
-                <AnimatedNumber target={stat.value} suffix={stat.suffix} />
+                <AnimatedNumber
+                  target={stat.value}
+                  suffix={stat.suffix}
+                />
               </div>
+
               <div className="mt-3 font-mono text-[11px] tracking-[0.12em] uppercase text-[#5A606D]">
                 {stat.label}
               </div>
@@ -85,10 +107,10 @@ export default function StudioStatement() {
           {[...TICKER_TAGS, ...TICKER_TAGS].map((tag, idx) => (
             <span
               key={idx}
-              className="flex items-center font-display text-lg md:text-2xl text-[#2E3440] whitespace-nowrap"
+              className="flex items-center whitespace-nowrap font-display text-lg text-[#2E3440] md:text-2xl"
             >
               <span className="px-6 md:px-10">{tag}</span>
-              <span className="text-[#B4834E] text-sm">✦</span>
+              <span className="text-sm text-[#B4834E]">✦</span>
             </span>
           ))}
         </div>
