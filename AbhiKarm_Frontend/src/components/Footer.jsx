@@ -4,19 +4,19 @@ import { Link } from 'react-router-dom';
 import { STUDIO_INFO } from '../data/studioData';
 
 const QUICK_LINKS = [
-  { label: 'About Us', to: '/studio' },
+  { label: 'Studio', to: '/studio' },
   { label: 'Disciplines', to: '/disciplines' },
   { label: 'Projects', to: '/work' },
-  { label: 'Clients', to: '/#clients' },
+  { label: 'Clients', to: '/clients' },
   { label: 'Journal & Blog', to: '/blogs' },
 ];
 
 const SERVICES_LINKS = [
-  'Architecture Design',
-  'Interior Design',
-  'Vastu & Climate',
-  'Urban Planning',
-  'Landscaping',
+  { label: 'Architecture Design', to: '/disciplines/architecture' },
+  { label: 'Interior Design', to: '/disciplines/interior' },
+  { label: 'Vastu', to: '/disciplines/vastu' },
+  { label: 'Urban Planning', to: '/disciplines/urban-planning' },
+  { label: 'Landscaping', to: '/disciplines/landscaping' },
 ];
 
 function SocialIcon({ label, href, children }) {
@@ -61,7 +61,7 @@ export default function Footer({ onOpenContact }) {
                 </a>
                 {/* Clickable Map Redirect */}
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=2%2F75-A%2C+Vibhuti+Khand%2C+Gomti+Nagar%2C+Lucknow+226016"
+                  href={STUDIO_INFO.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block text-xs leading-relaxed text-[#5A606D] transition-colors hover:text-[#B4834E]"
@@ -141,12 +141,12 @@ export default function Footer({ onOpenContact }) {
               </h3>
               <ul className="space-y-4">
                 {SERVICES_LINKS.map((svc) => (
-                  <li key={svc}>
+                  <li key={svc.to}>
                     <Link
-                      to="/disciplines"
+                      to={svc.to}
                       className="text-sm font-medium text-[#2E3440] transition-colors hover:text-[#B4834E]"
                     >
-                      {svc}
+                      {svc.label}
                     </Link>
                   </li>
                 ))}

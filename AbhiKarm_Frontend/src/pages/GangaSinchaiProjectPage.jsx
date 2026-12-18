@@ -1,13 +1,13 @@
 import { Building2, CheckCircle2, Download, IndianRupee, MapPin, ShieldCheck, Sun, Trees, Droplets } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
-import gangaFacade from '../assets/pdf-projects/ganga-sinchai-page-9.jpg';
-import gangaExisting from '../assets/pdf-projects/ganga-sinchai-page-8.jpg';
-import gangaLobby from '../assets/pdf-projects/ganga-sinchai-page-11.jpg';
-import gangaOffice from '../assets/pdf-projects/ganga-sinchai-page-14.jpg';
-import gangaConference from '../assets/pdf-projects/ganga-sinchai-page-16.jpg';
-import gangaGate from '../assets/pdf-projects/ganga-sinchai-page-21.jpg';
-import gangaSolar from '../assets/pdf-projects/ganga-sinchai-page-25.jpg';
+import gangaFacade from '../assets/pdf-projects/ganga-sinchai-page-9.webp';
+import gangaExisting from '../assets/pdf-projects/ganga-sinchai-page-8.webp';
+import gangaLobby from '../assets/pdf-projects/ganga-sinchai-page-11.webp';
+import gangaOffice from '../assets/pdf-projects/ganga-sinchai-page-14.webp';
+import gangaConference from '../assets/pdf-projects/ganga-sinchai-page-16.webp';
+import gangaGate from '../assets/pdf-projects/ganga-sinchai-page-21.webp';
+import gangaSolar from '../assets/pdf-projects/ganga-sinchai-page-25.webp';
 
 const majorWorks = [
   ['Repair / renovation works', '137.76'],

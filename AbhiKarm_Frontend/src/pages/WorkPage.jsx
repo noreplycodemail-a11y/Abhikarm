@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import PageHero from '../components/PageHero';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { FEATURED_PROJECTS } from '../data/studioData';
-import workHeroImg from '../assets/csjm/facade-opt4-main.jpg';
+import workHeroImg from '../assets/csjm/facade-opt4-main.webp';
 
 const PROJECT_CATEGORIES = ['All', ...new Set(FEATURED_PROJECTS.map((project) => project.category))];
 
@@ -13,7 +13,11 @@ function WorkPage({ onOpenContact, onSelectProject }) {
   const projects =
     activeCategory === 'All'
       ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((project) => project.category === activeCategory);
+      : activeCategory === 'Government Projects'
+        ? FEATURED_PROJECTS.filter(
+            (project) => project.category === 'Government Projects' || project.isGovernment
+          )
+        : FEATURED_PROJECTS.filter((project) => project.category === activeCategory);
 
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
@@ -40,7 +44,7 @@ function WorkPage({ onOpenContact, onSelectProject }) {
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2 lg:flex-nowrap lg:items-center lg:justify-between lg:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
 
@@ -50,7 +54,7 @@ function WorkPage({ onOpenContact, onSelectProject }) {
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   aria-pressed={isActive}
-                  className={`border px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.11em] uppercase transition-all ${
+                  className={`shrink-0 whitespace-nowrap border px-3 py-2 font-mono text-[10px] font-medium tracking-[0.07em] uppercase transition-all xl:px-3.5 xl:text-[10.5px] ${
                     isActive
                       ? 'border-[#B4834E] bg-[#B4834E] text-white shadow-sm'
                       : 'border-[#C5BEB0] bg-[#FAF8F4] text-[#0B0F17] hover:border-[#0B0F17] hover:bg-[#0B0F17] hover:text-white'
@@ -72,7 +76,9 @@ function WorkPage({ onOpenContact, onSelectProject }) {
                     src={project.image}
                     alt={project.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                      project.imagePositionClass || 'object-center'
+                    }`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
                   <span className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.16em] text-white uppercase">

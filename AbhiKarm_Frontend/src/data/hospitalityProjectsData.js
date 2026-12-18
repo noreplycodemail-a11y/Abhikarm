@@ -1,66 +1,62 @@
 // Ananda Homestays Bhimtal
-import ananda1 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/1.jpg';
-import ananda2 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/2.jpg';
-import ananda3 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/3.jpg';
-import ananda4 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/4.jpg';
-import ananda5 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/5.jpg';
-import ananda6 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/6.jpg';
-import ananda7 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/7.jpg';
-import ananda8 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/8.jpg';
-import ananda9 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/9.jpg';
-import ananda10 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/10.jpg';
+import ananda1 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/1.webp';
+import ananda2 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/2.webp';
+import ananda3 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/3.webp';
+import ananda4 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/4.webp';
+import ananda5 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/5.webp';
+import ananda6 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/6.webp';
+import ananda7 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/7.webp';
+import ananda8 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/8.webp';
+import ananda9 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/9.webp';
+import ananda10 from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/10.webp';
 
 // Banquet Sarojini Nagar
-import banquet1 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/1.jpg';
-import banquet2 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/2.jpg';
-import banquet3 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/3.jpg';
-import banquet4 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/4.jpg';
-import banquet4B from '../assets/Hospitality/BANQUET SAROJINI NAGAR/4B.jpg';
-import banquet6 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/6.jpg';
+import banquet1 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/1.webp';
+import banquet2 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/2.webp';
+import banquet3 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/3.webp';
+import banquet4 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/4.webp';
+import banquet4B from '../assets/Hospitality/BANQUET SAROJINI NAGAR/4B.webp';
+import banquet6 from '../assets/Hospitality/BANQUET SAROJINI NAGAR/6.webp';
 
 // Hotel Cheer Royale at Bareilly
-import cheerB from '../assets/Hospitality/hotel Cheers Royale at Bareilly/b.jpg';
-import cheerA from '../assets/Hospitality/hotel Cheers Royale at Bareilly/a.jpg';
-import cheer2 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/2.jpg';
-import cheer3 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/3.jpg';
-import cheer4 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/4.jpg';
-import cheer5 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/5.jpg';
-import cheer6 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/6.jpg';
-import cheer7 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/7.jpg';
-import cheer8 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/8.jpg';
-import cheerExt1 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/ext.1.jpeg';
-import cheerExt2 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/ext.2 op..jpg';
-import cheerExt3 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/ext.3.jpg';
-import cheerInt1 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/int.1.jpg';
-import cheerInt2 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/int.2.jpg';
-import cheerInt3 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/int.3.jpg';
+import cheerB from '../assets/Hospitality/hotel Cheers Royale at Bareilly/b.webp';
+import cheerA from '../assets/Hospitality/hotel Cheers Royale at Bareilly/a.webp';
+import cheer2 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/2.webp';
+import cheer3 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/3.webp';
+import cheer4 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/4.webp';
+import cheer5 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/5.webp';
+import cheer6 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/6.webp';
+import cheer7 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/7.webp';
+import cheer8 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/8.webp';
+import cheerExt1 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/ext.1.webp';
+import cheerExt2 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/ext.2 op..webp';
+import cheerExt3 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/ext.3.webp';
+import cheerInt1 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/int.1.webp';
+import cheerInt2 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/int.2.webp';
+import cheerInt3 from '../assets/Hospitality/hotel Cheers Royale at Bareilly/int.3.webp';
 
 // Hotel Ramayana at Chitrakoot
-import ramayanaHero from '../assets/Hospitality/Hotel Ramayana at Chitrakoot/Grand Neoclassical Hotel at Sunset.jpg';
+import ramayanaHero from '../assets/Hospitality/Hotel Ramayana at Chitrakoot/Grand Neoclassical Hotel at Sunset.webp';
 
 // OYO Townhouse
-import oyo1 from '../assets/Hospitality/OYO TOWNHOUSE/1.jpg';
-import oyo2 from '../assets/Hospitality/OYO TOWNHOUSE/2.jpg';
-import oyo3 from '../assets/Hospitality/OYO TOWNHOUSE/3.jpg';
+import oyo1 from '../assets/Hospitality/OYO TOWNHOUSE/1.webp';
+import oyo2 from '../assets/Hospitality/OYO TOWNHOUSE/2.webp';
+import oyo3 from '../assets/Hospitality/OYO TOWNHOUSE/3.webp';
 
 // Rahi Hotel Deoria
-import rahi1 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/1.jpg';
-import rahi2 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/2.jpg';
-import rahi3 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/3.jpg';
-import rahi4 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/4.jpg';
-import rahi5 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/5.jpg';
-import rahi8 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/8.jpg';
-import rahi9 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/9.jpg';
-import rahi10 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/10.jpeg';
-import rahi11 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/11.jpeg';
-import rahi12 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/12.jpeg';
-
-// Veterinary Hospital Shatabdi at Lucknow
-import vet1 from '../assets/Hospitality/Veterinary hospital Shatabdi at lucknow/FINAL VIEW/WhatsApp Image 2026-07-27 at 12.07.36.jpeg';
-import vet2 from '../assets/Hospitality/Veterinary hospital Shatabdi at lucknow/FINAL VIEW/WhatsApp Image 2026-07-27 at 16.21.03.jpeg';
+import rahi1 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/1.webp';
+import rahi2 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/2.webp';
+import rahi3 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/3.webp';
+import rahi4 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/4.webp';
+import rahi5 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/5.webp';
+import rahi8 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/8.webp';
+import rahi9 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/9.webp';
+import rahi10 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/10.webp';
+import rahi11 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/11.webp';
+import rahi12 from '../assets/Hospitality/Rahi Hotel Deoria/deoria/12.webp';
 
 // Guest House View
-import guestHouse1 from '../assets/Hospitality/GUEST HOUSE VIEW 1.jpg';
+import guestHouse1 from '../assets/Hospitality/GUEST HOUSE VIEW 1.webp';
 
 export const HOSPITALITY_PROJECTS = [
   {
@@ -172,8 +168,8 @@ export const HOSPITALITY_PROJECTS = [
     slug: 'hotel-cheers-royale-bareilly',
     detailRoute: '/work/hotel-cheers-royale-bareilly',
     index: '08 / HOTEL & BANQUETS',
-    title: 'Hotel Cheer Royale, Bareilly',
-    titleMain: 'Hotel Cheer Royale',
+    title: 'Hotel Cheers Royale at Bareilly',
+    titleMain: 'Hotel Cheers Royale',
     titleSub: 'Bareilly, Uttar Pradesh',
     verticalTag: 'HOTELS',
     location: 'Bareilly, Uttar Pradesh',
@@ -376,62 +372,6 @@ export const HOSPITALITY_PROJECTS = [
     ],
     ctaEyebrow: 'Regional Hotels & Dining',
     ctaHeading: 'Planning a full hotel interior, specialty restaurant, or resort lawn?',
-  },
-  {
-    id: 'veterinary-hospital-shatabdi-lucknow',
-    slug: 'veterinary-hospital-shatabdi-lucknow',
-    detailRoute: '/work/veterinary-hospital-shatabdi-lucknow',
-    index: '12 / INSTITUTIONAL & HEALTHCARE',
-    title: 'Shatabdi Veterinary Hospital, Lucknow',
-    titleMain: 'Shatabdi Veterinary',
-    titleSub: 'Hospital, Lucknow',
-    verticalTag: 'HEALTHCARE',
-    location: 'Lucknow, Uttar Pradesh',
-    category: 'Hospitality',
-    area: 'Specialized OPD Facility',
-    year: 'Final Proposal',
-    image: vet1,
-    summary:
-      'Architectural elevation design for Pt. Deendayal Shatabdi Rajkiya Pashu Chikitsalaya in Lucknow — pairing terracotta brick jaali screens and animal relief motifs with segregated Large & Small Animal OPDs.',
-    deliverables: ['Institutional Facade', 'Clinical Zoning', '3D Visualization'],
-    typology: 'Government Veterinary Hospital',
-    clientLabel: 'Pt. Deendayal Shatabdi Veterinary Hospital',
-    briefHeading:
-      'Civic healthcare architecture combining breathable terracotta jaali screens, clear OPD segregation, and dignified public entry.',
-    briefBody:
-      'Designed for the Pt. Deendayal Shatabdi Rajkiya Pashu Chikitsalaya in Lucknow, the building reimagines a public veterinary facility with warmth, clarity, and passive climate resilience. Perforated terracotta brick jaali towers shade tall vertical glazing and waiting zones, while metallic animal relief silhouettes celebrate the hospital’s purpose. Ground-level circulation cleanly separates Large Animal OPD and Small Animal OPD entries with barrier-free ramps.',
-    stats: [
-      { icon: 'location', value: 'Lucknow, U.P.', label: 'Government veterinary campus' },
-      { icon: 'building', value: 'Dual OPD', label: 'Large & small animal zones' },
-      { icon: 'layers', value: 'Brick Jaali', label: 'Passive solar shading' },
-      { icon: 'sparkles', value: '2 Final Views', label: 'Front elevation proposals' },
-    ],
-    galleryHeading: 'Final architectural elevation views',
-    gallerySubheading: 'Two facade studies balancing classical columned reception portals with breathable terracotta jaali bays.',
-    gallery: [
-      {
-        src: vet1,
-        group: 'Final View 01',
-        title: 'Columned Reception & Jaali Colonade',
-        caption: 'Double-height glazed main entrance framed by twin classical columns, green glass fins, and terracotta jaali bays.',
-      },
-      {
-        src: vet2,
-        group: 'Final View 02',
-        title: 'Segregated Large & Small Animal OPD Elevation',
-        caption: 'Dedicated Large Animal OPD portal and Small Animal OPD entry framed by full-height brick jaali towers.',
-      },
-    ],
-    programme: [
-      'Functional segregation of Large Animal OPD and Small Animal OPD circulation',
-      'Full-height perforated terracotta brick jaali screens reducing harsh solar heat gain',
-      'Custom metallic animal relief medallions integrated directly into facade masonry',
-      'Double-height glazed reception atrium with accessible ramp and covered portico',
-      'Clear bilingual civic signage and landscaped perimeter buffer along the street edge',
-      'Low-maintenance plaster, exposed brick, and toughened glass material palette',
-    ],
-    ctaEyebrow: 'Public & Healthcare Architecture',
-    ctaHeading: 'Designing an institutional hospital, clinic, or public service campus?',
   },
   {
     id: 'ayodhya-guest-house',

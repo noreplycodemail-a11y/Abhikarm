@@ -1,50 +1,50 @@
 // Pristine Tower
-import pristine1 from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).jpg';
-import pristine2 from '../assets/Commercial/Pristine Tower/COMMERCIAL 4.jpg';
+import pristine1 from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).webp';
+import pristine2 from '../assets/Commercial/Pristine Tower/COMMERCIAL 4.webp';
 
 // Naveen Ji Commercial Complex
-import naveenFinal from '../assets/Commercial/naveen ji comm/final.jpg';
-import naveen1 from '../assets/Commercial/naveen ji comm/1.jpg';
+import naveenFinal from '../assets/Commercial/naveen ji comm/final.webp';
+import naveen1 from '../assets/Commercial/naveen ji comm/1.webp';
 
 // Vaishali Metro Station Multilevel Parking (PMC)
-import vaishali1 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/1.jpg';
-import vaishali2 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/2.jpg';
-import vaishali3 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/3.jpg';
-import vaishali4 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/4.jpeg';
-import vaishali5 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/5.jpeg';
+import vaishali1 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/1.webp';
+import vaishali2 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/2.webp';
+import vaishali3 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/3.webp';
+import vaishali4 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/4.webp';
+import vaishali5 from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/5.webp';
 
 // The Kinder Closet Showroom
-import kinder1 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5713.JPG';
-import kinder2 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5714.JPG';
-import kinder3 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5718.JPG';
-import kinder4 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5720.JPG';
-import kinder5 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5722.JPG';
-import kinder6 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5726.JPG';
-import kinder7 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5731.JPG';
-import kinder8 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5732.JPG';
-import kinder9 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5734.JPG';
+import kinder1 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5713.webp';
+import kinder2 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5714.webp';
+import kinder3 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5718.webp';
+import kinder4 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5720.webp';
+import kinder5 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5722.webp';
+import kinder6 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5726.webp';
+import kinder7 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5731.webp';
+import kinder8 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5732.webp';
+import kinder9 from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5734.webp';
 
 // Dr. Kopal Pathak Multi-Specialty Dental Clinic & Implant Center
-import dentalFront from '../assets/Commercial/Dental Clinic/frames/01-front.jpg';
-import dentalReception from '../assets/Commercial/Dental Clinic/frames/02-reception.jpg';
-import dentalWaiting from '../assets/Commercial/Dental Clinic/frames/03-waiting.jpg';
-import dentalConsult from '../assets/Commercial/Dental Clinic/frames/04-consultation.jpg';
-import dentalRest from '../assets/Commercial/Dental Clinic/frames/05-rest-room.jpg';
-import dentalOperatory from '../assets/Commercial/Dental Clinic/frames/06-operatory.jpg';
+import dentalFront from '../assets/Commercial/Dental Clinic/frames/01-front.webp';
+import dentalReception from '../assets/Commercial/Dental Clinic/frames/02-reception.webp';
+import dentalWaiting from '../assets/Commercial/Dental Clinic/frames/03-waiting.webp';
+import dentalConsult from '../assets/Commercial/Dental Clinic/frames/04-consultation.webp';
+import dentalRest from '../assets/Commercial/Dental Clinic/frames/05-rest-room.webp';
+import dentalOperatory from '../assets/Commercial/Dental Clinic/frames/06-operatory.webp';
 
 // D.R. Office cum Guest House, Ayodhya (UPRNSS)
-import dr3d from '../assets/Commercial/DR Office Ayodhya/image3.jpeg';
-import drSatellite from '../assets/Commercial/DR Office Ayodhya/image8.jpeg';
-import drExisting from '../assets/Commercial/DR Office Ayodhya/image10.jpeg';
-import drSurvey from '../assets/Commercial/DR Office Ayodhya/image13.jpeg';
-import drSitePlan from '../assets/Commercial/DR Office Ayodhya/image14.jpeg';
-import drStiltArea from '../assets/Commercial/DR Office Ayodhya/image16.jpeg';
-import drOfficeFloors from '../assets/Commercial/DR Office Ayodhya/image17.jpeg';
-import drGuestFloors from '../assets/Commercial/DR Office Ayodhya/image18.jpeg';
-import drElevA from '../assets/Commercial/DR Office Ayodhya/image22.jpeg';
-import drElevB from '../assets/Commercial/DR Office Ayodhya/image23.jpeg';
-import drStiltSheet from '../assets/Commercial/DR Office Ayodhya/image24.jpeg';
-import drCost1 from '../assets/Commercial/DR Office Ayodhya/image26.jpeg';
+import dr3d from '../assets/Commercial/DR Office Ayodhya/image3.webp';
+import drSatellite from '../assets/Commercial/DR Office Ayodhya/image8.webp';
+import drExisting from '../assets/Commercial/DR Office Ayodhya/image10.webp';
+import drSurvey from '../assets/Commercial/DR Office Ayodhya/image13.webp';
+import drSitePlan from '../assets/Commercial/DR Office Ayodhya/image14.webp';
+import drStiltArea from '../assets/Commercial/DR Office Ayodhya/image16.webp';
+import drOfficeFloors from '../assets/Commercial/DR Office Ayodhya/image17.webp';
+import drGuestFloors from '../assets/Commercial/DR Office Ayodhya/image18.webp';
+import drElevA from '../assets/Commercial/DR Office Ayodhya/image22.webp';
+import drElevB from '../assets/Commercial/DR Office Ayodhya/image23.webp';
+import drStiltSheet from '../assets/Commercial/DR Office Ayodhya/image24.webp';
+import drCost1 from '../assets/Commercial/DR Office Ayodhya/image26.webp';
 
 export const COMMERCIAL_PROJECTS = [
   {
@@ -302,7 +302,8 @@ export const COMMERCIAL_PROJECTS = [
     category: 'Commercial',
     area: 'Bespoke Kids Boutique',
     year: 'Completed',
-    image: kinder1,
+    image: kinder2,
+    imagePositionClass: 'object-[78%_center]',
     summary:
       'Turnkey storefront and playful retail interior design for The Kinder Closet — featuring sculptural coral-arched footwear niches, backlit linear ceiling lines, and custom display joinery.',
     deliverables: ['Storefront Design', 'Retail Interiors', 'Display Millwork & Lighting'],

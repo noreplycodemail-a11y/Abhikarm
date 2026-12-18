@@ -151,7 +151,7 @@ export default function Hero({ ready, onOpenContact }) {
         {/* Center Text Area */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="flex flex-1 flex-col items-center justify-center px-2 pt-3 pb-5 text-center md:px-6 md:pt-24 md:pb-6 lg:relative lg:top-32 lg:h-[100svh] lg:min-h-[560px] lg:flex-none lg:pt-24 lg:pb-0"
+          className="pointer-events-none flex flex-1 flex-col items-center justify-center px-2 pt-3 pb-5 text-center md:px-6 md:pt-24 md:pb-6 lg:relative lg:top-32 lg:z-10 lg:h-[100svh] lg:min-h-[560px] lg:flex-none lg:pt-24 lg:pb-0"
         >
           {/* Heading - Font size optimized to fit in one line, tracking reduced */}
           <div className="w-full max-w-[1280px] px-1 py-1">
@@ -187,7 +187,7 @@ export default function Hero({ ready, onOpenContact }) {
             aria-label="Scroll to studio section"
             onClick={() => smoothScrollTo('#studio')}
             whileHover={{ y: 3 }}
-            className="mt-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer md:mt-8 md:h-10 md:w-10 lg:mt-18"
+            className="pointer-events-auto mt-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer md:mt-8 md:h-10 md:w-10 lg:mt-18"
           >
             <ArrowDown className="h-4 w-4 md:h-5 md:w-5" />
           </motion.button>
@@ -196,7 +196,7 @@ export default function Hero({ ready, onOpenContact }) {
         {/* Bottom Bar: Info + Dots + CTAs */}
         <motion.div
           style={{ opacity: contentOpacity }}
-          className="mt-auto flex flex-col gap-3.5 pt-2 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-6"
+          className="relative z-20 mt-auto flex flex-col gap-3.5 pt-2 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-6"
         >
           {/* Left Side: Slide Info & Dots */}
           <div className="min-h-[44px] flex-1 md:min-h-[54px]">

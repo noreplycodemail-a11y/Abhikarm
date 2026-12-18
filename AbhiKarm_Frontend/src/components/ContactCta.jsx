@@ -11,25 +11,17 @@ export default function ContactCta({ onOpenContact }) {
         src={footerCtaBg}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-center blur-[1.5px]"
       />
-      
-      {/* 
-        Darkness Kam Kiya: 
-        Pehle left se /75, /40, /20 tha. Ab /40, /15, /0 kar diya hai.
-        Isse left side pe text padhne layak dark rahega par image bright dikhegi.
-      */}
+
+      {/* Left & bottom atmospheric contrast veil so heading stays crisp over illuminated facade */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#070A10]/40 via-[#070A10]/15 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-[#070A10]/65 via-[#070A10]/30 to-[#070A10]/10"
       />
-      
-      {/* 
-        Bottom se aane wala black overlay bhi halka kar diya (/75 se /40).
-      */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#070A10]/40 via-transparent to-[#070A10]/10"
+        className="absolute inset-0 bg-gradient-to-t from-[#070A10]/55 via-transparent to-[#070A10]/20"
       />
 
       <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1380px] flex-col justify-center gap-8 px-5 py-20 md:px-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:py-28">

@@ -5,10 +5,11 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { GALLERY_PAGE_ITEMS } from '../data/studioData';
-import galleryHeroImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.jpg';
+import galleryHeroImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
 
 function getGallerySpanClass(idx) {
   if (idx === 24 || idx === 27) return 'sm:col-span-2 lg:col-span-2';
+  if (idx === 28) return 'lg:col-span-2';
   if (idx >= 24) return '';
   const cycleIdx = idx % 8;
   if (cycleIdx === 0 || cycleIdx === 5) return 'sm:col-span-2 lg:col-span-2';

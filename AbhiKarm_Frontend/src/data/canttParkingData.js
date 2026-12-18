@@ -1,9 +1,9 @@
-import siteSurroundingsImg from '../assets/cantt/site-surroundings.jpg';
-import existingSurveyImg from '../assets/cantt/existing-survey.jpg';
-import proposedSitePlanImg from '../assets/cantt/proposed-site-plan.jpg';
-import groundFloorPlanImg from '../assets/cantt/ground-floor-plan.jpg';
-import stackingFloorPlanImg from '../assets/cantt/stacking-floor-plan.jpg';
-import schematicSectionImg from '../assets/cantt/schematic-section.jpg';
+import siteSurroundingsImg from '../assets/cantt/site-surroundings.webp';
+import existingSurveyImg from '../assets/cantt/existing-survey.webp';
+import proposedSitePlanImg from '../assets/cantt/proposed-site-plan.webp';
+import groundFloorPlanImg from '../assets/cantt/ground-floor-plan.webp';
+import stackingFloorPlanImg from '../assets/cantt/stacking-floor-plan.webp';
+import schematicSectionImg from '../assets/cantt/schematic-section.webp';
 
 export const CANTT_PARKING_PROJECT = {
   slug: 'cantt-multilevel-parking',

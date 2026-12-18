@@ -1,67 +1,68 @@
 // Top-level residential views
-import ranikhetCottage from '../assets/residential/Cottage in Ranikhet.jpeg';
-import ratiVyasAliganj from '../assets/residential/Residence at Aliganj For Rati vyas.jpg';
-import dhanachuliResort from '../assets/residential/Resort at Dhanachuli.jpeg';
+import ranikhetCottage from '../assets/residential/Cottage in Ranikhet.webp';
+import ratiVyasAliganj from '../assets/residential/Residence at Aliganj For Rati vyas.webp';
+import dhanachuliResort from '../assets/residential/Resort at Dhanachuli.webp';
 
 // Brijesh Ji Residence
-import brijeshExt from '../assets/residential/brijesh ji residence/ext.1 rev..JPG';
-import brijeshFoyer from '../assets/residential/brijesh ji residence/raised ent.foyer with landscape deck in front (2).jpeg';
-import brijeshLobby from '../assets/residential/brijesh ji residence/double height lobby 1.JPG';
-import brijeshDrg from '../assets/residential/brijesh ji residence/Drg.rm.2.jpeg';
-import brijeshBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.jpeg';
+import brijeshExt from '../assets/residential/brijesh ji residence/ext.1 rev..webp';
+import brijeshFoyer from '../assets/residential/brijesh ji residence/raised ent.foyer with landscape deck in front (2).webp';
+import brijeshLobby from '../assets/residential/brijesh ji residence/double height lobby 1.webp';
+import brijeshDrg from '../assets/residential/brijesh ji residence/Drg.rm.2.webp';
+import brijeshBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.webp';
 
 // Chitrakoot Residence
-import chitrakoot4 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (4).jpg';
-import chitrakoot5 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).jpg';
-import chitrakoot7 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (7).jpg';
-import chitrakoot9 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (9).jpg';
-import chitrakoot10 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (10).jpg';
-import chitrakoot12 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (12).jpg';
+import chitrakoot4 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (4).webp';
+import chitrakoot5 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).webp';
+import chitrakoot7 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (7).webp';
+import chitrakoot9 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (9).webp';
+import chitrakoot10 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (10).webp';
+import chitrakoot12 from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (12).webp';
 
 // D K Singh Residence
-import dkDrg1 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.10_Drawing_01.jpg';
-import dkDrg2 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.20_Drawing_02.jpg';
-import dkDrg3 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.30__Drawing_03.jpg';
-import dkDrg4 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.40_Drawing_04.jpg';
-import dkDrg5 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.50_Drawing_05.jpg';
-import dkPic1 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.1 PIC_01.jpg';
-import dkPic2 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.2 PIC_02.jpg';
-import dkPic3 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.3 PIC_03.jpg';
-import dkPic4 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.4 PIC_04.jpg';
-import dkPic5 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.5 PIC_05.jpg';
-import dkPic6 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.6 PIC_06.jpg';
-import dkPic7 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.7 PIC_07.jpg';
-import dkPic8 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.8 PIC_08.jpg';
-import dkPic9 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.9 PIC_09.jpg';
+import dkDrg1 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.10_Drawing_01.webp';
+import dkDrg2 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.20_Drawing_02.webp';
+import dkDrg3 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.30__Drawing_03.webp';
+import dkDrg4 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.40_Drawing_04.webp';
+import dkDrg5 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/1.50_Drawing_05.webp';
+import dkPic1 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.1 PIC_01.webp';
+import dkPic2 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.2 PIC_02.webp';
+import dkPic3 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.3 PIC_03.webp';
+import dkPic4 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.4 PIC_04.webp';
+import dkPic5 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.5 PIC_05.webp';
+import dkPic6 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.6 PIC_06.webp';
+import dkPic7 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.7 PIC_07.webp';
+import dkPic8 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.8 PIC_08.webp';
+import dkPic9 from '../assets/residential/D K SINGH/1.0 DRAWINGS AND PHOTOS/2.9 PIC_09.webp';
 
 // Dr. Sandeep Tiwari Residence (15 unique photos)
-import sandeepExt1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/EXT.1.JPG';
-import sandeepExt from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/ext..JPG';
-import sandeep1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/1.JPG';
-import sandeepDrgRoom from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room.jpeg';
-import sandeepDrgRoom1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.JPG';
-import sandeepLobby from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height lobby.JPG';
-import sandeepStairway from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/stairway.JPG';
-import sandeepMandir from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/mandir.JPG';
-import sandeepMandir1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/mandir 1.JPG';
-import sandeepBed from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/false ceiling bedroom.JPG';
-import sandeepBed1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/false ceiling bedroom 1.JPG';
-import sandeepBed1A from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/false ceiling bedroom 1 A.JPG';
-import sandeepDress from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/dress.JPG';
-import sandeep4 from '../assets/residential/dr.Sandeep tiwari/4.jpeg';
-import sandeep10 from '../assets/residential/dr.Sandeep tiwari/10.jpeg';
+import sandeepExt1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/EXT.1.webp';
+import sandeepExt from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/ext..webp';
+import sandeep1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/1.webp';
+import sandeepDrgRoom from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room.webp';
+import sandeepDrgRoom1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.webp';
+import sandeepLobby from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height lobby.webp';
+import sandeepStairway from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/stairway.webp';
+import sandeepMandir from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/mandir.webp';
+import sandeepMandir1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/mandir 1.webp';
+import sandeepBed from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/false ceiling bedroom.webp';
+import sandeepBed1 from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/false ceiling bedroom 1.webp';
+import sandeepBed1A from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/false ceiling bedroom 1 A.webp';
+import sandeepDress from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/dress.webp';
+import sandeep4 from '../assets/residential/dr.Sandeep tiwari/4.webp';
+import sandeep10 from '../assets/residential/dr.Sandeep tiwari/10.webp';
 
 // Hardoi Residence
-import hardoiHero from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.jpg';
-import hardoiP1 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P1 copy.png';
-import hardoiP2 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P2 copy.png';
-import hardoiP3 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P3 copy.png';
-import hardoiP4 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P4 copy.png';
-import hardoiP5 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P5 copy.png';
-import hardoiP6 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P6 copy.png';
-import hardoiP7 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P7 copy.png';
-import hardoiP8 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P8 copy.png';
-import hardoiP9 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P9 copy.png';
+import hardoiHero from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
+import hardoiDomeAtrium from '../assets/residential/HARDOI RESIDENCE/dome-atrium.webp';
+import hardoiP1 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P1 copy.webp';
+import hardoiP2 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P2 copy.webp';
+import hardoiP3 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P3 copy.webp';
+import hardoiP4 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P4 copy.webp';
+import hardoiP5 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P5 copy.webp';
+import hardoiP6 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P6 copy.webp';
+import hardoiP7 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P7 copy.webp';
+import hardoiP8 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P8 copy.webp';
+import hardoiP9 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/P9 copy.webp';
 import hardoiD1 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/D1 copy.png';
 import hardoiD2 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/D2 copy.png';
 import hardoiD3 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/D3 copy.png';
@@ -70,87 +71,87 @@ import hardoiD5 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/D5 copy.pn
 import hardoiD6 from '../assets/residential/HARDOI RESIDENCE/FOR MAIL/D6 copy.png';
 
 // Affordable Housing Loni Ghaziabad
-import loni1 from '../assets/residential/Housing/Affordable Housing ,LONI ,Ghaziabad/WhatsApp Image 2024-12-03 at 4.11.12 PM.jpeg';
-import loni2 from '../assets/residential/Housing/Affordable Housing ,LONI ,Ghaziabad/WhatsApp Image 2024-12-03 at 4.11.13 PM (3).jpeg';
-import loni3 from '../assets/residential/Housing/Affordable Housing ,LONI ,Ghaziabad/WhatsApp Image 2024-12-03 at 4.11.14 PM.jpeg';
+import loni1 from '../assets/residential/Housing/Affordable Housing ,LONI ,Ghaziabad/WhatsApp Image 2024-12-03 at 4.11.12 PM.webp';
+import loni2 from '../assets/residential/Housing/Affordable Housing ,LONI ,Ghaziabad/WhatsApp Image 2024-12-03 at 4.11.13 PM (3).webp';
+import loni3 from '../assets/residential/Housing/Affordable Housing ,LONI ,Ghaziabad/WhatsApp Image 2024-12-03 at 4.11.14 PM.webp';
 
 // Hestia Housing
-import hestia3d from '../assets/residential/Housing/Hestia/3d.JPG';
-import hestia3 from '../assets/residential/Housing/Hestia/3.JPG';
-import hestiaAtrium from '../assets/residential/Housing/Hestia/atrium.JPG';
-import hestiaEnt from '../assets/residential/Housing/Hestia/ent..JPG';
-import hestiaSide1 from '../assets/residential/Housing/Hestia/side 1.JPG';
-import hestiaSide2 from '../assets/residential/Housing/Hestia/side 2.JPG';
+import hestia3d from '../assets/residential/Housing/Hestia/3d.webp';
+import hestia3 from '../assets/residential/Housing/Hestia/3.webp';
+import hestiaAtrium from '../assets/residential/Housing/Hestia/atrium.webp';
+import hestiaEnt from '../assets/residential/Housing/Hestia/ent..webp';
+import hestiaSide1 from '../assets/residential/Housing/Hestia/side 1.webp';
+import hestiaSide2 from '../assets/residential/Housing/Hestia/side 2.webp';
 
 // O. P. Singh Residence
-import opSingh1 from '../assets/residential/o.p.singh/view 1.jpeg';
+import opSingh1 from '../assets/residential/o.p.singh/view 1.webp';
 
 // Rajesh Singh Residence (35 photos)
-import rajesh01 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.50 PM.jpeg';
-import rajesh02 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.51 PM (1).jpeg';
-import rajesh03 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.51 PM.jpeg';
-import rajesh04 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.52 PM (1).jpeg';
-import rajesh05 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.52 PM.jpeg';
-import rajesh06 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.53 PM (1).jpeg';
-import rajesh07 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.53 PM.jpeg';
-import rajesh08 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.54 PM (1).jpeg';
-import rajesh09 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.54 PM.jpeg';
-import rajesh10 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.55 PM (1).jpeg';
-import rajesh11 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.55 PM.jpeg';
-import rajesh12 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.56 PM (1).jpeg';
-import rajesh13 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.56 PM.jpeg';
-import rajesh14 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.57 PM.jpeg';
-import rajesh15 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.58 PM (1).jpeg';
-import rajesh16 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.58 PM.jpeg';
-import rajesh17 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.59 PM (1).jpeg';
-import rajesh18 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.59 PM.jpeg';
-import rajesh19 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.00 PM.jpeg';
-import rajesh20 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.01 PM (1).jpeg';
-import rajesh21 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.01 PM.jpeg';
-import rajesh22 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.02 PM.jpeg';
-import rajesh23 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.03 PM (1).jpeg';
-import rajesh24 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.03 PM.jpeg';
-import rajesh25 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.04 PM (1).jpeg';
-import rajesh26 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.04 PM.jpeg';
-import rajesh27 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.05 PM (1).jpeg';
-import rajesh28 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.05 PM.jpeg';
-import rajesh29 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.06 PM (1).jpeg';
-import rajesh30 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.06 PM.jpeg';
-import rajesh31 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.07 PM (1).jpeg';
-import rajesh32 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.07 PM.jpeg';
-import rajesh33 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.08 PM.jpeg';
-import rajesh34 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.09 PM (1).jpeg';
-import rajesh35 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.09 PM.jpeg';
-import rajesh36 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.10 PM.jpeg';
+import rajesh01 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.50 PM.webp';
+import rajesh02 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.51 PM (1).webp';
+import rajesh03 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.51 PM.webp';
+import rajesh04 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.52 PM (1).webp';
+import rajesh05 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.52 PM.webp';
+import rajesh06 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.53 PM (1).webp';
+import rajesh07 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.53 PM.webp';
+import rajesh08 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.54 PM (1).webp';
+import rajesh09 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.54 PM.webp';
+import rajesh10 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.55 PM (1).webp';
+import rajesh11 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.55 PM.webp';
+import rajesh12 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.56 PM (1).webp';
+import rajesh13 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.56 PM.webp';
+import rajesh14 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.57 PM.webp';
+import rajesh15 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.58 PM (1).webp';
+import rajesh16 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.58 PM.webp';
+import rajesh17 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.59 PM (1).webp';
+import rajesh18 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.59 PM.webp';
+import rajesh19 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.00 PM.webp';
+import rajesh20 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.01 PM (1).webp';
+import rajesh21 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.01 PM.webp';
+import rajesh22 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.02 PM.webp';
+import rajesh23 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.03 PM (1).webp';
+import rajesh24 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.03 PM.webp';
+import rajesh25 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.04 PM (1).webp';
+import rajesh26 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.04 PM.webp';
+import rajesh27 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.05 PM (1).webp';
+import rajesh28 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.05 PM.webp';
+import rajesh29 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.06 PM (1).webp';
+import rajesh30 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.06 PM.webp';
+import rajesh31 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.07 PM (1).webp';
+import rajesh32 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.07 PM.webp';
+import rajesh33 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.08 PM.webp';
+import rajesh34 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.09 PM (1).webp';
+import rajesh35 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.09 PM.webp';
+import rajesh36 from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.26.10 PM.webp';
 
 // Residence at Ansal For Shri Pankaj Singh
-import pankajSingh1 from '../assets/residential/Residence at Ansal For Shri .Pankaj Singh/1.jpg';
+import pankajSingh1 from '../assets/residential/Residence at Ansal For Shri .Pankaj Singh/1.webp';
 
 // Residence at Bangla Bazaar
-import bangla1 from '../assets/residential/Residence at Bangla Bazaar/Gemini_Generated_Image_502qso502qso502q(1).jpg';
-import bangla2 from '../assets/residential/Residence at Bangla Bazaar/Gemini_Generated_Image_8t17e18t17e18t17.jpg';
-import bangla3 from '../assets/residential/Residence at Bangla Bazaar/Gemini_Generated_Image_rud1d7rud1d7rud1.jpg';
-import bangla4 from '../assets/residential/Residence at Bangla Bazaar/Gemini_Generated_Image_wbvomqwbvomqwbvo.jpg';
+import bangla1 from '../assets/residential/Residence at Bangla Bazaar/Gemini_Generated_Image_502qso502qso502q(1).webp';
+import bangla2 from '../assets/residential/Residence at Bangla Bazaar/Gemini_Generated_Image_8t17e18t17e18t17.webp';
+import bangla3 from '../assets/residential/Residence at Bangla Bazaar/Gemini_Generated_Image_rud1d7rud1d7rud1.webp';
+import bangla4 from '../assets/residential/Residence at Bangla Bazaar/Gemini_Generated_Image_wbvomqwbvomqwbvo.webp';
 
 // Sarojini Nagar A17
-import sarojiniP1 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/1-page-001.jpg';
-import sarojiniP2 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/2-page-001.jpg';
-import sarojiniP3 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/3-page-001.jpg';
-import sarojiniP4 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/4-page-001.jpg';
-import sarojiniP5 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/5-page-001.jpg';
-import sarojiniP6 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/6-page-001.jpg';
-import sarojiniPhoto1 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9537 copy.jpg';
-import sarojiniPhoto2 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9542 copy.jpg';
-import sarojiniPhoto3 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9548 copy.jpg';
-import sarojiniPhoto4 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9578 copy.jpg';
-import sarojiniPhoto5 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9588 copy.jpg';
-import sarojiniPhoto6 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9610 copy.jpg';
-import sarojiniPhoto7 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9669 copy.jpg';
-import sarojiniPhoto8 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9672 copy.jpg';
-import sarojiniPhoto9 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9678 copy.jpg';
-import sarojiniFullSheet from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/full seat.jpg';
-import sarojiniWriteup1 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/write up 24-06-2016-1.jpg';
-import sarojiniWriteup2 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/write up 24-06-2016-2.jpg';
+import sarojiniP1 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/1-page-001.webp';
+import sarojiniP2 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/2-page-001.webp';
+import sarojiniP3 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/3-page-001.webp';
+import sarojiniP4 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/4-page-001.webp';
+import sarojiniP5 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/5-page-001.webp';
+import sarojiniP6 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/6-page-001.webp';
+import sarojiniPhoto1 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9537 copy.webp';
+import sarojiniPhoto2 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9542 copy.webp';
+import sarojiniPhoto3 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9548 copy.webp';
+import sarojiniPhoto4 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9578 copy.webp';
+import sarojiniPhoto5 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9588 copy.webp';
+import sarojiniPhoto6 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9610 copy.webp';
+import sarojiniPhoto7 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9669 copy.webp';
+import sarojiniPhoto8 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9672 copy.webp';
+import sarojiniPhoto9 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9678 copy.webp';
+import sarojiniFullSheet from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/full seat.webp';
+import sarojiniWriteup1 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/write up 24-06-2016-1.webp';
+import sarojiniWriteup2 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/write up 24-06-2016-2.webp';
 
 export const RESIDENTIAL_PROJECTS = [
   {
@@ -481,7 +482,7 @@ export const RESIDENTIAL_PROJECTS = [
     category: 'Residential',
     area: 'Landscaped Estate + Sports Courts',
     year: 'Completed',
-    image: hardoiHero,
+    image: hardoiDomeAtrium,
     summary:
       'A palatial white neoclassical residence in Hardoi set within expansive grounds featuring a football court, badminton court, swimming pool, ramp driveway, and detailed CAD master plans.',
     deliverables: ['Estate Master Planning', 'Classical Architecture', 'Landscape & CAD'],
@@ -500,6 +501,7 @@ export const RESIDENTIAL_PROJECTS = [
     galleryHeading: 'Estate views & master plan drawings',
     gallerySubheading: 'Executed villa photography alongside site master plans, floor plans, elevations, and sections.',
     gallery: [
+      { src: hardoiDomeAtrium, group: 'Estate Photos', title: 'Octagonal Clerestory Dome Atrium', caption: 'Geometric frescoed octagonal dome crowned with clerestory timber windows above the central atrium.' },
       { src: hardoiHero, group: 'Estate Photos', title: 'Grand Estate Exterior View', caption: 'Full classical villa elevation amidst landscaped palms and terraced gardens.' },
       { src: hardoiP1, group: 'Estate Photos', title: 'Front Classical Portico & Garage', caption: 'Triple-arched upper loggia crowned by a classical pediment above the paved forecourt.' },
       { src: hardoiP2, group: 'Estate Photos', title: 'Portico Entry & Ramp Driveway', caption: 'Gentle curved stone driveway ramp rising toward the elevated garden portico.' },

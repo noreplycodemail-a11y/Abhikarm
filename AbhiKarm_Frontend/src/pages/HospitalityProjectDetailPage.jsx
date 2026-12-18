@@ -30,6 +30,18 @@ import {
   KENDRIYA_VIDYALAYA_PROJECTS,
   KENDRIYA_VIDYALAYA_PROJECT_BY_SLUG,
 } from '../data/kendriyaVidyalayaData';
+import {
+  INTERIORS_PROJECTS,
+  INTERIORS_PROJECT_BY_SLUG,
+} from '../data/interiorsProjectsData';
+import {
+  HEALTH_PROJECTS,
+  HEALTH_PROJECT_BY_SLUG,
+} from '../data/healthProjectsData';
+import {
+  MODEL_TEHSIL_PROJECT,
+  GOVERNMENT_SIBLINGS,
+} from '../data/governmentProjectsData';
 
 const STAT_ICONS = {
   location: MapPin,
@@ -49,10 +61,16 @@ export default function HospitalityProjectDetailPage() {
     KENDRIYA_VIDYALAYA_PROJECT_BY_SLUG[slug] ||
     HOSPITALITY_PROJECT_BY_SLUG[slug] ||
     RESIDENTIAL_PROJECT_BY_SLUG[slug] ||
-    COMMERCIAL_PROJECT_BY_SLUG[slug];
+    COMMERCIAL_PROJECT_BY_SLUG[slug] ||
+    INTERIORS_PROJECT_BY_SLUG[slug] ||
+    HEALTH_PROJECT_BY_SLUG[slug] ||
+    (slug === MODEL_TEHSIL_PROJECT.slug ? MODEL_TEHSIL_PROJECT : null);
   const isKendriyaVidyalaya = Boolean(KENDRIYA_VIDYALAYA_PROJECT_BY_SLUG[slug]);
   const isResidential = Boolean(RESIDENTIAL_PROJECT_BY_SLUG[slug]);
   const isCommercial = Boolean(COMMERCIAL_PROJECT_BY_SLUG[slug]);
+  const isInteriors = Boolean(INTERIORS_PROJECT_BY_SLUG[slug]);
+  const isHealth = Boolean(HEALTH_PROJECT_BY_SLUG[slug]);
+  const isGovernment = slug === MODEL_TEHSIL_PROJECT.slug;
 
   const [activeGroup, setActiveGroup] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -102,7 +120,13 @@ export default function HospitalityProjectDetailPage() {
       ? RESIDENTIAL_PROJECTS
       : isCommercial
         ? COMMERCIAL_PROJECTS
-        : HOSPITALITY_PROJECTS;
+        : isInteriors
+          ? INTERIORS_PROJECTS
+          : isHealth
+            ? HEALTH_PROJECTS
+            : isGovernment
+              ? GOVERNMENT_SIBLINGS
+              : HOSPITALITY_PROJECTS;
   const siblingProjects = siblingPool.filter((item) => item.slug !== project.slug).slice(0, 3);
 
   const openHeroInLightbox = () => {
@@ -435,12 +459,18 @@ export default function HospitalityProjectDetailPage() {
             </p>
             <h2 className="font-display text-2xl md:text-4xl">
               {isKendriyaVidyalaya
-                ? 'More Kendriya Vidyalaya Projects'
+                ? 'More Institute Projects'
                 : isResidential
                   ? 'More Residential Projects'
                   : isCommercial
                     ? 'More Commercial Projects'
-                    : 'More Hospitality Projects'}
+                    : isInteriors
+                      ? 'More Interior Projects'
+                      : isHealth
+                        ? 'More Health Projects'
+                        : isGovernment
+                          ? 'More Government Projects'
+                          : 'More Hospitality Projects'}
             </h2>
           </div>
           <Link

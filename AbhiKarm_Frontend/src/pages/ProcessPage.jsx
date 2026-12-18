@@ -2,18 +2,18 @@ import { Compass, Layers, PenTool, Ruler, CheckCircle2, ArrowUpRight } from 'luc
 import PageHero from '../components/PageHero';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { STUDIO_INFO } from '../data/studioData';
-import sitePlanImg from '../assets/cantt/proposed-site-plan.jpg';
-import conceptFacadeImg from '../assets/csjm/facade-opt4-main.jpg';
-import interiorMaterialImg from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.JPG';
-import workingDrawingImg from '../assets/pdf-projects/ganga-sinchai-cover.jpg';
-import handoverImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.jpg';
+import sitePlanImg from '../assets/cantt/proposed-site-plan.webp';
+import conceptFacadeImg from '../assets/csjm/facade-opt4-main.webp';
+import interiorMaterialImg from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.webp';
+import workingDrawingImg from '../assets/pdf-projects/ganga-sinchai-cover.webp';
+import handoverImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
 
 const PROCESS_PHASES = [
   {
     num: '01',
     phase: 'Stage 01 · Discovery',
     timeline: 'Week 01 – 02',
-    title: 'Brief, Site Survey & Vastu Audit',
+    title: 'Brief, Site Survey & Vastu',
     description:
       'Every project opens with close listening and grounded site intelligence. We document topography, road approaches, solar path, prevailing winds, and Vastu orientation alongside your spatial goals and target budget.',
     deliverables: ['Topographic & Climate Audit', 'Vastu Orientation Mapping', 'Feasibility & Area Program'],
@@ -61,7 +61,7 @@ const PROCESS_PHASES = [
     num: '05',
     phase: 'Stage 05 · Execution',
     timeline: 'Build to Handover',
-    title: 'Site Supervision & Turnkey Handover',
+    title: 'Site Supervision ',
     description:
       'We stay deeply engaged on site from excavation through finishing—conducting scheduled structural and quality audits, resolving craftsman details in real time, and delivering a snag-free space on schedule.',
     deliverables: ['Periodic Site Audits', 'Craft & Contractor Quality Control', 'As-Built Documentation'],

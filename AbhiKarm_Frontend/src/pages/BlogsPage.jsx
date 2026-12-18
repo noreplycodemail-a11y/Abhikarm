@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import PageHero from '../components/PageHero';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { BLOG_POSTS } from '../data/blogData';
-import blogsHeroImg from '../assets/Hospitality/GUEST HOUSE VIEW 1.jpg';
+import blogsHeroImg from '../assets/Hospitality/GUEST HOUSE VIEW 1.webp';
 
 function BlogsPage({ onOpenContact }) {
   return (

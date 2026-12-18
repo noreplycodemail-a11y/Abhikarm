@@ -1,72 +1,86 @@
 // Kendriya Vidyalaya, Bada Malhera
-import bmHero from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-01-hero.jpg';
-import bmCourtyard from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-02-courtyard.jpg';
-import bmCampus from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-03-campus.jpg';
-import bmFacade from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-04-facade.jpg';
-import bmPerspective from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-05-perspective.jpg';
-import bmAerial from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-06-aerial.jpg';
-import bmSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/site-plan.jpg';
-import bmZoning from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/zoning-plan.jpg';
-import bmPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/plan-ground.jpg';
-import bmPlanFf from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/plan-first.jpg';
+import bmHero from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-01-hero.webp';
+import bmCourtyard from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-02-courtyard.webp';
+import bmCampus from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-03-campus.webp';
+import bmFacade from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-04-facade.webp';
+import bmPerspective from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-05-perspective.webp';
+import bmAerial from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-06-aerial.webp';
+import bmSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/site-plan.webp';
+import bmZoning from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/zoning-plan.webp';
+import bmPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/plan-ground.webp';
+import bmPlanFf from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/plan-first.webp';
 
 // Kendriya Vidyalaya, Darbhanga
-import dbHero from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-01-hero.jpg';
-import dbSite from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-02-site.jpg';
-import dbCampus from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-03-campus.jpg';
-import dbCourtyard from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-04-courtyard.jpg';
-import dbBlock from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-05-block.jpg';
-import dbBuilding from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-06-building.jpg';
-import dbElevFront from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/elevation-front.jpg';
-import dbElevSide from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/elevation-side.jpg';
-import dbLayout from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/plan-layout.jpg';
-import dbPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/plan-ground.jpg';
+import dbHero from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-01-hero.webp';
+import dbSite from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-02-site.webp';
+import dbCampus from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-03-campus.webp';
+import dbCourtyard from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-04-courtyard.webp';
+import dbBlock from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-05-block.webp';
+import dbBuilding from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-06-building.webp';
+import dbElevFront from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/elevation-front.webp';
+import dbElevSide from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/elevation-side.webp';
+import dbLayout from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/plan-layout.webp';
+import dbPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/plan-ground.webp';
 
 // Kendriya Vidyalaya, Garha Jabalpur
-import gjHero from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-01-hero.jpg';
-import gjCampus from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-02-campus.jpg';
-import gjFacade from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-03-facade.jpg';
-import gjSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/site-plan.jpg';
-import gjZoning from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/zoning-plan.jpg';
-import gjConcept from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/concept-plan.jpg';
-import gjPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/plan-ground.jpg';
-import gjPlanFf from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/plan-first.jpg';
+import gjHero from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-01-hero.webp';
+import gjCampus from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-02-campus.webp';
+import gjFacade from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-03-facade.webp';
+import gjSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/site-plan.webp';
+import gjZoning from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/zoning-plan.webp';
+import gjConcept from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/concept-plan.webp';
+import gjPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/plan-ground.webp';
+import gjPlanFf from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/plan-first.webp';
 
 // Kendriya Vidyalaya, Hajipur
-import hjHero from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-01-hero.jpg';
-import hjCampus from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-02-campus.jpg';
-import hjCourtyard from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-03-courtyard.jpg';
-import hjEntrance from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-04-entrance.jpg';
-import hjAerial from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-05-aerial.jpg';
-import hjElevFront from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/elevation-front.jpg';
-import hjElevRear from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/elevation-rear.jpg';
-import hjSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/site-plan.jpg';
-import hjPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/plan-ground.jpg';
-import hjPlanFf from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/plan-first.jpg';
+import hjHero from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-01-hero.webp';
+import hjCampus from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-02-campus.webp';
+import hjCourtyard from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-03-courtyard.webp';
+import hjEntrance from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-04-entrance.webp';
+import hjAerial from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-05-aerial.webp';
+import hjElevFront from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/elevation-front.webp';
+import hjElevRear from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/elevation-rear.webp';
+import hjSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/site-plan.webp';
+import hjPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/plan-ground.webp';
+import hjPlanFf from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/plan-first.webp';
 
 // Kendriya Vidyalaya, Mauranipur Jhansi
-import mjHero from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-01-hero.jpg';
-import mjSite from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-02-site.jpg';
-import mjAerial from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-03-aerial.jpg';
-import mjCampus from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-04-campus.jpg';
-import mjFacade from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-05-facade.jpg';
-import mjBaalVatika from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-06-baal-vatika.jpg';
-import mjBuilding from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-07-building.jpg';
-import mjIso from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-08-isometric.jpg';
-import mjSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/site-plan.jpg';
-import mjPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/plan-ground.jpg';
+import mjHero from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-01-hero.webp';
+import mjSite from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-02-site.webp';
+import mjAerial from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-03-aerial.webp';
+import mjCampus from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-04-campus.webp';
+import mjFacade from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-05-facade.webp';
+import mjBaalVatika from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-06-baal-vatika.webp';
+import mjBuilding from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-07-building.webp';
+import mjIso from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-08-isometric.webp';
+import mjSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/site-plan.webp';
+import mjPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/plan-ground.webp';
 
 // Kendriya Vidyalaya, Nowgong Chhatarpur
-import ncHero from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-01-hero.jpg';
-import ncCampus from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-02-campus.jpg';
-import ncFacade from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-03-facade.jpg';
-import ncCourtyard from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-04-courtyard.jpg';
-import ncEntrance from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-05-entrance.jpg';
-import ncAerial from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-06-aerial.jpg';
-import ncSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/site-plan.jpg';
-import ncConcept3d from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/concept-3d.jpg';
-import ncPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/plan-ground.jpg';
-import ncPlanFf from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/plan-first.jpg';
+import ncHero from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-01-hero.webp';
+import ncCampus from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-02-campus.webp';
+import ncFacade from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-03-facade.webp';
+import ncCourtyard from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-04-courtyard.webp';
+import ncEntrance from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-05-entrance.webp';
+import ncAerial from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-06-aerial.webp';
+import ncSitePlan from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/site-plan.webp';
+import ncConcept3d from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/concept-3d.webp';
+import ncPlanGf from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/plan-ground.webp';
+import ncPlanFf from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/plan-first.webp';
+
+// Chief Minister Model Composite Vidyalaya, Aligarh
+import cmAligarhHero from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/view-01-hero.webp';
+import cmAligarhFacade from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/view-02-school-facade.webp';
+import cmAligarhSatellite from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/site-satellite-overlay.webp';
+import cmAligarhSitePlan from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/site-plan.webp';
+import cmAligarhZoning from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/zoning-master-plan.webp';
+import cmAligarhPlanGf from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/plan-ground.webp';
+import cmAligarhPlanFf from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/plan-first.webp';
+import cmAligarhPlanSf from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/plan-second.webp';
+import cmAligarhElevSchool from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/elevation-school.webp';
+import cmAligarhSecSchool from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/section-school.webp';
+import cmAligarhSecHall from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/section-multipurpose-hall.webp';
+import cmAligarhElevStadium from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/elevation-mini-stadium.webp';
 
 export const KENDRIYA_VIDYALAYA_PROJECTS = [
   {
@@ -79,7 +93,7 @@ export const KENDRIYA_VIDYALAYA_PROJECTS = [
     titleSub: 'Bada Malhera, M.P.',
     verticalTag: 'EDUCATION',
     location: 'Bada Malhera, Chhatarpur, M.P.',
-    category: 'Kendriya Vidyalaya',
+    category: 'Institute',
     area: '37,215.70 Sqm Proposed · 8,378.85 Sqm Academic',
     year: 'Proposal · U.P.P.C.L. Unit 39',
     image: bmHero,
@@ -181,7 +195,7 @@ export const KENDRIYA_VIDYALAYA_PROJECTS = [
     titleSub: 'Darbhanga, Bihar',
     verticalTag: 'EDUCATION',
     location: 'Darbhanga, Bihar',
-    category: 'Kendriya Vidyalaya',
+    category: 'Institute',
     area: '20,234 Sqm (5.0 Acres) · 8,005.20 Sqm Academic',
     year: 'Proposal · U.P.P.C.L. Unit 48 Patna',
     image: dbHero,
@@ -283,7 +297,7 @@ export const KENDRIYA_VIDYALAYA_PROJECTS = [
     titleSub: 'Garha, Jabalpur',
     verticalTag: 'EDUCATION',
     location: 'Garha, Jabalpur, M.P.',
-    category: 'Kendriya Vidyalaya',
+    category: 'Institute',
     area: '20,285.29 Sqm (5.012 Acres) · 4,827 Sqm Academic',
     year: 'Option 4 · U.P.P.C.L. Unit 39',
     image: gjHero,
@@ -373,7 +387,7 @@ export const KENDRIYA_VIDYALAYA_PROJECTS = [
     titleSub: 'Hajipur, Vaishali',
     verticalTag: 'EDUCATION',
     location: 'Hajipur, Vaishali, Bihar',
-    category: 'Kendriya Vidyalaya',
+    category: 'Institute',
     area: '20,234 Sqm (5.0 Acres) · 8,339.26 Sqm Academic',
     year: 'Proposal · U.P.P.C.L. Unit 48 Patna',
     image: hjHero,
@@ -475,7 +489,7 @@ export const KENDRIYA_VIDYALAYA_PROJECTS = [
     titleSub: 'Mauranipur, Jhansi',
     verticalTag: 'EDUCATION',
     location: 'Mauranipur, Jhansi, U.P.',
-    category: 'Kendriya Vidyalaya',
+    category: 'Institute',
     area: '22,702.71 Sqm (5.60 Acres) · 8,141.15 Sqm Academic',
     year: 'Proposal · U.P.P.C.L. Unit 12',
     image: mjHero,
@@ -577,7 +591,7 @@ export const KENDRIYA_VIDYALAYA_PROJECTS = [
     titleSub: 'Nowgong, Chhatarpur',
     verticalTag: 'EDUCATION',
     location: 'Nowgong, Chhatarpur, M.P.',
-    category: 'Kendriya Vidyalaya',
+    category: 'Institute',
     area: '28,223.47 Sqm (6.974 Acres) · 8,572.06 Sqm Academic',
     year: 'Proposal · U.P.P.C.L. Unit 39',
     image: ncHero,
@@ -667,6 +681,121 @@ export const KENDRIYA_VIDYALAYA_PROJECTS = [
       '200 m Athletics Track enclosing central football/cricket playground + Basketball, Volleyball & Badminton courts',
       'Type-V Principal Residence (186 Sqm) & Type-III G+3 8-Unit Staff Quarters (768.52 Sqm)',
       'Dedicated Guard Rooms (2 Nos), Pump Room, Canteen (30 Sqm), 30 Car Stalls & 102 Bike/Cycle Bays',
+    ],
+  },
+  {
+    id: 'cm-composite-vidyalaya-aligarh',
+    slug: 'cm-composite-vidyalaya-aligarh',
+    detailRoute: '/work/cm-composite-vidyalaya-aligarh',
+    index: '07 / INSTITUTE',
+    title: 'CM Model Composite Vidyalaya, Aligarh',
+    titleMain: 'CM Model Composite Vidyalaya',
+    titleSub: 'Ganiyavali, Block Atarauli · Aligarh (U.P.)',
+    verticalTag: 'INSTITUTE',
+    location: 'Ganiyavali, Atarauli, Aligarh, U.P.',
+    category: 'Institute',
+    area: '31,752.05 Sqm Site · 6,100.05 Sqm Academic (G+2)',
+    year: 'NEP 2020 Model Campus Proposal',
+    image: cmAligarhHero,
+    summary:
+      'Proposed Chief Minister Model Composite Vidyalaya at Ganiyavali, Block Atarauli, Aligarh — uniting a 6,100.05 Sqm G+2 academic block (Pre-Primary to Class 12), Bal Vatika, Multipurpose Hall, residences, and future mini-stadium + 10-lane swimming complex.',
+    deliverables: ['Campus Master Plan', 'Academic & Sports Planning', 'Working Drawings & Elevations'],
+    typology: 'NEP 2020 Composite School Campus (Pre-Primary to XII)',
+    clientLabel: 'Government of Uttar Pradesh · Model Composite School Initiative',
+    briefHeading:
+      'An integrated Pre-Primary to Class 12 educational and sports campus structured around NEP 2020’s 5+3+3+4 framework.',
+    briefBody:
+      'Planned across a 31,752.05 Sqm site at Ganiyavali in Atarauli Block, Aligarh (28.00144° N, 78.17490° E), this Chief Minister Model Composite Vidyalaya separates calm academic learning from active athletics infrastructure. The 6,100.05 Sqm G+2 School Building (GF 2,323.25 Sqm · FF 1,934.52 Sqm · SF 1,842.28 Sqm) houses smart classrooms, modular science/STEM labs, and junior-senior libraries alongside Bal Vatika, a curved-truss Multipurpose Hall, G+1 Mid-Day Meal kitchen wing, and residential quarters, paired with a 200 m running track, Basketball/Volleyball/Badminton courts, and future expansion for a Mini Stadium and 10-lane swimming pool.',
+    stats: [
+      { icon: 'location', value: 'Aligarh, U.P.', label: 'Ganiyavali, Atarauli Block' },
+      { icon: 'building', value: '6,100.05 Sqm', label: 'G+2 School Building Area' },
+      { icon: 'layers', value: '31,752.05 Sqm', label: 'Total Proposed Site Area' },
+      { icon: 'sparkles', value: 'Pre-Primary–XII', label: 'NEP 2020 Holistic Campus' },
+    ],
+    galleryHeading: 'Campus 3D views, site plans & building drawings',
+    gallerySubheading:
+      'Bird’s-eye campus perspective, satellite site context, numbered building master plan, G+2 floor plans, elevations, and sections.',
+    gallery: [
+      {
+        src: cmAligarhHero,
+        group: '3D Views',
+        title: 'Aerial Campus & Future Mini-Stadium Master 3D',
+        caption: 'Holistic bird’s-eye visualization uniting the G+2 School Building, 200 m athletics track, residential quarters, Mini Stadium, and 10-lane pool.',
+      },
+      {
+        src: cmAligarhFacade,
+        group: '3D Views',
+        title: 'Main Academic Building (G+2) Perspective',
+        caption: 'Barrier-free arrival ramp, twin entrance porticos, vertical shading fins, and shaded classroom bays.',
+      },
+      {
+        src: cmAligarhSatellite,
+        group: 'Plans',
+        title: 'Satellite Location & Site Context Overlay',
+        caption: 'Geolocated campus placement along Atarauli corridor road at Ganiyavali, District Aligarh (28.00144° N, 78.17490° E).',
+      },
+      {
+        src: cmAligarhSitePlan,
+        group: 'Plans',
+        title: 'Rendered Master Site Plan (31,752.05 Sqm)',
+        caption: 'Segregated 6.0 m peripheral vehicular spine, dual-entry gates, academic courtyard, and sports quadrangle.',
+      },
+      {
+        src: cmAligarhZoning,
+        group: 'Plans',
+        title: 'Numbered Campus Zoning & 18-Building Legend',
+        caption: 'Color-coded master key plan detailing Blocks 01–14 and Future Extension Mini Stadium & Pool (Blocks 15–18).',
+      },
+      {
+        src: cmAligarhPlanGf,
+        group: 'Plans',
+        title: 'School Ground Floor Plan (2,323.25 Sqm)',
+        caption: 'Courtyard-centered layout with 8m × 6m classrooms, Principal/Vice-Principal offices, library, and 3.0 m wide corridors.',
+      },
+      {
+        src: cmAligarhPlanFf,
+        group: 'Plans',
+        title: 'School First Floor Plan (1,934.52 Sqm)',
+        caption: 'Upper academic wing housing Chemistry, Physics & Composite Labs, ICT/Robotics labs, and double-staircase cores.',
+      },
+      {
+        src: cmAligarhPlanSf,
+        group: 'Plans',
+        title: 'School Second Floor Plan (1,842.28 Sqm)',
+        caption: 'Dedicated Dance, Music, Art & Craft, Yoga rooms, NCC wing, 16.2 m × 6.0 m indoor play area, and senior library.',
+      },
+      {
+        src: cmAligarhElevSchool,
+        group: 'Elevations',
+        title: 'School Building Front, Back & Side Elevations',
+        caption: 'Vertical terracotta/ochre rhythm across G+2 facade heights up to Mumty Level +14.70 m.',
+      },
+      {
+        src: cmAligarhSecSchool,
+        group: 'Elevations',
+        title: 'School Building Sections XX’, YY’ & ZZ’',
+        caption: 'Vertical section cuts showing slab levels, central OTS courtyard lightwell, staircase cores, and classroom heights.',
+      },
+      {
+        src: cmAligarhSecHall,
+        group: 'Elevations',
+        title: 'Multipurpose Hall Section & Elevation',
+        caption: 'Arch-truss long-span activity hall (+6.00 m truss top) with stepped podium seating and fenestration schedule.',
+      },
+      {
+        src: cmAligarhElevStadium,
+        group: 'Elevations',
+        title: 'Mini Stadium Building Front Elevation',
+        caption: 'Double-height sports pavilion facade (+12.60 m truss bottom) designed for future inter-school and state athletic events.',
+      },
+    ],
+    programme: [
+      'G+2 Academic Building (6,100.05 Sqm across Ground 2,323.25 + First 1,934.52 + Second 1,842.28 Sqm)',
+      'Dedicated Pre-Primary Bal Vatika (G+0), Curved-Truss Multipurpose Hall & G+1 Mid-Day Meal Kitchen',
+      'Residential Enclave with Dormitory (G+1), Staff Quarters & Principal / Vice-Principal Residences',
+      'Basketball (28 × 15 m), Volleyball (18 × 9.1 m), Badminton (6.1 × 13.4 m) & 200 m 4-Lane Athletics Track',
+      'Future Phase Mini Stadium (G+0 Double-Height) + 10-Lane 25 × 50 m Swimming Pool & Change Rooms',
+      'Earthquake-resistant structure with rooftop solar power, rainwater harvesting & RO-UV water systems',
     ],
   },
 ];

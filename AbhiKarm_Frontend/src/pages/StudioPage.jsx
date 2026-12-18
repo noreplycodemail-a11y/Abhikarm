@@ -5,7 +5,7 @@ import { STUDIO_INFO, STUDIO_STATS } from '../data/studioData';
 import { AnimatedNumber } from '../components/StudioStatement';
 import anshuPortrait from '../assets/media/anshu-singh-portrait.jpg';
 import prashantPortrait from '../assets/media/prashant-pal-singh-portrait.jpg';
-import pristineTower from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).jpg';
+import pristineTower from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).webp';
 
 function StudioPage({ onOpenContact }) {
   return (
@@ -198,7 +198,7 @@ function StudioPage({ onOpenContact }) {
                     <span className="break-all text-xs md:text-sm">anshusingh11@yahoo.co.in</span>
                   </a>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=2%2F75A%2C+Vibhuti+Khand%2C+Gomti+Nagar%2C+Lucknow"
+                    href={STUDIO_INFO.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-start gap-2.5 text-xs leading-snug text-[#5A606D] transition-colors hover:text-[#8E6234] md:text-sm"

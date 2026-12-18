@@ -1,19 +1,19 @@
-import ratiVyasAliganj from '../assets/residential/Residence at Aliganj For Rati vyas.jpg';
-import sportsCanttCover from '../assets/pdf-projects/sports-cantt-cover.jpg';
-import sandeepDrawingRoom from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.JPG';
-import gangaSinchaiCover from '../assets/pdf-projects/ganga-sinchai-cover.jpg';
-import pristineTowerFacade from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).jpg';
-import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.jpg';
-import brijeshBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.jpeg';
-import warMuseumAerial from '../assets/war-museum/aerial-courtyard.jpg';
-import hardoiAtriumHero from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.jpg';
-import ayodhyaGuestHouse from '../assets/Hospitality/GUEST HOUSE VIEW 1.jpg';
-import chitrakootCourtyard from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).jpg';
-import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.jpg';
-import townhouseFacade from '../assets/pdf-projects/townhouse-arched-facade.jpg';
-import gangaLobby from '../assets/pdf-projects/ganga-sinchai-page-11.jpg';
-import csjmHero from '../assets/csjm/facade-opt4-main.jpg';
-import banquetLawn from '../assets/Hospitality/BANQUET SAROJINI NAGAR/3.jpg';
+import ratiVyasAliganj from '../assets/residential/Residence at Aliganj For Rati vyas.webp';
+import sportsCanttCover from '../assets/pdf-projects/sports-cantt-cover.webp';
+import sandeepDrawingRoom from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.webp';
+import gangaSinchaiCover from '../assets/pdf-projects/ganga-sinchai-cover.webp';
+import pristineTowerFacade from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).webp';
+import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.webp';
+import brijeshBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.webp';
+import warMuseumAerial from '../assets/war-museum/aerial-courtyard.webp';
+import hardoiAtriumHero from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
+import ayodhyaGuestHouse from '../assets/Hospitality/GUEST HOUSE VIEW 1.webp';
+import chitrakootCourtyard from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).webp';
+import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.webp';
+import townhouseFacade from '../assets/pdf-projects/townhouse-arched-facade.webp';
+import gangaLobby from '../assets/pdf-projects/ganga-sinchai-page-11.webp';
+import csjmHero from '../assets/csjm/facade-opt4-main.webp';
+import banquetLawn from '../assets/Hospitality/BANQUET SAROJINI NAGAR/3.webp';
 
 export const BLOG_POSTS = [
   {

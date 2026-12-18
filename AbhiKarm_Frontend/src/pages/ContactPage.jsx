@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { STUDIO_INFO } from '../data/studioData';
-import contactHeroImg from '../assets/war-museum/aerial-courtyard.jpg';
+import contactHeroImg from '../assets/war-museum/aerial-courtyard.webp';
 
 const INITIAL_FORM = {
   name: '',
@@ -181,7 +181,7 @@ export default function ContactPage() {
                       Head Studio · Lucknow
                     </p>
                     <a
-                      href="https://www.google.com/maps/search/?api=1&query=2%2F75A%2C+Vibhuti+Khand%2C+Gomti+Nagar%2C+Lucknow%2C+Uttar+Pradesh"
+                      href={STUDIO_INFO.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-1 inline-block text-sm font-medium leading-relaxed text-[#0B0F17] transition-colors hover:text-[#8E6234]"

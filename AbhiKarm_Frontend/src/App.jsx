@@ -22,6 +22,7 @@ import CanttParkingDetailPage from './pages/CanttParkingDetailPage';
 import WarMuseumDetailPage from './pages/WarMuseumDetailPage';
 import ProcessPage from './pages/ProcessPage';
 import GalleryPage from './pages/GalleryPage';
+import ClientsPage from './pages/ClientsPage';
 import BlogsPage from './pages/BlogsPage';
 import BlogDetailPage from './components/BlogDetailComponent/BlogDetailPage';
 import GangaSinchaiProjectPage from './pages/GangaSinchaiProjectPage';
@@ -174,6 +175,10 @@ export default function App() {
         <Route
           path="/gallery"
           element={<GalleryPage onOpenContact={handleOpenContact} />}
+        />
+        <Route
+          path="/clients"
+          element={<ClientsPage onOpenContact={handleOpenContact} />}
         />
         <Route
           path="/blogs"

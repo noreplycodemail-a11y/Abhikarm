@@ -1,10 +1,10 @@
 import { Download, IndianRupee, MapPin, Building2, Trees } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
-import sportsEntry from '../assets/pdf-projects/sports-cantt-entry.jpg';
-import sportsEntrance from '../assets/pdf-projects/sports-cantt-grand-entrance.jpg';
-import sportsComplex from '../assets/pdf-projects/sports-cantt-sports-complex.jpg';
-import sportsClubhouse from '../assets/pdf-projects/sports-cantt-clubhouse.jpg';
+import sportsEntry from '../assets/pdf-projects/sports-cantt-entry.webp';
+import sportsEntrance from '../assets/pdf-projects/sports-cantt-grand-entrance.webp';
+import sportsComplex from '../assets/pdf-projects/sports-cantt-sports-complex.webp';
+import sportsClubhouse from '../assets/pdf-projects/sports-cantt-clubhouse.webp';
 
 const facilities = [
   'Cricket ground with 200 m, five-lane running track',

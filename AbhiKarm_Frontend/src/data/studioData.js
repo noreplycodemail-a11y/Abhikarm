@@ -9,50 +9,55 @@ import hero3Villa from '../assets/hero/hero-3-villa.jpg';
 import studio3 from '../assets/media/studio-3.jpg';
 import gal1 from '../assets/media/gal-1.jpg';
 import gal3 from '../assets/media/gal-3.jpg';
-import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.jpg';
-import aabhaResidenceExterior from '../assets/pdf-projects/aabha-residence-exterior.jpg';
-import townhouseArchedFacade from '../assets/pdf-projects/townhouse-arched-facade.jpg';
-import dhanachuliHillResort from '../assets/pdf-projects/dhanachuli-hill-resort.jpg';
-import gomtiCommercialComplex from '../assets/pdf-projects/gomti-commercial-complex.jpg';
-import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.jpg';
-import civicComplex from '../assets/portfolio/civic-complex.jpg';
-import corporateHub from '../assets/portfolio/corporate-hub.jpg';
-import infraHq from '../assets/portfolio/infra-hq.jpg';
-import executiveSuite from '../assets/portfolio/executive-suite.jpg';
-import sportsCanttCover from '../assets/pdf-projects/sports-cantt-cover.jpg';
-import gangaSinchaiCover from '../assets/pdf-projects/ganga-sinchai-cover.jpg';
-import csjmHero from '../assets/csjm/facade-opt4-main.jpg';
-import canttProposedSite from '../assets/cantt/proposed-site-plan.jpg';
-import warMuseumAerial from '../assets/war-museum/aerial-courtyard.jpg';
-import gangaSinchaiLobby from '../assets/pdf-projects/ganga-sinchai-page-11.jpg';
-import gangaSinchaiSolar from '../assets/pdf-projects/ganga-sinchai-page-25.jpg';
-import pristineTowerFacade from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).jpg';
-import drSandeepInterior from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.JPG';
-import naveenCommercialPortrait from '../assets/Commercial/naveen ji comm/final.jpg';
-import chitrakootCourtyard from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).jpg';
-import brijeshSunlitBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.jpeg';
+import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.webp';
+import aabhaResidenceExterior from '../assets/pdf-projects/aabha-residence-exterior.webp';
+import townhouseArchedFacade from '../assets/pdf-projects/townhouse-arched-facade.webp';
+import dhanachuliHillResort from '../assets/pdf-projects/dhanachuli-hill-resort.webp';
+import gomtiCommercialComplex from '../assets/pdf-projects/gomti-commercial-complex.webp';
+import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.webp';
+import civicComplex from '../assets/portfolio/civic-complex.webp';
+import corporateHub from '../assets/portfolio/corporate-hub.webp';
+import infraHq from '../assets/portfolio/infra-hq.webp';
+import executiveSuite from '../assets/portfolio/executive-suite.webp';
+import sportsCanttCover from '../assets/pdf-projects/sports-cantt-cover.webp';
+import gangaSinchaiCover from '../assets/pdf-projects/ganga-sinchai-cover.webp';
+import csjmHero from '../assets/csjm/facade-opt4-main.webp';
+import canttProposedSite from '../assets/cantt/proposed-site-plan.webp';
+import warMuseumAerial from '../assets/war-museum/aerial-courtyard.webp';
+import gangaSinchaiLobby from '../assets/pdf-projects/ganga-sinchai-page-11.webp';
+import gangaSinchaiSolar from '../assets/pdf-projects/ganga-sinchai-page-25.webp';
+import pristineTowerFacade from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).webp';
+import drSandeepInterior from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.webp';
+import naveenCommercialPortrait from '../assets/Commercial/naveen ji comm/final.webp';
+import chitrakootCourtyard from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).webp';
+import brijeshSunlitBedroom from '../assets/residential/brijesh ji residence/sunlit bedrooms.webp';
 import { HOSPITALITY_PROJECTS } from './hospitalityProjectsData';
 import { RESIDENTIAL_PROJECTS } from './residentialProjectsData';
 import { COMMERCIAL_PROJECTS } from './commercialProjectsData';
 import { KENDRIYA_VIDYALAYA_PROJECTS } from './kendriyaVidyalayaData';
-import kvBadamalheraHero from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-01-hero.jpg';
-import brijeshDoubleLobby from '../assets/residential/brijesh ji residence/double height lobby 1.JPG';
-import anandaBhimtalHero from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/1.jpg';
-import kvDarbhangaHero from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-01-hero.jpg';
-import banquetSarojiniEntry from '../assets/Hospitality/BANQUET SAROJINI NAGAR/1.jpg';
-import hardoiAtriumView from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.jpg';
-import kvGarhaHero from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-01-hero.jpg';
-import kinderClosetArch from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5726.JPG';
-import ratiVyasFacade from '../assets/residential/Residence at Aliganj For Rati vyas.jpg';
-import ramayanaSunsetHotel from '../assets/Hospitality/Hotel Ramayana at Chitrakoot/Grand Neoclassical Hotel at Sunset.jpg';
-import dentalReceptionImg from '../assets/Commercial/Dental Clinic/frames/02-reception.jpg';
-import kvHajipurHero from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-01-hero.jpg';
-import hestiaHousingImg from '../assets/residential/Housing/Hestia/3d.JPG';
-import kvMauranipurHero from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-01-hero.jpg';
-import ayodhyaGuestHouseImg from '../assets/Hospitality/GUEST HOUSE VIEW 1.jpg';
-import vaishaliParkingImg from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/1.jpg';
-import drOfficeAyodhyaImg from '../assets/Commercial/DR Office Ayodhya/image3.jpeg';
-import kvNowgongHero from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-01-hero.jpg';
+import { INTERIORS_PROJECTS } from './interiorsProjectsData';
+import { HEALTH_PROJECTS } from './healthProjectsData';
+import { MODEL_TEHSIL_PROJECT } from './governmentProjectsData';
+import kvBadamalheraHero from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-01-hero.webp';
+import brijeshDoubleLobby from '../assets/residential/brijesh ji residence/double height lobby 1.webp';
+import anandaBhimtalHero from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/1.webp';
+import kvDarbhangaHero from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-01-hero.webp';
+import banquetSarojiniEntry from '../assets/Hospitality/BANQUET SAROJINI NAGAR/1.webp';
+import hardoiAtriumView from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
+import kvGarhaHero from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-01-hero.webp';
+import kinderClosetArch from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5726.webp';
+import ratiVyasFacade from '../assets/residential/Residence at Aliganj For Rati vyas.webp';
+import ramayanaSunsetHotel from '../assets/Hospitality/Hotel Ramayana at Chitrakoot/Grand Neoclassical Hotel at Sunset.webp';
+import dentalReceptionImg from '../assets/Commercial/Dental Clinic/frames/02-reception.webp';
+import kvHajipurHero from '../assets/Kendriya vidyalaya/extracted/kv-hajipur/view-01-hero.webp';
+import hestiaHousingImg from '../assets/residential/Housing/Hestia/3d.webp';
+import kvMauranipurHero from '../assets/Kendriya vidyalaya/extracted/kv-mauranipur-jhansi/view-01-hero.webp';
+import ayodhyaGuestHouseImg from '../assets/Hospitality/GUEST HOUSE VIEW 1.webp';
+import vaishaliParkingImg from '../assets/Commercial/Multilevel Parking at Metro Station_Vaishali(PMC)/1.webp';
+import drOfficeAyodhyaImg from '../assets/Commercial/DR Office Ayodhya/image3.webp';
+import kvNowgongHero from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-01-hero.webp';
+import hardoiDuskFacade from '../assets/gallery/hardoi-dusk-facade.webp';
+import classicalColumnDetail from '../assets/gallery/classical-column-detail.webp';
 
 export const STUDIO_INFO = {
   name: 'ABHIKARM',
@@ -61,6 +66,7 @@ export const STUDIO_INFO = {
   manifesto:
     'Founded in Lucknow in 1998, we design enduring residential, commercial, and institutional spaces — balancing climate intelligence, Vastu harmony, and modern form.',
   location: 'Vibhuti Khand, Gomti Nagar · Lucknow',
+  mapUrl: 'https://maps.app.goo.gl/SEqJisnhuKmAp8FL9',
   email: 'abhikarms@gmail.com',
   phone: '+91 98388 05222',
   heroFallback: hero1Civic,
@@ -146,6 +152,7 @@ export const FEATURED_PROJECTS = [
     verticalTag: 'INSTITUTIONAL',
     location: 'Kanpur, Uttar Pradesh',
     category: 'Architecture',
+    isGovernment: true,
     area: '3,713.9 Sqm.',
     year: 'Concept Proposal',
     image: csjmHero,
@@ -162,6 +169,7 @@ export const FEATURED_PROJECTS = [
     verticalTag: 'INSTITUTIONAL',
     location: 'Thelibagh, Lucknow',
     category: 'Architecture',
+    isGovernment: true,
     area: 'G+4 Institutional Building',
     year: 'Revised Project 2026',
     image: gangaSinchaiCover,
@@ -178,6 +186,7 @@ export const FEATURED_PROJECTS = [
     verticalTag: 'SPORTS',
     location: 'Cantonment, Lucknow',
     category: 'Sports',
+    isGovernment: true,
     area: '16,324.26 sq.m',
     year: 'Concept Proposal',
     image: sportsCanttCover,
@@ -193,6 +202,7 @@ export const FEATURED_PROJECTS = [
     verticalTag: 'INFRASTRUCTURE',
     location: 'Sadar Bazaar, Lucknow',
     category: 'Commercial',
+    isGovernment: true,
     area: '2,098.90 Sqm.',
     year: 'Concept Proposal',
     image: canttProposedSite,
@@ -208,6 +218,7 @@ export const FEATURED_PROJECTS = [
     verticalTag: 'CULTURAL',
     location: 'Lucknow, Uttar Pradesh',
     category: 'Architecture',
+    isGovernment: true,
     area: '31.135 Acres',
     year: 'Concept Proposal',
     image: warMuseumAerial,
@@ -215,11 +226,14 @@ export const FEATURED_PROJECTS = [
       'A 31.135-acre civic memorial and military heritage campus organized around Pancha Mahabhuta five-element gallery wings, naval courtyard, and Light & Sound amphitheatre.',
     deliverables: ['Museum Architecture', 'Master Planning', 'Memorial Plaza'],
   },
+  MODEL_TEHSIL_PROJECT,
   ...HOSPITALITY_PROJECTS,
   ...COMMERCIAL_PROJECTS,
+  ...INTERIORS_PROJECTS,
+  ...HEALTH_PROJECTS,
   {
     id: 'executive-interiors',
-    index: '20 / EXECUTIVE INTERIORS',
+    index: '24 / EXECUTIVE INTERIORS',
     title: 'Corporate & Lounge Interiors',
     verticalTag: 'INTERIORS',
     location: 'Kanpur, Uttar Pradesh',
@@ -309,6 +323,8 @@ export const GALLERY_PAGE_ITEMS = [
   { image: vaishaliParkingImg, caption: 'Vaishali Metro Parking · Illuminated Multi-Deck Transit Hub' },
   { image: drOfficeAyodhyaImg, caption: 'D.R. Office & Rooms, Rampath Ayodhya · Stilt + 4 UPRNSS Complex' },
   { image: kvNowgongHero, caption: 'Kendriya Vidyalaya, Nowgong Chhatarpur · Terracotta Fin Entrance Pylon' },
+  { image: hardoiDuskFacade, caption: 'Classical Villa, Hardoi · Illuminated Dusk Loggia & Pediment' },
+  { image: classicalColumnDetail, caption: 'Classical Villa, Hardoi · Sculpted Ionic Colonnade Capital' },
 ];
 
 export const PROCESS_STEPS = [
