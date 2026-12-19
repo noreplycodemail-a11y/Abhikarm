@@ -58,6 +58,11 @@ import drOfficeAyodhyaImg from '../assets/Commercial/DR Office Ayodhya/image3.we
 import kvNowgongHero from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chhatarpur/view-01-hero.webp';
 import hardoiDuskFacade from '../assets/gallery/hardoi-dusk-facade.webp';
 import classicalColumnDetail from '../assets/gallery/classical-column-detail.webp';
+import helicalStairAtriumHall from '../assets/gallery/helical-stair-atrium-hall.webp';
+import carvedOculusStaircase from '../assets/gallery/carved-oculus-staircase.webp';
+import domeScallopedCeilingOculus from '../assets/gallery/dome-scalloped-ceiling-oculus.webp';
+import clerestoryRotundaStair from '../assets/gallery/clerestory-rotunda-stair.webp';
+import atriumCraftsmanshipProgress from '../assets/gallery/atrium-craftsmanship-progress.webp';
 
 export const STUDIO_INFO = {
   name: 'ABHIKARM',
@@ -325,6 +330,11 @@ export const GALLERY_PAGE_ITEMS = [
   { image: kvNowgongHero, caption: 'Kendriya Vidyalaya, Nowgong Chhatarpur · Terracotta Fin Entrance Pylon' },
   { image: hardoiDuskFacade, caption: 'Classical Villa, Hardoi · Illuminated Dusk Loggia & Pediment' },
   { image: classicalColumnDetail, caption: 'Classical Villa, Hardoi · Sculpted Ionic Colonnade Capital' },
+  { image: helicalStairAtriumHall, caption: 'Classical Residence · Sculptural Helical Staircase & Living Hall' },
+  { image: carvedOculusStaircase, caption: 'Classical Residence · Hand-Carved Timber Oculus & Curved Stair' },
+  { image: domeScallopedCeilingOculus, caption: 'Classical Residence · Lotus-Coffered Dome & Chandelier Skylight' },
+  { image: clerestoryRotundaStair, caption: 'Classical Residence · Double-Height Clerestory Atrium View' },
+  { image: atriumCraftsmanshipProgress, caption: 'Studio Execution · On-Site Timber Carving & Rotunda Formwork' },
 ];
 
 export const PROCESS_STEPS = [

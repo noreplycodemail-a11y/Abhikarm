@@ -153,15 +153,15 @@ export default function Hero({ ready, onOpenContact }) {
           style={{ y: contentY, opacity: contentOpacity }}
           className="pointer-events-none flex flex-1 flex-col items-center justify-center px-2 pt-3 pb-5 text-center md:px-6 md:pt-24 md:pb-6 lg:relative lg:top-32 lg:z-10 lg:h-[100svh] lg:min-h-[560px] lg:flex-none lg:pt-24 lg:pb-0"
         >
-          {/* Heading - Font size optimized to fit in one line, tracking reduced */}
+          {/* Heading */}
           <div className="w-full max-w-[1280px] px-1 py-1">
             <motion.h1
               initial={{ y: '105%' }}
               animate={ready ? { y: '0%' } : {}}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto font-display text-[clamp(1.85rem,4.7vw,4.75rem)] font-semibold leading-[1.08] tracking-[0.02em] text-white md:tracking-[0.04em] md:whitespace-nowrap [word-spacing:0.05em] [text-shadow:0_4px_26px_rgba(0,0,0,0.85)]"
+              className="mx-auto font-display text-[clamp(1.75rem,4.5vw,4.5rem)] font-semibold leading-[1.08] tracking-[0.04em] text-white uppercase md:tracking-[0.06em] md:whitespace-nowrap [word-spacing:0.06em] [text-shadow:0_4px_26px_rgba(0,0,0,0.85)]"
             >
-              Create. Design. Inspire.
+              BEYOND ARCHITECTURE.
             </motion.h1>
           </div>
 
@@ -169,17 +169,27 @@ export default function Hero({ ready, onOpenContact }) {
             initial={{ scaleX: 0, opacity: 0 }}
             animate={ready ? { scaleX: 1, opacity: 1 } : {}}
             transition={{ duration: 0.7, delay: 0.35 }}
-            className="my-3 h-[1px] w-12 bg-white/60 md:my-10 md:w-14"
+            className="my-3 h-[1px] w-12 bg-white/60 md:my-7 md:w-14"
           />
 
-          {/* Subtext - Increased Font Size */}
+          {/* Subtext */}
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.75, delay: 0.4 }}
-            className="max-w-2xl text-sm font-normal tracking-[0.04em] text-white/95 [text-shadow:0_2px_16px_rgba(0,0,0,0.85)] sm:text-lg md:text-2xl"
+            className="max-w-4xl text-sm font-medium tracking-[0.03em] text-white/95 [text-shadow:0_2px_16px_rgba(0,0,0,0.85)] sm:text-lg md:text-2xl"
           >
-            We’re an architecture firm helping growing organizations.
+            Envisioning Spaces. Enriching Experiences. Shaping Futures.
+          </motion.p>
+
+          {/* Disciplines line */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={ready ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.75, delay: 0.48 }}
+            className="mt-2.5 font-mono text-[10px] font-medium tracking-[0.18em] uppercase text-[#F7CE86] [text-shadow:0_2px_14px_rgba(0,0,0,0.9)] sm:text-xs sm:tracking-[0.24em] md:mt-3.5"
+          >
+            ARCHITECTURE · URBAN DESIGN · INTERIORS · LANDSCAPE
           </motion.p>
 
           <motion.button
@@ -187,7 +197,7 @@ export default function Hero({ ready, onOpenContact }) {
             aria-label="Scroll to studio section"
             onClick={() => smoothScrollTo('#studio')}
             whileHover={{ y: 3 }}
-            className="pointer-events-auto mt-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer md:mt-8 md:h-10 md:w-10 lg:mt-18"
+            className="pointer-events-auto mt-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer md:mt-7 md:h-10 md:w-10 lg:mt-12"
           >
             <ArrowDown className="h-4 w-4 md:h-5 md:w-5" />
           </motion.button>
