@@ -255,8 +255,8 @@ export default function ContactPage() {
         projectCredit="War Memorial Museum Campus · Lucknow"
         breadcrumb="Contact Us"
         eyebrow="Consultation & Inquiries"
-        title="Let’s shape your brief"
-        accentTitle="into lasting space."
+        title="Every great space start with"
+        accentTitle="a conversation."
         description="Whether commissioning a residence, hospitality retreat, commercial hub, or civic master plan, connect with our studio team."
       />
 

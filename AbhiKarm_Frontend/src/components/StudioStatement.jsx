@@ -63,12 +63,11 @@ export default function StudioStatement() {
           </div>
 
           <h2 className="w-full max-w-none font-display text-[clamp(1.35rem,2.6vw,2.5rem)] leading-[1.25] tracking-[-0.025em] text-[#0B0F17] text-left md:text-justify">
-            ABHIKARM creates enduring spaces—from{' '}
+           At ABHIKARM, we envision and creates spaces{' '}
             <span className="text-[#8E6234]">
-              intimate residences and workspaces to iconic landmarks
+              that balance human experience, environmental sensitivity,
             </span>
-            —where sustainable thinking, engineering excellence, and timeless design converge.
-            From intimate residences to iconic landmarks, ABHIKARM brings together design intelligence, engineering rigour, and environmental responsibility to shape spaces that transcend time.
+           technical precision and architectural permanence.
           </h2>
         </motion.div>
 
