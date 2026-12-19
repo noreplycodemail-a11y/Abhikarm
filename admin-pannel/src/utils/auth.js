@@ -1,11 +1,7 @@
-const AUTH_STORAGE_KEY = 'abhikarm_admin_session';
+import { AUTH_STORAGE_KEY } from '../Api/baseApi';
+import { fetchCurrentAdmin, loginRequest, logoutRequest } from '../Api/authApi';
 
-export const DEMO_ADMIN_CREDENTIALS = {
-  email: 'abhikarms@gmail.com',
-  password: 'admin@123',
-};
-
-export function getAdminSession() {
+function readStoredAuth() {
   const raw =
     localStorage.getItem(AUTH_STORAGE_KEY) || sessionStorage.getItem(AUTH_STORAGE_KEY);
   if (!raw) return null;
@@ -16,44 +12,79 @@ export function getAdminSession() {
   }
 }
 
-export function isAuthenticated() {
-  return Boolean(getAdminSession()?.email);
+export function getAuthToken() {
+  return readStoredAuth()?.token || null;
 }
 
-export function loginAdmin({ email, password, remember }) {
+export function getAdminSession() {
+  const stored = readStoredAuth();
+  return stored?.user || null;
+}
+
+export function isAuthenticated() {
+  const stored = readStoredAuth();
+  return Boolean(stored?.token && stored?.user?.email);
+}
+
+export async function loginAdmin({ email, password, remember = true }) {
   const cleanEmail = email.trim().toLowerCase();
   if (!cleanEmail || !password.trim()) {
     return { ok: false, message: 'Please enter both email address and password.' };
   }
 
-  const isDemoValid =
-    cleanEmail === DEMO_ADMIN_CREDENTIALS.email &&
-    password === DEMO_ADMIN_CREDENTIALS.password;
+  try {
+    const response = await loginRequest({ email: cleanEmail, password, remember });
+    const { token, user } = response.data || {};
 
-  if (!isDemoValid) {
+    if (!token || !user) {
+      return { ok: false, message: 'Invalid response received from authentication server.' };
+    }
+
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    sessionStorage.removeItem(AUTH_STORAGE_KEY);
+
+    const storage = remember ? localStorage : sessionStorage;
+    storage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ token, user }));
+
+    return { ok: true, session: user, token };
+  } catch (err) {
     return {
       ok: false,
-      message: 'Invalid email or password. Please check your credentials and try again.',
+      message: err.message || 'Invalid email or password.',
     };
   }
+}
 
-  const session = {
-    email: cleanEmail,
-    name: 'Ar. Admin Studio',
-    role: 'Principal Administrator',
-    loggedInAt: new Date().toISOString(),
-  };
+export async function verifyAdminSession() {
+  const token = getAuthToken();
+  if (!token) return false;
 
-  localStorage.removeItem(AUTH_STORAGE_KEY);
-  sessionStorage.removeItem(AUTH_STORAGE_KEY);
+  try {
+    const response = await fetchCurrentAdmin(token);
+    const user = response.data?.user;
+    if (!user) return false;
 
-  const storage = remember ? localStorage : sessionStorage;
-  storage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
-
-  return { ok: true, session };
+    const activeStorage = localStorage.getItem(AUTH_STORAGE_KEY)
+      ? localStorage
+      : sessionStorage;
+    activeStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ token, user }));
+    return true;
+  } catch (err) {
+    if (err.status === 401) {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      return false;
+    }
+    return true;
+  }
 }
 
 export function logoutAdmin() {
+  const token = getAuthToken();
   localStorage.removeItem(AUTH_STORAGE_KEY);
   sessionStorage.removeItem(AUTH_STORAGE_KEY);
+
+  if (token) {
+    logoutRequest(token).catch(() => {});
+  }
 }

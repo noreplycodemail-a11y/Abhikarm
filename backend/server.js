@@ -1,116 +1,60 @@
+import 'dotenv/config';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from 'express';
-import mongoose from 'mongoose';
 import cors from 'cors';
-import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import connectDB from './Config/db.js';
+import apiRoutes from './Routes/index.js';
+import { errorHandler, notFound } from './Middleware/error.middleware.js';
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
-// ===============================
-// CORS CONFIGURATION
-// ===============================
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
 
 const allowedOrigins = [
   'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:5175',
   'http://localhost:3000',
-  'https://yourwebsite.com'
+  "https://abhikarm-frontend.onrender.com",
+  "https://admin-abhikarm.vercel.app"
 ];
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      // Allow requests without origin (Postman, mobile apps, etc.)
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error('Not allowed by CORS'));
-      }
-    },
+    origin: allowedOrigins,
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
-
-// ===============================
-// MIDDLEWARE
-// ===============================
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ===============================
-// HOME ROUTE
-// ===============================
-
 app.get('/', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'Backend API is running successfully 🚀',
+  res.status(200).render('index', {
+    dbStatus: mongoose.connection.readyState === 1 ? 'Connected' : 'Disconnected',
+    port: PORT,
+    nodeEnv: process.env.NODE_ENV || 'development',
+    timestamp: new Date().toLocaleString('en-IN'),
   });
 });
 
-// ===============================
-// HEALTH CHECK API
-// ===============================
-
-app.get('/api/health', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'API is healthy',
-    database:
-      mongoose.connection.readyState === 1
-        ? 'Connected'
-        : 'Disconnected',
-  });
-});
-
-// ===============================
-// 404 HANDLER
-// ===============================
-
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: `Route not found: ${req.originalUrl}`,
-  });
-});
-
-// ===============================
-// GLOBAL ERROR HANDLER
-// ===============================
-
-app.use((err, req, res, next) => {
-  console.error('Server Error:', err.message);
-
-  res.status(err.status || 500).json({
-    success: false,
-    message: err.message || 'Internal Server Error',
-  });
-});
-
-// ===============================
-// MONGODB CONNECTION
-// ===============================
-
-const PORT = process.env.PORT || 5000;
+app.use('/api', apiRoutes);
+app.use(notFound);
+app.use(errorHandler);
 
 const startServer = async () => {
   try {
-    if (!process.env.MONGO_URI) {
-      throw new Error('MONGO_URI is missing in .env file');
-    }
-
-    await mongoose.connect(process.env.MONGO_URI);
-
-    console.log('MongoDB Connected Successfully');
-
+    await connectDB();
     app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-      console.log(`Local URL: http://localhost:${PORT}`);
+      console.log(`Server running on http://localhost:${PORT}`);
     });
-
   } catch (error) {
     console.error('Server Startup Error:', error.message);
     process.exit(1);

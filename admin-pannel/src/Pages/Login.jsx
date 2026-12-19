@@ -37,7 +37,7 @@ export default function Login() {
     }
 
     setSubmitting(true);
-    const result = loginAdmin({ email, password, remember });
+    const result = await loginAdmin({ email, password, remember });
     setSubmitting(false);
 
     if (!result.ok) {

@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, Mail, MapPin, Phone, X } from 'lucide-react';
+import toast from 'react-hot-toast';
 import PageHero from '../components/PageHero';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { STUDIO_INFO } from '../data/studioData';
+import { submitContactInquiry } from '../Api/contactApi';
 import contactHeroImg from '../assets/war-museum/aerial-courtyard.webp';
 
 const INITIAL_FORM = {
@@ -12,6 +14,7 @@ const INITIAL_FORM = {
   email: '',
   location: '',
   discipline: 'Architecture',
+  otherDiscipline: '',
   area: '',
   brief: '',
 };
@@ -22,6 +25,8 @@ const EMAIL_REGEX =
 export default function ContactPage() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const handleNameChange = (e) => {
@@ -86,6 +91,16 @@ export default function ContactPage() {
     setErrors((prev) => ({ ...prev, area: '' }));
   };
 
+  const handleOtherDisciplineChange = (e) => {
+    const cleaned = e.target.value
+      .replace(/[^a-zA-Z0-9\s&,\-/]/g, '')
+      .replace(/^\s+/, '')
+      .slice(0, 60);
+
+    setForm((prev) => ({ ...prev, otherDiscipline: cleaned }));
+    setErrors((prev) => ({ ...prev, otherDiscipline: '' }));
+  };
+
   const handleBriefChange = (e) => {
     const cleaned = e.target.value
       .replace(/[^a-zA-Z0-9\s.,!?'"():;\-/&+]/g, '')
@@ -123,6 +138,15 @@ export default function ContactPage() {
       nextErrors.location = 'Please enter a valid city or site location.';
     }
 
+    if (form.discipline === 'Other') {
+      const trimmedOther = form.otherDiscipline.trim();
+      if (!trimmedOther) {
+        nextErrors.otherDiscipline = 'Please specify your custom discipline or scope.';
+      } else if (!/[a-zA-Z]{2,}/.test(trimmedOther)) {
+        nextErrors.otherDiscipline = 'Please enter a valid discipline or scope name.';
+      }
+    }
+
     if (form.area.trim() && !/[a-zA-Z0-9]/.test(form.area.trim())) {
       nextErrors.area = 'Please enter a valid plot size or approximate area.';
     }
@@ -135,12 +159,92 @@ export default function ContactPage() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateAll()) return;
-    setSubmitted(true);
-    setForm(INITIAL_FORM);
-    setErrors({});
+    if (submitting) return;
+
+    if (!validateAll()) {
+      toast.error('Please check the highlighted fields before submitting.', {
+        style: {
+          background: '#0B0F17',
+          color: '#F7F6F2',
+          border: '1px solid #B91C1C',
+          fontSize: '13px',
+        },
+      });
+      return;
+    }
+
+    const clientName = form.name.trim();
+    setSubmitError('');
+    setSubmitting(true);
+
+    try {
+      await submitContactInquiry({
+        name: clientName,
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+        location: form.location.trim(),
+        discipline: form.discipline,
+        otherDiscipline: form.discipline === 'Other' ? form.otherDiscipline.trim() : '',
+        area: form.area.trim(),
+        brief: form.brief.trim(),
+      });
+
+      toast.custom(
+        (t) => (
+          <div
+            className={`pointer-events-auto flex w-full max-w-sm items-start gap-3.5 rounded-xl border border-[#B4834E]/60 bg-[#0B0F17] p-4 text-[#F7F6F2] shadow-[0_20px_50px_-15px_rgba(11,15,23,0.6)] transition-all duration-300 ${
+              t.visible ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
+            }`}
+          >
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B4834E] text-white">
+              <Check className="h-4 w-4" />
+            </div>
+            <div className="flex-1">
+              <p className="font-mono text-[10px] tracking-[0.16em] text-[#E6C59C] uppercase">
+                Inquiry Submitted
+              </p>
+              <p className="mt-0.5 text-sm font-medium text-white">
+                Thank you, {clientName}!
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-white/75">
+                Your project brief has been received. Our architects will contact you shortly.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => toast.dismiss(t.id)}
+              aria-label="Close notification"
+              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        ),
+        { duration: 4500 }
+      );
+
+      setSubmitted(true);
+      setForm(INITIAL_FORM);
+      setErrors({});
+    } catch (err) {
+      if (err.errors && typeof err.errors === 'object') {
+        setErrors((prev) => ({ ...prev, ...err.errors }));
+      }
+      const message = err.message || 'Unable to submit inquiry. Please try again.';
+      setSubmitError(message);
+      toast.error(message, {
+        style: {
+          background: '#0B0F17',
+          color: '#F7F6F2',
+          border: '1px solid #B91C1C',
+          fontSize: '13px',
+        },
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -422,17 +526,23 @@ export default function ContactPage() {
                       </label>
                       <select
                         value={form.discipline}
-                        onChange={(e) =>
-                          setForm((prev) => ({ ...prev, discipline: e.target.value }))
-                        }
+                        onChange={(e) => {
+                          const nextDiscipline = e.target.value;
+                          setForm((prev) => ({
+                            ...prev,
+                            discipline: nextDiscipline,
+                            otherDiscipline: nextDiscipline === 'Other' ? prev.otherDiscipline : '',
+                          }));
+                          setErrors((prev) => ({ ...prev, otherDiscipline: '' }));
+                        }}
                         className="w-full rounded-lg border border-[#D8D4CA] bg-[#F7F6F2]/50 px-4 py-3 text-sm outline-none transition-colors focus:border-[#0B0F17] focus:bg-white"
                       >
-                        <option value="Architecture">Residential / Commercial Architecture</option>
-                        <option value="Interiors">Interior Architecture &amp; Fit-Out</option>
-                        <option value="Vastu">Vastu &amp; Passive Climate Design</option>
-                        <option value="UrbanPlanning">Urban &amp; Master Planning</option>
-                        <option value="Landscaping">Landscaping &amp; Hill Retreats</option>
-                        <option value="Turnkey">Turnkey Execution &amp; PMC</option>
+                        <option value="Architecture">Architecture</option>
+                        <option value="Interior">Interior</option>
+                        <option value="Vastu">Vastu</option>
+                        <option value="Urban Planning">Urban Planning</option>
+                        <option value="Landscaping">Landscaping</option>
+                        <option value="Other">Add Other</option>
                       </select>
                     </div>
                     <div>
@@ -457,6 +567,31 @@ export default function ContactPage() {
                       )}
                     </div>
                   </div>
+
+                  {form.discipline === 'Other' && (
+                    <div>
+                      <label className="mb-2 block font-mono text-[10px] tracking-[0.14em] text-[#5A606D] uppercase">
+                        Specify Other Discipline / Scope *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={form.otherDiscipline}
+                        onChange={handleOtherDisciplineChange}
+                        maxLength={60}
+                        placeholder="Enter custom discipline or scope..."
+                        aria-invalid={Boolean(errors.otherDiscipline)}
+                        className={`w-full rounded-lg border bg-[#F7F6F2]/50 px-4 py-3 text-sm outline-none transition-colors focus:bg-white ${
+                          errors.otherDiscipline
+                            ? 'border-[#B91C1C] focus:border-[#B91C1C]'
+                            : 'border-[#D8D4CA] focus:border-[#0B0F17]'
+                        }`}
+                      />
+                      {errors.otherDiscipline && (
+                        <p className="mt-1.5 text-xs text-[#B91C1C]">{errors.otherDiscipline}</p>
+                      )}
+                    </div>
+                  )}
 
                   <div>
                     <div className="mb-2 flex items-center justify-between gap-2">
@@ -485,11 +620,18 @@ export default function ContactPage() {
                     )}
                   </div>
 
+                  {submitError && (
+                    <div className="rounded-lg border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-xs text-[#B91C1C]">
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B0F17] py-4 font-mono text-xs tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#B4834E] cursor-pointer"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B0F17] py-4 font-mono text-xs tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#B4834E] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                   >
-                    <span>Send Inquiry</span>
+                    <span>{submitting ? 'Sending Inquiry...' : 'Send Inquiry'}</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
                 </form>

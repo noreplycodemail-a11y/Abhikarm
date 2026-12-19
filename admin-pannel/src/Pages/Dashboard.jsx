@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Building2,
@@ -11,6 +11,11 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import {
+  deleteContact,
+  getContacts,
+  updateContactStatus,
+} from '../Api/contactApi';
 import { adminToast, showConfirmAlert, showSuccessAlert } from '../utils/alerts';
 
 const STATS_CARDS = [
@@ -20,50 +25,56 @@ const STATS_CARDS = [
   { label: 'Journal Articles', value: '10', meta: 'Architectural Notes', icon: FileText },
 ];
 
-const INITIAL_INQUIRIES = [
-  {
-    id: 'INQ-104',
-    name: 'Rajeshwari Developers',
-    sector: 'Residential Towers',
-    location: 'Gomti Nagar, Lucknow',
-    status: 'New',
-  },
-  {
-    id: 'INQ-103',
-    name: 'U.P.P.C.L. Unit 12',
-    sector: 'Institute Campus',
-    location: 'Jhansi, U.P.',
-    status: 'Reviewed',
-  },
-  {
-    id: 'INQ-102',
-    name: 'Rahi Hospitality Group',
-    sector: 'Hospitality',
-    location: 'Bareilly, U.P.',
-    status: 'New',
-  },
-];
-
 export default function Dashboard() {
-  const [inquiries, setInquiries] = useState(INITIAL_INQUIRIES);
+  const [inquiries, setInquiries] = useState([]);
+  const [loadingInquiries, setLoadingInquiries] = useState(true);
 
-  const handleMarkReviewed = (id) => {
-    setInquiries((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, status: 'Reviewed' } : item))
-    );
-    adminToast.success(`Inquiry ${id} marked as Reviewed.`);
+  useEffect(() => {
+    let active = true;
+    getContacts({ page: 1, limit: 5, sortBy: 'createdAt', sortOrder: 'desc' })
+      .then((res) => {
+        if (active) {
+          setInquiries(res.data?.items || []);
+        }
+      })
+      .catch(() => {
+        if (active) setInquiries([]);
+      })
+      .finally(() => {
+        if (active) setLoadingInquiries(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleMarkContacted = async (id) => {
+    try {
+      await updateContactStatus(id, 'contacted');
+      setInquiries((prev) =>
+        prev.map((item) => (item._id === id ? { ...item, status: 'contacted' } : item))
+      );
+      adminToast.success('Inquiry marked as Contacted.');
+    } catch (err) {
+      adminToast.error(err.message || 'Failed to update status.');
+    }
   };
 
   const handleDeleteInquiry = async (item) => {
     const confirmed = await showConfirmAlert({
-      title: `Remove ${item.id}?`,
-      text: `This will remove the inquiry from ${item.name} (${item.location}).`,
+      title: `Remove ${item.name}?`,
+      text: `This will remove the inquiry from ${item.name}${item.location ? ` (${item.location})` : ''}.`,
       confirmText: 'Yes, Remove',
     });
     if (!confirmed) return;
 
-    setInquiries((prev) => prev.filter((row) => row.id !== item.id));
-    adminToast.success(`Inquiry ${item.id} removed.`);
+    try {
+      await deleteContact(item._id);
+      setInquiries((prev) => prev.filter((row) => row._id !== item._id));
+      adminToast.success(`Inquiry from ${item.name} removed.`);
+    } catch (err) {
+      adminToast.error(err.message || 'Failed to delete inquiry.');
+    }
   };
 
   const handleQuickAddProject = () => {
@@ -162,52 +173,68 @@ export default function Dashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFECE4]">
-                {inquiries.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#FAF8F4]/60">
-                    <td className="px-5 py-3.5">
-                      <p className="font-medium text-[#0B0F17]">{row.name}</p>
-                      <p className="text-xs text-[#5A606D]">{row.location}</p>
-                    </td>
-                    <td className="px-5 py-3.5 text-xs text-[#2E3440]">{row.sector}</td>
-                    <td className="px-5 py-3.5">
-                      <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                          row.status === 'Reviewed'
-                            ? 'bg-emerald-50 text-emerald-700'
-                            : 'bg-amber-50 text-[#8E6234]'
-                        }`}
-                      >
-                        {row.status}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5 text-right">
-                      <div className="inline-flex items-center gap-1.5">
-                        {row.status !== 'Reviewed' && (
-                          <button
-                            type="button"
-                            onClick={() => handleMarkReviewed(row.id)}
-                            title="Mark Reviewed"
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2DFD7] text-[#0B0F17] hover:border-[#B4834E] hover:text-[#8E6234]"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteInquiry(row)}
-                          title="Delete Inquiry"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2DFD7] text-red-600 hover:border-red-300 hover:bg-red-50"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {inquiries.length === 0 && (
+                {loadingInquiries && (
                   <tr>
                     <td colSpan={4} className="px-5 py-8 text-center text-sm text-[#5A606D]">
-                      All inquiries cleared.
+                      Loading recent inquiries...
+                    </td>
+                  </tr>
+                )}
+                {!loadingInquiries &&
+                  inquiries.map((row) => (
+                    <tr key={row._id} className="hover:bg-[#FAF8F4]/60">
+                      <td className="px-5 py-3.5">
+                        <p className="font-medium text-[#0B0F17]">{row.name}</p>
+                        <p className="text-xs text-[#5A606D]">
+                          {row.location || row.phone}
+                        </p>
+                      </td>
+                      <td className="px-5 py-3.5 text-xs text-[#2E3440]">
+                        {row.discipline === 'Other' && row.otherDiscipline
+                          ? `Other — ${row.otherDiscipline}`
+                          : row.discipline}
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium capitalize ${
+                            row.status === 'closed'
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : row.status === 'contacted'
+                                ? 'bg-blue-50 text-blue-700'
+                                : 'bg-amber-50 text-[#8E6234]'
+                          }`}
+                        >
+                          {row.status}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3.5 text-right">
+                        <div className="inline-flex items-center gap-1.5">
+                          {row.status === 'new' && (
+                            <button
+                              type="button"
+                              onClick={() => handleMarkContacted(row._id)}
+                              title="Mark Contacted"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2DFD7] text-[#0B0F17] hover:border-[#B4834E] hover:text-[#8E6234]"
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteInquiry(row)}
+                            title="Delete Inquiry"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2DFD7] text-red-600 hover:border-red-300 hover:bg-red-50"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                {!loadingInquiries && inquiries.length === 0 && (
+                  <tr>
+                    <td colSpan={4} className="px-5 py-8 text-center text-sm text-[#5A606D]">
+                      No inquiries yet.
                     </td>
                   </tr>
                 )}

@@ -1,14 +1,32 @@
-import { useState } from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import Footer from './Footer';
-import { isAuthenticated } from '../utils/auth';
+import { isAuthenticated, verifyAdminSession } from '../utils/auth';
+import { adminToast } from '../utils/alerts';
 
 export default function AdminLayout() {
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+    if (!isAuthenticated()) return undefined;
+
+    verifyAdminSession().then((valid) => {
+      if (active && !valid) {
+        adminToast.error('Session expired. Please sign in again.');
+        navigate('/login', { replace: true, state: { from: location } });
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [location, navigate]);
 
   if (!isAuthenticated()) {
     return <Navigate to="/login" replace state={{ from: location }} />;

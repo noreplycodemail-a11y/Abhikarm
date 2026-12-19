@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABHIKARM — Backend API Live</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --panel: rgba(255, 255, 255, 0.035);
+        --border: rgba(255, 255, 255, 0.1);
+        --ink: #f7f6f2;
+        --muted: #9ca3af;
+        --gold: #b4834e;
+        --gold-soft: #e6c59c;
+        --emerald: #34d399;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: 'Jost', system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+      }
+
+      .page-shell {
+        position: relative;
+        min-height: 100dvh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(20px, 4vw, 44px) clamp(20px, 6vw, 72px);
+        overflow: hidden;
+      }
+
+      /* Animated architectural blueprint grid */
+      .blueprint-grid {
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 80px 80px;
+        mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+        animation: gridDrift 32s linear infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Subtle sweeping golden horizon line */
+      .horizon-beam {
+        position: fixed;
+        top: 50%;
+        left: -20%;
+        right: -20%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(180, 131, 78, 0.35) 50%,
+          transparent 100%
+        );
+        animation: beamSweep 8s ease-in-out infinite alternate;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .glow-orb {
+        position: fixed;
+        border-radius: 999px;
+        filter: blur(130px);
+        pointer-events: none;
+        z-index: 0;
+        animation: floatOrb 10s ease-in-out infinite alternate;
+      }
+
+      .glow-orb.one {
+        width: 44vw;
+        height: 44vw;
+        max-width: 520px;
+        max-height: 520px;
+        top: -12%;
+        left: -8%;
+        background: rgba(180, 131, 78, 0.22);
+      }
+
+      .glow-orb.two {
+        width: 42vw;
+        height: 42vw;
+        max-width: 500px;
+        max-height: 500px;
+        bottom: -14%;
+        right: -8%;
+        background: rgba(52, 211, 153, 0.1);
+        animation-delay: -5s;
+      }
+
+      @keyframes gridDrift {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(80px, 80px, 0); }
+      }
+
+      @keyframes beamSweep {
+        0% { transform: translateY(-90px); opacity: 0.25; }
+        100% { transform: translateY(90px); opacity: 0.65; }
+      }
+
+      @keyframes floatOrb {
+        0% { transform: translate3d(0, 0, 0) scale(1); }
+        100% { transform: translate3d(32px, -24px, 0) scale(1.1); }
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes pulseRing {
+        0% { transform: scale(0.95); opacity: 0.9; }
+        70% { transform: scale(2.3); opacity: 0; }
+        100% { transform: scale(2.3); opacity: 0; }
+      }
+
+      @keyframes drawLine {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      /* Header */
+      .top-bar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--gold);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 19px;
+        letter-spacing: 0.06em;
+        box-shadow: 0 12px 30px -8px rgba(180, 131, 78, 0.75);
+      }
+
+      .brand-title {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        color: var(--gold-soft);
+        text-transform: uppercase;
+      }
+
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(52, 211, 153, 0.38);
+        background: rgba(52, 211, 153, 0.08);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--emerald);
+      }
+
+      .dot-wrap {
+        position: relative;
+        width: 9px;
+        height: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dot-ping {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: var(--emerald);
+        animation: pulseRing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+
+      .dot-core {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--emerald);
+      }
+
+      /* Center Hero */
+      .hero {
+        position: relative;
+        z-index: 2;
+        max-width: 920px;
+        margin: auto 0;
+        padding: 40px 0;
+        animation: fadeUp 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--gold-soft);
+      }
+
+      h1 {
+        margin-top: 16px;
+        font-size: clamp(36px, 6.2vw, 72px);
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+      }
+
+      h1 span {
+        display: block;
+        color: var(--gold-soft);
+      }
+
+      .accent-rule {
+        margin-top: 26px;
+        height: 1px;
+        width: 92px;
+        background: var(--gold);
+        transform-origin: left;
+        animation: drawLine 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .lead {
+        margin-top: 22px;
+        max-width: 600px;
+        font-size: clamp(15px, 1.6vw, 18px);
+        font-weight: 300;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .status-strip {
+        margin-top: 34px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        animation: fadeUp 0.85s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .stat-box {
+        min-width: 210px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 22px;
+        backdrop-filter: blur(12px);
+        transition: border-color 0.25s ease, transform 0.25s ease;
+      }
+
+      .stat-box:hover {
+        border-color: rgba(180, 131, 78, 0.6);
+        transform: translateY(-3px);
+      }
+
+      .stat-label {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .stat-value {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .stat-value.ok {
+        color: var(--emerald);
+      }
+
+      .stat-value.warn {
+        color: #fbbf24;
+      }
+
+      .mini-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: currentColor;
+      }
+
+      /* Footer */
+      .footer {
+        position: relative;
+        z-index: 2;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        text-transform: uppercase;
+        animation: fadeUp 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blueprint-grid" aria-hidden="true"></div>
+    <div class="horizon-beam" aria-hidden="true"></div>
+    <div class="glow-orb one" aria-hidden="true"></div>
+    <div class="glow-orb two" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <div class="brand-title">ABHIKARM</div>
+            <div class="brand-sub">The Architect Studio</div>
+          </div>
+        </div>
+
+        <div class="live-pill">
+          <span class="dot-wrap">
+            <span class="dot-ping"></span>
+            <span class="dot-core"></span>
+          </span>
+          <span>Backend API Live</span>
+        </div>
+      </header>
+
+      <main class="hero">
+        <p class="eyebrow">Lucknow · Delhi NCR Architectural Practice</p>
+        <h1>
+          Abhikarm Backend API
+          <span>is Live.</span>
+        </h1>
+        <div class="accent-rule"></div>
+        <p class="lead">
+          Powering studio portfolio experiences, client consultations, and administrative workflows seamlessly behind the scenes.
+        </p>
+
+        <div class="status-strip">
+          <div class="stat-box">
+            <div class="stat-label">Service Status</div>
+            <div class="stat-value ok">
+              <span class="mini-dot"></span>
+              <span>Operational</span>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-label">Database</div>
+            <div class="stat-value <%= dbStatus === 'Connected' ? 'ok' : 'warn' %>">
+              <span class="mini-dot"></span>
+              <span><%= dbStatus %></span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>ABHIKARM Architects · Since 1998</span>
+        <span id="liveClock">Server Time: <%= timestamp %></span>
+      </footer>
+    </div>
+
+    <script>
+      const clockEl = document.getElementById('liveClock');
+      setInterval(() => {
+        clockEl.textContent = 'Server Time: ' + new Date().toLocaleString('en-IN');
+      }, 1000);
+    </script>
+  </body>
+</html>

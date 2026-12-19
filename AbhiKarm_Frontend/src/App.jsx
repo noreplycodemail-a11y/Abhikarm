@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Lenis from 'lenis';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 
 import CustomCursor from './components/CustomCursor';
 import FluidCursor from './components/FluidCursor';
@@ -99,6 +100,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F7F6F2] text-[#0B0F17]">
+      <Toaster
+        position="top-right"
+        containerStyle={{ top: 88, right: 20, zIndex: 9999 }}
+        toastOptions={{ duration: 4200 }}
+      />
       {/* Architectural Scroll Progress Hairline */}
       <motion.div
         aria-hidden="true"
