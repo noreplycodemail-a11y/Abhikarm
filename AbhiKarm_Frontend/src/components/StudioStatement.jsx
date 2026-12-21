@@ -59,15 +59,15 @@ export default function StudioStatement() {
         >
           <div className="mb-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E6234]">
             <span className="h-[1px] w-7 bg-[#B4834E]" />
-            <span>The Practice</span>
+            <span>OUR PHILOSOPHY</span>
           </div>
 
           <h2 className="w-full max-w-none font-display text-[clamp(1.3rem,2.35vw,2.25rem)] leading-[1.3] tracking-[-0.02em] text-[#0B0F17] text-left">
-            At ABHIKARM, we envision and creates spaces{' '}
-            <span className="text-[#8E6234]">that balance human experience,</span>
+            Spaces That Shape the Way We Live.{' '}
+            <span className="text-[#8E6234]">At ABHIKARM, we envision and create spaces that balance human experience, environmental sensitivity, technical precision and architectural permanence.</span>
             <br className="hidden lg:block" />{' '}
-            <span className="text-[#8E6234]">environmental sensitivity,</span>{' '}
-            technical precision and architectural permanence.
+            <span className="text-[#8E6234]">Our approach goes beyond the physical structure </span>{' '}
+            — bringing together people, purpose and place to create environments that inspire, connect and endure.
           </h2>
         </motion.div>
 

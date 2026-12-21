@@ -3,8 +3,8 @@ import PageHero from '../components/PageHero';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { STUDIO_INFO, STUDIO_STATS } from '../data/studioData';
 import { AnimatedNumber } from '../components/StudioStatement';
-import anshuPortrait from '../assets/media/anshu-singh-portrait.jpg';
-import prashantPortrait from '../assets/media/prashant-pal-singh-portrait.jpg';
+import anshuPortrait from '../assets/media/anshu-solo.webp';
+import prashantPortrait from '../assets/media/prashant-solo.webp';
 import pristineTower from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).webp';
 
 function StudioPage({ onOpenContact }) {
@@ -135,15 +135,15 @@ function StudioPage({ onOpenContact }) {
 
           {/* Co-Founder 01: Ar. Anshu Singh */}
           <div>
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Portrait */}
-              <CurtainPlate className="lg:col-span-5">
+              <CurtainPlate className="lg:sticky lg:top-28 lg:col-span-5">
                 <div className="overflow-hidden rounded-2xl border border-[#E2DFD7] bg-[#F7F6F2] p-3">
                   <div className="overflow-hidden rounded-xl bg-[#E4E1D9]">
                     <img
                       src={anshuPortrait}
                       alt="Ar. Anshu Singh — Architect & Urban Planner, Co-Founder of Abhikarm"
-                      className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+                      className="aspect-[3/2] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
                     />
                   </div>
                 </div>
@@ -241,7 +241,7 @@ function StudioPage({ onOpenContact }) {
 
           {/* Co-Founder 02: Ar. Prashant Pal Singh */}
           <div className="mt-16 border-t border-[#E2DFD7] pt-16 md:mt-24 md:pt-20">
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Bio, Pioneer Note & Core Expertise */}
               <RevealBlock delay={0.06} className="order-2 lg:order-1 lg:col-span-7">
                 <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
@@ -298,13 +298,13 @@ function StudioPage({ onOpenContact }) {
               </RevealBlock>
 
               {/* Portrait */}
-              <CurtainPlate delay={0.1} className="order-1 lg:order-2 lg:col-span-5">
+              <CurtainPlate delay={0.1} className="order-1 lg:sticky lg:top-28 lg:order-2 lg:col-span-5">
                 <div className="overflow-hidden rounded-2xl border border-[#E2DFD7] bg-[#F7F6F2] p-3">
                   <div className="overflow-hidden rounded-xl bg-[#E4E1D9]">
                     <img
                       src={prashantPortrait}
                       alt="Ar. Prashant Pal Singh — Co-Founder & Principal Architect of Abhikarm"
-                      className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+                      className="aspect-[3/2] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
                     />
                   </div>
                 </div>

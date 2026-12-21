@@ -45,11 +45,14 @@ export default function DisciplinesIndex({
             <div>
               <div className="mb-3 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase text-[#8E6234]">
                 <span className="h-[1px] w-7 bg-[#B4834E]" />
-                <span>What We Do</span>
+                <span>Our Expertise</span>
               </div>
-              <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.06] tracking-[-0.02em] text-[#0B0F17]">
-                Five Core Disciplines
-              </h2>
+             <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.06] tracking-[-0.02em] text-[#0B0F17]">
+  Five disciplines,{" "}
+  <span className="font-serif italic text-[#B49A7A]">
+    one shared vision.
+  </span>
+</h2>
             </div>
           </div>
         )}

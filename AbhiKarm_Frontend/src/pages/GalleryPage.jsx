@@ -77,14 +77,11 @@ function GalleryPage({ onOpenContact }) {
                     decoding="async"
                     className="transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#070A10]/80 via-[#070A10]/5 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-[#070A10]/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <span className="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 border border-white/25 bg-[#0B0F17]/75 px-3 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:border-[#B4834E] group-hover:bg-[#B4834E] group-hover:opacity-100">
                     <Expand className="h-3 w-3" />
                     <span>View</span>
                   </span>
-                  <figcaption className="absolute inset-x-0 bottom-0 z-10 p-5 text-sm leading-relaxed text-white md:p-6">
-                    {item.caption}
-                  </figcaption>
                 </figure>
               </button>
             </CurtainPlate>
