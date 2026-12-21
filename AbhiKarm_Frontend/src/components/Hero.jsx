@@ -122,8 +122,8 @@ export default function Hero({ ready, onOpenContact }) {
           className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
         />
 
-        <div className="absolute inset-0 bg-[#070A10]/35 md:bg-[#070A10]/20" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070A10]/45 via-[#070A10]/25 via-[45%] to-[#070A10]/80 md:from-[#070A10]/25 md:via-transparent md:to-[#070A10]/60" />
+        <div className="absolute inset-0 bg-[#070A10]/28 backdrop-blur-[1.25px] md:bg-[#070A10]/22" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070A10]/40 via-[#070A10]/25 via-[48%] to-[#070A10]/75 md:from-[#070A10]/26 md:via-[#070A10]/22 md:to-[#070A10]/60" />
 
         {/* Dynamic dimming overlay */}
         <motion.div

@@ -62,12 +62,12 @@ export default function StudioStatement() {
             <span>The Practice</span>
           </div>
 
-          <h2 className="w-full max-w-none font-display text-[clamp(1.35rem,2.6vw,2.5rem)] leading-[1.25] tracking-[-0.025em] text-[#0B0F17] text-left md:text-justify">
-           At ABHIKARM, we envision and creates spaces{' '}
-            <span className="text-[#8E6234]">
-              that balance human experience, environmental sensitivity,
-            </span>
-           technical precision and architectural permanence.
+          <h2 className="w-full max-w-none font-display text-[clamp(1.3rem,2.35vw,2.25rem)] leading-[1.3] tracking-[-0.02em] text-[#0B0F17] text-left">
+            At ABHIKARM, we envision and creates spaces{' '}
+            <span className="text-[#8E6234]">that balance human experience,</span>
+            <br className="hidden lg:block" />{' '}
+            <span className="text-[#8E6234]">environmental sensitivity,</span>{' '}
+            technical precision and architectural permanence.
           </h2>
         </motion.div>
 

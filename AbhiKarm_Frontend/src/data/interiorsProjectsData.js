@@ -30,6 +30,14 @@ import voda9 from '../assets/interiors/vodafone/09-office-view.webp';
 // D.K. Singh Residence Terrace Lounge
 import dkTerraceLounge from '../assets/interiors/dk-singh/01-terrace-lounge.webp';
 
+// Banquet Sarojini Nagar Interiors
+import banquetInt1 from '../assets/interiors/banquet-sarojini-nagar/01-banquet.webp';
+import banquetInt2 from '../assets/interiors/banquet-sarojini-nagar/02-banquet.webp';
+import banquetInt3 from '../assets/interiors/banquet-sarojini-nagar/03-banquet.webp';
+import banquetInt4 from '../assets/interiors/banquet-sarojini-nagar/04-banquet.webp';
+import banquetInt5 from '../assets/interiors/banquet-sarojini-nagar/05-banquet.webp';
+import banquetInt8 from '../assets/interiors/banquet-sarojini-nagar/08-banquet.webp';
+
 export const INTERIORS_PROJECTS = [
   {
     id: 'pankaj-singh-residence-interiors',
@@ -41,7 +49,7 @@ export const INTERIORS_PROJECTS = [
     titleSub: 'Bespoke Villa Interiors, Ansal',
     verticalTag: 'INTERIORS',
     location: 'Ansal API, Lucknow',
-    category: 'Interiors',
+    category: 'Interior',
     area: 'Multi-Level Luxury Residence',
     year: 'Interior Visualization',
     image: pankaj4,
@@ -90,7 +98,7 @@ export const INTERIORS_PROJECTS = [
     titleSub: 'Contemporary Home Interiors',
     verticalTag: 'INTERIORS',
     location: 'Lucknow, Uttar Pradesh',
-    category: 'Interiors',
+    category: 'Interior',
     area: '3 BHK Contemporary Residence',
     year: 'Interior Visualization',
     image: raju1,
@@ -139,7 +147,7 @@ export const INTERIORS_PROJECTS = [
     titleSub: 'Workplace & Breakout Interiors',
     verticalTag: 'INTERIORS',
     location: 'Lucknow, Uttar Pradesh',
-    category: 'Interiors',
+    category: 'Interior',
     area: 'Multi-Zone Corporate Workspace',
     year: 'Completed',
     image: voda1,
@@ -190,7 +198,7 @@ export const INTERIORS_PROJECTS = [
     titleSub: 'Sky-Lit Pergola & Deck Interiors',
     verticalTag: 'INTERIORS',
     location: 'Lucknow, Uttar Pradesh',
-    category: 'Interiors',
+    category: 'Interior',
     area: 'Semi-Open Terrace Pavilion',
     year: 'Completed',
     image: dkTerraceLounge,
@@ -226,6 +234,84 @@ export const INTERIORS_PROJECTS = [
       'Slip-resistant fluted wood-composite deck flooring transitioned cleanly onto terrace turf',
       'Concealed recessed LED spot and perimeter cove wash highlighting textured travertine wall niches',
     ],
+  },
+  {
+    id: 'banquet-sarojini-nagar-interiors',
+    slug: 'banquet-sarojini-nagar-interiors',
+    detailRoute: '/work/banquet-sarojini-nagar-interiors',
+    index: '24 / BANQUET INTERIORS',
+    title: 'Banquet Hall Interiors, Sarojini Nagar',
+    titleMain: 'Sarojini Nagar Banquet',
+    titleSub: 'CNC Jaali & Cove Interiors, Lucknow',
+    verticalTag: 'INTERIORS',
+    location: 'Sarojini Nagar, Lucknow',
+    category: 'Interior',
+    area: 'Multi-Hall Celebration Interiors',
+    year: 'Executed Interiors',
+    image: banquetInt3,
+    summary:
+      'Executed hospitality interior fit-out featuring backlit floral CNC jaali feature walls, walnut timber pier cladding, recessed multi-zone RGB cove false ceilings, and cassette HVAC integration.',
+    deliverables: ['Banquet Interior Design', 'CNC Backlit Wall Panels', 'Acoustic Ceiling & Lighting'],
+    typology: 'Hospitality & Celebration Hall Interiors',
+    clientLabel: 'Banquet Hall, Sarojini Nagar',
+    briefHeading:
+      'High-impact event hall interiors pairing illuminated CNC wall screens, warm timber columns, and dynamic cove ceilings.',
+    briefBody:
+      'Executed on-site in Sarojini Nagar, Lucknow, the banquet hall interior anchors column bays with chamfered dark-walnut timber piers and mirrored display alcoves alternating with backlit floral CNC jaali screens. Overhead, stepped POP false-ceiling coffers conceal vibrant ambient LED coves and high-capacity cassette cooling units across expansive Italian-look polished marble floors.',
+    stats: [
+      { icon: 'location', value: 'Sarojini Nagar', label: 'Lucknow banquet venue' },
+      { icon: 'building', value: 'Event Halls', label: 'Column-integrated timber & mirror piers' },
+      { icon: 'layers', value: 'Backlit CNC', label: 'Floral wall screens & multi-tier coves' },
+      { icon: 'sparkles', value: 'Executed Site', label: 'Real on-site fit-out photographs' },
+    ],
+    galleryHeading: 'On-site interior execution & lighting details',
+    gallerySubheading: 'Photographs from Sarojini Nagar showing CNC jaali panels, stepped cove ceilings, and pier paneling.',
+    gallery: [
+      {
+        src: banquetInt3,
+        group: 'Main Hall',
+        title: 'Main Banquet Hall & Backlit Jaali Wall Rhythm',
+        caption: 'Alternating chamfered timber piers and illuminated floral CNC screens beneath cassette-cooled coffered ceilings.',
+      },
+      {
+        src: banquetInt8,
+        group: 'Wall Details',
+        title: 'Backlit Floral CNC Wall Feature',
+        caption: 'Close-up of laser-cut floral screen backlit uniformly inside a gloss dark timber frame.',
+      },
+      {
+        src: banquetInt4,
+        group: 'Ceiling & Lighting',
+        title: 'Multi-Tier Cove Ceiling & CNC Cutouts',
+        caption: 'Layered geometric ceiling recesses with tunable RGB ambient cove illumination and spot washes.',
+      },
+      {
+        src: banquetInt2,
+        group: 'Main Hall',
+        title: 'Mirrored Alcoves & Feature Screens',
+        caption: 'Chamfered column alcoves framed in warm timber veneers along the polished floor bay.',
+      },
+      {
+        src: banquetInt5,
+        group: 'Main Hall',
+        title: 'Pre-Function & Main Hall Perspective',
+        caption: 'Continuous glossy marble flooring and stepped ceiling strips leading toward the glazed entry.',
+      },
+      {
+        src: banquetInt1,
+        group: 'Ceiling & Lighting',
+        title: 'Entry Lobby Cove & Timber Trim Detail',
+        caption: 'Executed ceiling cove profile and recessed downlight geometry at the arrival bay.',
+      },
+    ],
+    programme: [
+      'Laser-cut backlit floral CNC feature panels recessed neatly between structural piers',
+      'Chamfered walnut-laminate pier cladding with illuminated display mirror niches',
+      'Stepped acoustic POP false ceiling integrating tunable RGB cove bands and cassette AC',
+      'High-gloss marble-finish vitrified flooring across column-free event bays',
+    ],
+    ctaEyebrow: 'Banquet & Hospitality Interiors',
+    ctaHeading: 'Designing banquet halls, lounges, or bespoke hospitality interiors?',
   },
 ];
 

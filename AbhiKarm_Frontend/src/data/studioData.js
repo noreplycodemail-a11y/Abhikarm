@@ -18,7 +18,6 @@ import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.webp';
 import civicComplex from '../assets/portfolio/civic-complex.webp';
 import corporateHub from '../assets/portfolio/corporate-hub.webp';
 import infraHq from '../assets/portfolio/infra-hq.webp';
-import executiveSuite from '../assets/portfolio/executive-suite.webp';
 import sportsCanttCover from '../assets/pdf-projects/sports-cantt-cover.webp';
 import gangaSinchaiCover from '../assets/pdf-projects/ganga-sinchai-cover.webp';
 import csjmHero from '../assets/csjm/facade-opt4-main.webp';
@@ -38,6 +37,9 @@ import { KENDRIYA_VIDYALAYA_PROJECTS } from './kendriyaVidyalayaData';
 import { INTERIORS_PROJECTS } from './interiorsProjectsData';
 import { HEALTH_PROJECTS } from './healthProjectsData';
 import { MODEL_TEHSIL_PROJECT } from './governmentProjectsData';
+import { INDUSTRIAL_PROJECTS } from './industrialProjectsData';
+import { LANDSCAPING_PROJECTS } from './landscapingProjectsData';
+import { URBAN_PLANNING_PROJECTS } from './urbanPlanningProjectsData';
 import kvBadamalheraHero from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-01-hero.webp';
 import brijeshDoubleLobby from '../assets/residential/brijesh ji residence/double height lobby 1.webp';
 import anandaBhimtalHero from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/1.webp';
@@ -156,7 +158,7 @@ export const FEATURED_PROJECTS = [
     title: 'Community Centre, CSJM University',
     verticalTag: 'INSTITUTIONAL',
     location: 'Kanpur, Uttar Pradesh',
-    category: 'Architecture',
+    category: 'Institutional',
     isGovernment: true,
     area: '3,713.9 Sqm.',
     year: 'Concept Proposal',
@@ -173,7 +175,7 @@ export const FEATURED_PROJECTS = [
     title: 'Ganga Sinchai Bhawan',
     verticalTag: 'INSTITUTIONAL',
     location: 'Thelibagh, Lucknow',
-    category: 'Architecture',
+    category: 'Government Projects',
     isGovernment: true,
     area: 'G+4 Institutional Building',
     year: 'Revised Project 2026',
@@ -190,7 +192,7 @@ export const FEATURED_PROJECTS = [
     title: 'Sports Centre, Cantt',
     verticalTag: 'SPORTS',
     location: 'Cantonment, Lucknow',
-    category: 'Sports',
+    category: 'Government Projects',
     isGovernment: true,
     area: '16,324.26 sq.m',
     year: 'Concept Proposal',
@@ -206,7 +208,7 @@ export const FEATURED_PROJECTS = [
     title: 'Multilevel Robotic Parking, Cantt',
     verticalTag: 'INFRASTRUCTURE',
     location: 'Sadar Bazaar, Lucknow',
-    category: 'Commercial',
+    category: 'Government Projects',
     isGovernment: true,
     area: '2,098.90 Sqm.',
     year: 'Concept Proposal',
@@ -222,7 +224,7 @@ export const FEATURED_PROJECTS = [
     title: 'Proposed War Museum, Lucknow',
     verticalTag: 'CULTURAL',
     location: 'Lucknow, Uttar Pradesh',
-    category: 'Architecture',
+    category: 'Government Projects',
     isGovernment: true,
     area: '31.135 Acres',
     year: 'Concept Proposal',
@@ -236,20 +238,9 @@ export const FEATURED_PROJECTS = [
   ...COMMERCIAL_PROJECTS,
   ...INTERIORS_PROJECTS,
   ...HEALTH_PROJECTS,
-  {
-    id: 'executive-interiors',
-    index: '24 / EXECUTIVE INTERIORS',
-    title: 'Corporate & Lounge Interiors',
-    verticalTag: 'INTERIORS',
-    location: 'Kanpur, Uttar Pradesh',
-    category: 'Interiors',
-    area: '12,000 sq.ft',
-    year: 'Completed',
-    image: executiveSuite,
-    summary:
-      'Fluted walnut wall paneling, honed stone surfaces, concealed perimeter ceiling coves, and acoustic workspace planning.',
-    deliverables: ['Interior Architecture', 'Lighting Design', 'Custom Joinery'],
-  },
+  ...INDUSTRIAL_PROJECTS,
+  ...LANDSCAPING_PROJECTS,
+  ...URBAN_PLANNING_PROJECTS,
   ...RESIDENTIAL_PROJECTS,
   // {
   //   id: 'public-infrastructure',

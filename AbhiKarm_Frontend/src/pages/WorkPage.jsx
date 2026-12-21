@@ -2,11 +2,24 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import PageHero from '../components/PageHero';
+import SmartImage from '../components/SmartImage';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { FEATURED_PROJECTS } from '../data/studioData';
 import workHeroImg from '../assets/csjm/facade-opt4-main.webp';
 
-const PROJECT_CATEGORIES = ['All', ...new Set(FEATURED_PROJECTS.map((project) => project.category))];
+const PROJECT_CATEGORIES = [
+  'All',
+  'Commercial',
+  'Government Projects',
+  'Health',
+  'Hospitality',
+  'Industrial',
+  'Institutional',
+  'Interior',
+  'Landscaping',
+  'Residential',
+  'Urban Planning',
+];
 
 function WorkPage({ onOpenContact, onSelectProject }) {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -54,7 +67,7 @@ function WorkPage({ onOpenContact, onSelectProject }) {
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   aria-pressed={isActive}
-                  className={`shrink-0 whitespace-nowrap border px-3 py-2 font-mono text-[10px] font-medium tracking-[0.07em] uppercase transition-all xl:px-3.5 xl:text-[10.5px] ${
+                  className={`shrink-0 whitespace-nowrap border px-2.5 py-2 font-mono text-[10px] font-medium tracking-[0.05em] uppercase transition-all xl:px-3 ${
                     isActive
                       ? 'border-[#B4834E] bg-[#B4834E] text-white shadow-sm'
                       : 'border-[#C5BEB0] bg-[#FAF8F4] text-[#0B0F17] hover:border-[#0B0F17] hover:bg-[#0B0F17] hover:text-white'
@@ -72,16 +85,16 @@ function WorkPage({ onOpenContact, onSelectProject }) {
             const cardInner = (
               <>
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#E4E1D9]">
-                  <img
+                  <SmartImage
                     src={project.image}
                     alt={project.title}
                     loading="lazy"
-                    className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                      project.imagePositionClass || 'object-center'
-                    }`}
+                    decoding="async"
+                    positionClass={project.imagePositionClass || 'object-center'}
+                    className="transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
-                  <span className="absolute bottom-5 left-5 font-mono text-[10px] tracking-[0.16em] text-white uppercase">
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#070A10]/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
+                  <span className="absolute bottom-5 left-5 z-10 font-mono text-[10px] tracking-[0.16em] text-white uppercase">
                     View project <span aria-hidden="true">↗</span>
                   </span>
                 </div>

@@ -83,9 +83,22 @@ import hestiaEnt from '../assets/residential/Housing/Hestia/ent..webp';
 import hestiaSide1 from '../assets/residential/Housing/Hestia/side 1.webp';
 import hestiaSide2 from '../assets/residential/Housing/Hestia/side 2.webp';
 
-// United Infracity — United Orchid Heights
-import unitedOrchidCorner from '../assets/residential/Housing/United Infracity/01-corner-elevation.webp';
-import unitedOrchidPark from '../assets/residential/Housing/United Infracity/02-golden-hour-park.webp';
+// United Infracity — United Orchid Heights (Official Brochure Assets)
+import unitedOrchidFront from '../assets/residential/Housing/United Infracity/01-front-elevation.webp';
+import unitedOrchidCorner from '../assets/residential/Housing/United Infracity/02-corner-elevation.webp';
+import unitedOrchidAerial from '../assets/residential/Housing/United Infracity/03-aerial-solar-campus.webp';
+import unitedOrchidColonnade from '../assets/residential/Housing/United Infracity/04-podium-colonnade.webp';
+import unitedOrchidGate from '../assets/residential/Housing/United Infracity/05-gated-entrance.webp';
+import unitedOrchidPool from '../assets/residential/Housing/United Infracity/06-swimming-pool.webp';
+import unitedOrchidBanquet from '../assets/residential/Housing/United Infracity/07-banquet-hall.webp';
+import unitedOrchidEv from '../assets/residential/Housing/United Infracity/08-ev-charging-plaza.webp';
+import unitedOrchidGames from '../assets/residential/Housing/United Infracity/09-indoor-games-lounge.webp';
+import unitedOrchidGym from '../assets/residential/Housing/United Infracity/10-modern-gymnasium.webp';
+import unitedOrchidLiving from '../assets/residential/Housing/United Infracity/11-apartment-living.webp';
+import unitedOrchidBedroom from '../assets/residential/Housing/United Infracity/12-apartment-bedroom.webp';
+import unitedOrchidFirstPlan from '../assets/residential/Housing/United Infracity/13-first-floor-plan.webp';
+import unitedOrchidTypicalPlan from '../assets/residential/Housing/United Infracity/14-typical-floor-plan.webp';
+import unitedOrchidLocationMap from '../assets/residential/Housing/United Infracity/15-location-map.webp';
 
 // O. P. Singh Residence
 import opSingh1 from '../assets/residential/o.p.singh/view 1.webp';
@@ -157,14 +170,21 @@ import sarojiniFullSheet from '../assets/residential/SAROJININAGAR A17/SAROJINI 
 import sarojiniWriteup1 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/write up 24-06-2016-1.webp';
 import sarojiniWriteup2 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/write up 24-06-2016-2.webp';
 
+// Officers Residences, Nishatganj
+import officersFront from '../assets/residential/officers-residences-nishatganj/05-campus-perspective.webp';
+import officersAerial from '../assets/residential/officers-residences-nishatganj/03-facade-render.webp';
+import officersMaster3d from '../assets/residential/officers-residences-nishatganj/04-site-master-plan.webp';
+import officersPlanDuplex from '../assets/residential/officers-residences-nishatganj/01-3d-campus-view.webp';
+import officersPlanBlock from '../assets/residential/officers-residences-nishatganj/02-3d-towers-perspective.webp';
+
 export const RESIDENTIAL_PROJECTS = [
   {
     id: 'brijesh-ji-residence',
     slug: 'brijesh-ji-residence',
     detailRoute: '/work/brijesh-ji-residence',
     index: '21 / BESPOKE RESIDENCE',
-    title: 'Brijesh Residence, Lucknow',
-    titleMain: 'Brijesh Residence',
+    title: 'Brijesh Ji Residence',
+    titleMain: 'Brijesh Ji Residence',
     titleSub: 'Lucknow, U.P.',
     verticalTag: 'RESIDENTIAL',
     location: 'Lucknow, Uttar Pradesh',
@@ -212,7 +232,7 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'rajesh-singh-residence',
     detailRoute: '/work/rajesh-singh-residence',
     index: '22 / BRICK & TIMBER VILLA',
-    title: 'Rajesh Singh Residence, Lucknow',
+    title: 'Rajesh Singh',
     titleMain: 'Rajesh Singh',
     titleSub: 'Residence, Lucknow',
     verticalTag: 'RESIDENTIAL',
@@ -299,7 +319,7 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'dr-sandeep-tiwari-residence',
     detailRoute: '/work/dr-sandeep-tiwari-residence',
     index: '23 / ARCHED URBAN VILLA',
-    title: 'Dr. Sandeep Tiwari Residence',
+    title: 'Dr. Sandeep Tiwari',
     titleMain: 'Dr. Sandeep Tiwari',
     titleSub: 'Residence',
     verticalTag: 'RESIDENTIAL',
@@ -358,8 +378,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'd-k-singh-residence',
     detailRoute: '/work/d-k-singh-residence',
     index: '24 / VIPUL KHAND VILLA',
-    title: 'D. K. Singh Villa, Vipul Khand',
-    titleMain: 'D. K. Singh Villa',
+    title: 'D K Singh',
+    titleMain: 'D K Singh',
     titleSub: 'Vipul Khand, Lucknow',
     verticalTag: 'RESIDENTIAL',
     location: 'Vipul Khand, Gomti Nagar, Lucknow',
@@ -416,8 +436,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'sarojini-nagar-a17-villa',
     detailRoute: '/work/sarojini-nagar-a17-villa',
     index: '25 / NEOCLASSICAL ESTATE',
-    title: 'Sangeeta Singh Villa, Sarojini Nagar',
-    titleMain: 'Sangeeta Singh Villa',
+    title: 'Sarojini Nagar A17',
+    titleMain: 'Sarojini Nagar A17',
     titleSub: 'Sarojini Nagar, Lucknow',
     verticalTag: 'RESIDENTIAL',
     location: 'Sarojini Nagar, Lucknow',
@@ -478,8 +498,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'hardoi-residence',
     detailRoute: '/work/hardoi-residence',
     index: '26 / CLASSICAL ESTATE',
-    title: 'Classical Villa, Hardoi',
-    titleMain: 'Classical Villa',
+    title: 'Hardoi Residence',
+    titleMain: 'Hardoi Residence',
     titleSub: 'Hardoi, Uttar Pradesh',
     verticalTag: 'RESIDENTIAL',
     location: 'Hardoi, Uttar Pradesh',
@@ -539,8 +559,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'chitrakoot-residence',
     detailRoute: '/work/chitrakoot-residence',
     index: '27 / CLASSICAL MANSION',
-    title: 'Neoclassical Residence, Chitrakoot',
-    titleMain: 'Neoclassical Residence',
+    title: 'Chitrakoot Residence',
+    titleMain: 'Chitrakoot Residence',
     titleSub: 'Chitrakoot, U.P.',
     verticalTag: 'RESIDENTIAL',
     location: 'Chitrakoot, Uttar Pradesh',
@@ -589,8 +609,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'residence-ansal-pankaj-singh',
     detailRoute: '/work/residence-ansal-pankaj-singh',
     index: '28 / ANSAL CONTEMPORARY',
-    title: 'Pankaj Singh Residence, Ansal',
-    titleMain: 'Pankaj Singh Residence',
+    title: 'Residence at Ansal for Shri Pankaj Singh',
+    titleMain: 'Residence at Ansal for Shri Pankaj Singh',
     titleSub: 'Ansal API, Lucknow',
     verticalTag: 'RESIDENTIAL',
     location: 'Ansal API, Lucknow',
@@ -639,8 +659,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'residence-aliganj-rati-vyas',
     detailRoute: '/work/residence-aliganj-rati-vyas',
     index: '29 / ALIGANJ MODERN',
-    title: 'Rati Vyas Residence, Aliganj',
-    titleMain: 'Rati Vyas Residence',
+    title: 'Residence at Aliganj for Rati Vyas',
+    titleMain: 'Residence at Aliganj for Rati Vyas',
     titleSub: 'Aliganj, Lucknow',
     verticalTag: 'RESIDENTIAL',
     location: 'Aliganj, Lucknow',
@@ -689,8 +709,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'residence-bangla-bazaar',
     detailRoute: '/work/residence-bangla-bazaar',
     index: '30 / JAALI & CONCRETE',
-    title: 'Bangla Bazaar Residence, Lucknow',
-    titleMain: 'Bangla Bazaar',
+    title: 'Residence at Bangla Bazaar',
+    titleMain: 'Residence at Bangla Bazaar',
     titleSub: 'Residence, Lucknow',
     verticalTag: 'RESIDENTIAL',
     location: 'Bangla Bazaar, Lucknow',
@@ -737,7 +757,7 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'o-p-singh-residence',
     detailRoute: '/work/o-p-singh-residence',
     index: '31 / CORNER FRAME VILLA',
-    title: 'O. P. Singh Residence',
+    title: 'O. P. Singh',
     titleMain: 'O. P. Singh',
     titleSub: 'Residence',
     verticalTag: 'RESIDENTIAL',
@@ -787,7 +807,7 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'hestia-housing-lucknow',
     detailRoute: '/work/hestia-housing-lucknow',
     index: '32 / GROUP HOUSING',
-    title: 'Hestia Group Housing, Lucknow',
+    title: 'Hestia Housing',
     titleMain: 'Hestia Housing',
     titleSub: 'Gomti Nagar Ext., Lucknow',
     verticalTag: 'HOUSING',
@@ -837,8 +857,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'affordable-housing-loni-ghaziabad',
     detailRoute: '/work/affordable-housing-loni-ghaziabad',
     index: '33 / MASS HOUSING',
-    title: 'Affordable Housing, Loni',
-    titleMain: 'Affordable Housing',
+    title: 'Affordable Housing, Loni, Ghaziabad',
+    titleMain: 'Affordable Housing, Loni',
     titleSub: 'Loni, Ghaziabad',
     verticalTag: 'HOUSING',
     location: 'Loni, Ghaziabad (NCR)',
@@ -884,8 +904,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'cottage-in-ranikhet',
     detailRoute: '/work/cottage-in-ranikhet',
     index: '34 / HIMALAYAN COTTAGE',
-    title: 'Hill Cottage, Ranikhet',
-    titleMain: 'Hill Cottage',
+    title: 'Cottage in Ranikhet',
+    titleMain: 'Cottage in Ranikhet',
     titleSub: 'Ranikhet, Uttarakhand',
     verticalTag: 'HILL COTTAGE',
     location: 'Ranikhet, Uttarakhand',
@@ -934,8 +954,8 @@ export const RESIDENTIAL_PROJECTS = [
     slug: 'resort-at-dhanachuli',
     detailRoute: '/work/resort-at-dhanachuli',
     index: '35 / DHANACHULI VILLA',
-    title: 'Mountain Villa, Dhanachuli',
-    titleMain: 'Mountain Villa',
+    title: 'Resort at Dhanachuli',
+    titleMain: 'Resort at Dhanachuli',
     titleSub: 'Dhanachuli, Nainital',
     verticalTag: 'HILL VILLA',
     location: 'Dhanachuli, Nainital (U.K.)',
@@ -986,53 +1006,205 @@ export const RESIDENTIAL_PROJECTS = [
     index: '36 / GROUP HOUSING',
     title: 'United Orchid Heights — United Infracity',
     titleMain: 'United Orchid Heights',
-    titleSub: 'United Infracity · High-Rise Residences',
+    titleSub: 'Vrindavan Yojana Phase-1 · Lucknow',
     verticalTag: 'GROUP HOUSING',
-    location: 'Lucknow, Uttar Pradesh',
+    location: 'Plot No. 6C/GH-2, Vrindavan Yojana Phase-1, Lucknow',
     category: 'Residential',
-    area: 'Multi-Tower G+14 Group Housing',
-    year: '3D Proposal',
-    image: unitedOrchidCorner,
+    area: '5,301 sq. m. · 15-Storey Tower (180 Residences)',
+    year: 'Launched Nov 2026',
+    image: unitedOrchidFront,
     summary:
-      'High-rise twin-wing residential towers for United Infracity featuring continuous wrap-around glass balconies, classical cornice crowns, palm-lined arterial frontage, and an ornamental gated podium entrance.',
-    deliverables: ['High-Rise Group Housing', 'Facade & Elevation Design', '3D Visualization'],
-    typology: 'High-Rise Residential Group Housing',
-    clientLabel: 'United Infracity · United Orchid Heights',
+      'A 15-storey residential development by United Infracity Pvt. Ltd. (Awasthi Group) across 5,301 sq. m. in Vrindavan Yojana Phase-1, Lucknow — comprising 180 residences (2 BHK, 3 BHK & 3 BHK+Study) with swimming pool, clubhouse, EV charging, and rooftop solar.',
+    deliverables: ['Group Housing Architecture', 'Unit & Floor Planning', '3D Visualization & Amenities'],
+    typology: '15-Storey Residential Group Housing',
+    clientLabel: 'United Infracity Private Limited (Awasthi Group)',
     briefHeading:
-      'Clean neoclassical verticality and generous cantilevered balconies anchored by a grand palm-lined gated enclave.',
+      'Where thoughtful living rises higher — 180 spacious 2 BHK, 3 BHK & 3 BHK+Study residences around a podium pool and grand clubhouse.',
     briefBody:
-      'Designed for United Infracity as United Orchid Heights, this high-rise group housing commission pairs warm sandstone-toned cantilevered balcony decks and toughened glass railings with bold classicist roof cornices and recessed corner bays. At street level, a rhythmic perimeter arcade with wrought-iron entrance gates, stone guard pylons, and illuminated crest signage opens toward manicured foreground parkland and podium amenities.',
+      'Located at Plot No. 6C/GH-2, Vrindavan Yojana Phase-1, Lucknow (UP RERA: UPRERAPRJ593231/11/2026), United Orchid Heights spans 5,301 sq. m. inside a single 15-storey residential tower housing 180 residences. Designed around comfort, natural daylight, and seamless urban connectivity—5 minutes from Shaheed Path and 10–15 minutes from CCS Airport, Transport Nagar Metro, SGPGI, and Lulu Mall—the project integrates podium swimming pool decks, a double-height colonnade clubhouse, banquet hall, indoor games lounge, gymnasium, kids park, covered parking, and EV charging bays.',
     stats: [
-      { icon: 'location', value: 'Lucknow, U.P.', label: 'High-rise urban residential enclave' },
-      { icon: 'building', value: 'G+14 Towers', label: 'Twin high-rise residential wings' },
-      { icon: 'layers', value: 'Wrap Balconies', label: 'Continuous corner decks & glass rails' },
-      { icon: 'sparkles', value: '2 Perspectives', label: 'Street corner & golden-hour park views' },
+      { icon: 'location', value: 'Vrindavan Yojana-1', label: 'Plot 6C/GH-2 · 5 min from Shaheed Path' },
+      { icon: 'building', value: '5,301 sq. m.', label: '15-storey tower · 180 total residences' },
+      { icon: 'layers', value: '2 / 3 BHK + S', label: '83.34 to 116.21 sq. m. carpet + wide balconies' },
+      { icon: 'sparkles', value: 'UP RERA Reg.', label: 'UPRERAPRJ593231/11/2026 · 04-Nov-2026' },
     ],
-    galleryHeading: 'Tower exterior & skyline perspectives',
-    gallerySubheading: 'Daylight street-corner entrance approach alongside a golden-hour park view framing the twin towers.',
+    galleryHeading: 'Brochure visuals, amenities, interiors & floor plans',
+    gallerySubheading:
+      'Official architectural renders, podium clubhouse & pool views, apartment interiors, 1st & typical floor plans, and Lucknow connectivity map.',
     gallery: [
+      {
+        src: unitedOrchidFront,
+        group: 'Exterior',
+        title: 'Grand Front Elevation & Palm Arcade',
+        caption: 'Full 15-storey residential tower facade featuring wide wrap-around balconies, classical cornice crowns, and arched ground podium colonnade.',
+      },
       {
         src: unitedOrchidCorner,
         group: 'Exterior',
-        title: 'Main Street Corner & Ornamental Gated Entry',
-        caption: 'Corner elevation showcasing the twin G+14 towers, continuous projecting balconies, classical cornice crown, and palm-lined entrance gates.',
+        title: 'Street Corner Perspective & Gated Entrance',
+        caption: 'Articulated corner massing overlooking the illuminated United Orchid Heights entrance signage and wrought-iron boundary gates.',
       },
       {
-        src: unitedOrchidPark,
+        src: unitedOrchidAerial,
         group: 'Exterior',
-        title: 'Golden-Hour Parkland & Skyline Elevation',
-        caption: 'Warm sunset illumination across sandstone balcony fascias overlooking landscaped foreground gardens and walking paths.',
+        title: 'Aerial Campus Massing & Rooftop Solar',
+        caption: 'Top-down perspective showing the U-shaped twin-court building profile, rooftop solar photovoltaic arrays, internal driveways, and kids park.',
+      },
+      {
+        src: unitedOrchidColonnade,
+        group: 'Exterior',
+        title: 'Double-Height Podium Colonnade Promenade',
+        caption: 'Arched ground-level classical colonnade framing pedestrian walkways, clubhouse glazing, and landscaped play courts.',
+      },
+      {
+        src: unitedOrchidGate,
+        group: 'Exterior',
+        title: 'Gated Security Entry & Guard Cabin',
+        caption: 'Manned boom-barrier entry gate with stilt-level drive access and CCTV-monitored perimeter arrival court.',
+      },
+      {
+        src: unitedOrchidPool,
+        group: 'Amenities',
+        title: 'Podium Swimming Pool & Sun Deck',
+        caption: 'First-floor podium swimming pool (+00/+1200 LVL deck) with dedicated kids pool, poolside loungers, and change rooms.',
+      },
+      {
+        src: unitedOrchidBanquet,
+        group: 'Amenities',
+        title: 'Grand Clubhouse & Banquet Hall',
+        caption: 'Double-height banquet venue with tall arched openings, coffered ceiling lighting, and direct view of landscaped podium lawns.',
+      },
+      {
+        src: unitedOrchidEv,
+        group: 'Amenities',
+        title: 'EV Charging Station Plaza',
+        caption: 'Dedicated electric-vehicle charging bays integrated along the gated compound driveway for clean residential mobility.',
+      },
+      {
+        src: unitedOrchidGames,
+        group: 'Amenities',
+        title: 'Indoor Games & Recreation Lounge',
+        caption: 'Clubhouse games zone fitted for billiards, table tennis, chess, foosball, and resident social gatherings.',
+      },
+      {
+        src: unitedOrchidGym,
+        group: 'Amenities',
+        title: 'Modern Fitness Gymnasium',
+        caption: 'Air-conditioned resident gymnasium equipped with cardio treadmills, strength racks, and timber-slat acoustic ceiling.',
+      },
+      {
+        src: unitedOrchidLiving,
+        group: 'Interiors',
+        title: 'Spacious Living & Dining Interior',
+        caption: 'Vitrified tile flooring, wide full-height balcony glazing, and feature wall finishes inside 3 BHK & 3 BHK+Study residences.',
+      },
+      {
+        src: unitedOrchidBedroom,
+        group: 'Interiors',
+        title: 'Master Suite Bedroom & Balcony Access',
+        caption: 'Sunlit master bedroom opening onto deep 2000 mm wide balconies framed by uPVC / anodized aluminium sliding doors.',
+      },
+      {
+        src: unitedOrchidFirstPlan,
+        group: 'Floor Plans',
+        title: 'First Floor Master Plan (With Podium Pool)',
+        caption: 'First-floor plate integrating the central swimming pool & kids pool deck alongside Flat Nos. 101–112 (2 BHK, 3 BHK Types 1–3 & 3 BHK+Study).',
+      },
+      {
+        src: unitedOrchidTypicalPlan,
+        group: 'Floor Plans',
+        title: 'Typical 2nd–15th Floor Plan',
+        caption: 'Typical residential floor layout (Units 201–1512) featuring 3 BHK (89.64–95.45 sq. m. carpet) and 3 BHK+Study (105.70–116.21 sq. m. carpet) with expansive wrap-around balconies.',
+      },
+      {
+        src: unitedOrchidLocationMap,
+        group: 'Location',
+        title: 'Vrindavan Yojana Phase-1 Connectivity Map',
+        caption: '5 min to Shaheed Path, 7 min to LPS, 10 min to Transport Nagar Metro / SGPGI / Medanta, and 15 min to CCS International Airport, Lulu Mall & Ekana Stadium.',
       },
     ],
     programme: [
-      'Twin high-rise residential tower massing optimizing natural daylight and cross-ventilation',
-      'Continuous wrap-around cantilevered balconies fitted with clear frameless glass balustrades',
-      'Classical stepped cornice crown and recessed vertical window bays giving crisp skyline proportion',
-      'Grand perimeter compound featuring dual wrought-iron security gates, guard cabin, and backlit signage pylons',
-      'Landscaped palm avenue along arterial frontage paired with pedestrian green park promenades',
+      '5,301 sq. m. Vrindavan Yojana Phase-1 site (Plot No. 6C/GH-2) housing 180 residences across a 15-storey tower (UP RERA: UPRERAPRJ593231/11/2026)',
+      'First-floor 2 BHK (83.34 sq. m. carpet + 19.37 sq. m. balcony) & 3 BHK / 3 BHK+Study units overlooking the podium swimming pool deck',
+      'Typical 2nd–15th floor 3 BHK (89.64–95.45 sq. m. carpet) & 3 BHK+Study (105.70–116.21 sq. m. carpet) residences with deep 2000 mm wide balconies up to 49.50 sq. m.',
+      'Lifestyle amenities: Swimming pool, Grand Clubhouse, Banquet Hall, Indoor Games Lounge, Modern Gymnasium, Kids Park, Covered Parking, EV Charging & 5 KV DG backup',
+      'Quality specifications: Vitrified tile floors, Jaquar/Kohler sanitaryware, uPVC glazing, SS & glass balcony railings, and Otis/Schindler/Johnson high-speed lifts',
     ],
     ctaEyebrow: 'Group Housing & Residential Towers',
     ctaHeading: 'Planning a high-rise apartment complex, township, or group housing project?',
+  },
+  {
+    id: 'officers-residences-nishatganj',
+    slug: 'officers-residences-nishatganj',
+    detailRoute: '/work/officers-residences-nishatganj',
+    index: '37 / OFFICERS HOUSING',
+    title: 'Officers Residences, Nishatganj',
+    titleMain: 'Officers Residences',
+    titleSub: 'Nishatganj, Lucknow · UPPCL Campus',
+    verticalTag: 'RESIDENTIAL',
+    location: 'Nishatganj, Lucknow, U.P.',
+    category: 'Residential',
+    area: '3 DG Bungalows + 16 Type-IV Flats',
+    year: 'Proposal',
+    image: officersFront,
+    summary:
+      'Transit Hostel Campus residential development at Nishatganj, Lucknow for U.P. Projects Corporation Ltd., integrating 3 Type-V/VI Director General residences and a Stilt+4 block of 16 Type-IV officers flats.',
+    deliverables: ['Master Planning', 'Architectural Design', 'Floor Plans & 3D Views'],
+    typology: 'Government Officers Residential Campus',
+    clientLabel: 'U.P. Projects Corporation Ltd. (UPPCL) · Nishatganj',
+    briefHeading:
+      'Balanced campus planning with senior bungalows, stilt-plus-four officers residences, 25% green open space, and solar-ready utilities.',
+    briefBody:
+      'Proposed at the Transit Hostel Campus opposite Nishatganj Police Chauki in Lucknow for U.P. Projects Corporation Ltd., the master plan accommodates three independent Director General residences (Type V/VI) alongside a Stilt+4 residential block housing 16 Type-IV officers flats. Maintaining 6-metre perimeter setbacks, under-0.75 FAR, and 25% landscaped green space, the campus incorporates rainwater harvesting, rooftop solar panels, and roadside commercial convenience frontage.',
+    stats: [
+      { icon: 'location', value: 'Nishatganj, Lko', label: 'Transit Hostel Campus opposite Police Chauki' },
+      { icon: 'building', value: '3 DG + 16 Flats', label: 'Type V/VI bungalows & Stilt+4 Type IV tower' },
+      { icon: 'layers', value: '< 0.75 FAR', label: '6 m setbacks & 25% green landscaped area' },
+      { icon: 'sparkles', value: 'UPPCL Client', label: 'Solar rooftop & rainwater harvesting systems' },
+    ],
+    galleryHeading: 'Campus 3D views & Type-IV floor plans',
+    gallerySubheading: 'Exterior campus perspectives alongside detailed Type-IV Officers Residence floor plans.',
+    gallery: [
+      {
+        src: officersFront,
+        group: '3D Renders',
+        title: 'Officers Residences Stilt+4 Block Perspective',
+        caption: 'Eye-level 3D render of the Type-IV Officers Residences block showing stilt parking, recessed balconies, and sandstone facade articulation.',
+      },
+      {
+        src: officersAerial,
+        group: '3D Renders',
+        title: 'Aerial Campus Massing View',
+        caption: 'Bird’s-eye perspective showing the Stilt+4 officers tower paired with the three independent Director General bungalows and landscaped lawns.',
+      },
+      {
+        src: officersMaster3d,
+        group: '3D Renders',
+        title: 'Transit Hostel Campus 3D Site View',
+        caption: 'Full site perspective illustrating internal driveways, green buffer zones, DG residences, and perimeter frontage.',
+      },
+      {
+        src: officersPlanDuplex,
+        group: 'Floor Plans',
+        title: 'Type-IV Officers Residence Unit Layout',
+        caption: 'Detailed apartment floor plan showing living/dining core, bedrooms, kitchen, utility balcony, and vertical circulation.',
+      },
+      {
+        src: officersPlanBlock,
+        group: 'Floor Plans',
+        title: 'Type-IV Typical Floor Plan (4 Units per Floor)',
+        caption: 'Typical residential floor plate accommodating four Type-IV units around central lift and staircase lobbies.',
+      },
+    ],
+    programme: [
+      '3 Director General residences (Type V/VI) set amid landscaped private lawns and setbacks',
+      'Stilt+4 residential tower accommodating 16 Type-IV officers apartments with covered stilt parking',
+      '6 m clear peripheral setbacks, < 0.75 FAR density, and 25% dedicated green recreational area',
+      'Integrated rainwater harvesting pits and rooftop solar power provisions across blocks',
+      'Segregated internal vehicular circulation with pedestrian paths and roadside utility shops',
+    ],
+    ctaEyebrow: 'Residential Campus & Institutional Housing',
+    ctaHeading: 'Planning an officers enclave, staff housing campus, or residential complex?',
   },
 ];
 

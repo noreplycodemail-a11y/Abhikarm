@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
+import SmartImage from '../components/SmartImage';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import {
   HOSPITALITY_PROJECTS,
@@ -42,6 +43,18 @@ import {
   MODEL_TEHSIL_PROJECT,
   GOVERNMENT_SIBLINGS,
 } from '../data/governmentProjectsData';
+import {
+  INDUSTRIAL_PROJECTS,
+  INDUSTRIAL_PROJECT_BY_SLUG,
+} from '../data/industrialProjectsData';
+import {
+  LANDSCAPING_PROJECTS,
+  LANDSCAPING_PROJECT_BY_SLUG,
+} from '../data/landscapingProjectsData';
+import {
+  URBAN_PLANNING_PROJECTS,
+  URBAN_PLANNING_PROJECT_BY_SLUG,
+} from '../data/urbanPlanningProjectsData';
 
 const STAT_ICONS = {
   location: MapPin,
@@ -64,12 +77,18 @@ export default function HospitalityProjectDetailPage() {
     COMMERCIAL_PROJECT_BY_SLUG[slug] ||
     INTERIORS_PROJECT_BY_SLUG[slug] ||
     HEALTH_PROJECT_BY_SLUG[slug] ||
+    INDUSTRIAL_PROJECT_BY_SLUG[slug] ||
+    LANDSCAPING_PROJECT_BY_SLUG[slug] ||
+    URBAN_PLANNING_PROJECT_BY_SLUG[slug] ||
     (slug === MODEL_TEHSIL_PROJECT.slug ? MODEL_TEHSIL_PROJECT : null);
   const isKendriyaVidyalaya = Boolean(KENDRIYA_VIDYALAYA_PROJECT_BY_SLUG[slug]);
   const isResidential = Boolean(RESIDENTIAL_PROJECT_BY_SLUG[slug]);
   const isCommercial = Boolean(COMMERCIAL_PROJECT_BY_SLUG[slug]);
   const isInteriors = Boolean(INTERIORS_PROJECT_BY_SLUG[slug]);
   const isHealth = Boolean(HEALTH_PROJECT_BY_SLUG[slug]);
+  const isIndustrial = Boolean(INDUSTRIAL_PROJECT_BY_SLUG[slug]);
+  const isLandscaping = Boolean(LANDSCAPING_PROJECT_BY_SLUG[slug]);
+  const isUrbanPlanning = Boolean(URBAN_PLANNING_PROJECT_BY_SLUG[slug]);
   const isGovernment = slug === MODEL_TEHSIL_PROJECT.slug;
 
   const [activeGroup, setActiveGroup] = useState('All');
@@ -124,9 +143,15 @@ export default function HospitalityProjectDetailPage() {
           ? INTERIORS_PROJECTS
           : isHealth
             ? HEALTH_PROJECTS
-            : isGovernment
-              ? GOVERNMENT_SIBLINGS
-              : HOSPITALITY_PROJECTS;
+            : isIndustrial
+              ? INDUSTRIAL_PROJECTS
+              : isLandscaping
+                ? LANDSCAPING_PROJECTS
+                : isUrbanPlanning
+                  ? URBAN_PLANNING_PROJECTS
+                  : isGovernment
+                    ? GOVERNMENT_SIBLINGS
+                    : HOSPITALITY_PROJECTS;
   const siblingProjects = siblingPool.filter((item) => item.slug !== project.slug).slice(0, 3);
 
   const openHeroInLightbox = () => {
@@ -169,13 +194,18 @@ export default function HospitalityProjectDetailPage() {
           <button
             type="button"
             onClick={openHeroInLightbox}
-            className="group relative aspect-[16/10] w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer lg:h-full lg:min-h-[460px]"
+            className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer lg:h-full lg:min-h-[460px]"
           >
-            <img
+            <SmartImage
               src={project.image}
               alt={project.title}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              positionClass={project.imagePositionClass || 'object-center'}
+              className="transition-transform duration-700 group-hover:scale-[1.02]"
             />
+            <span className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0B0F17]/80 px-3.5 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase opacity-90 transition-colors group-hover:bg-[#B4834E]">
+              <Expand className="h-3 w-3" />
+              Inspect Full View
+            </span>
           </button>
 
           <div className="grid grid-cols-2 border-t border-[#E2DFD7] lg:grid-cols-1 lg:grid-rows-4 lg:border-t-0 lg:border-l">
@@ -340,19 +370,19 @@ export default function HospitalityProjectDetailPage() {
               onClick={() => setLightboxIndex(0)}
               className="relative block aspect-[16/10] w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer lg:max-h-[560px]"
             >
-              <img
+              <SmartImage
                 src={visibleGallery[0].src}
                 alt={visibleGallery[0].title}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                className="transition-transform duration-700 group-hover:scale-[1.02]"
               />
               {visibleGallery[0].group && (
-                <span className="absolute top-4 left-4 rounded-full bg-[#0B0F17]/80 px-3.5 py-1 font-mono text-[9px] tracking-[0.14em] text-[#E6C59C] uppercase backdrop-blur-sm">
+                <span className="absolute top-4 left-4 z-10 rounded-full bg-[#0B0F17]/80 px-3.5 py-1 font-mono text-[9px] tracking-[0.14em] text-[#E6C59C] uppercase backdrop-blur-sm">
                   {visibleGallery[0].group}
                 </span>
               )}
-              <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-[#0B0F17]/80 px-3.5 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase transition-colors group-hover:bg-[#B4834E]">
+              <span className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0B0F17]/80 px-3.5 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase transition-colors group-hover:bg-[#B4834E]">
                 <Expand className="h-3 w-3" />
                 Enlarge Plate
               </span>
@@ -397,19 +427,19 @@ export default function HospitalityProjectDetailPage() {
                       isSpanFull ? 'aspect-[16/9] max-h-[520px]' : 'aspect-[16/10]'
                     }`}
                   >
-                    <img
+                    <SmartImage
                       src={item.src}
                       alt={item.title}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                     {item.group && (
-                      <span className="absolute top-3 left-3 rounded-full bg-[#0B0F17]/80 px-3 py-1 font-mono text-[9px] tracking-[0.14em] text-[#E6C59C] uppercase backdrop-blur-sm">
+                      <span className="absolute top-3 left-3 z-10 rounded-full bg-[#0B0F17]/80 px-3 py-1 font-mono text-[9px] tracking-[0.14em] text-[#E6C59C] uppercase backdrop-blur-sm">
                         {item.group}
                       </span>
                     )}
-                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-[#0B0F17]/80 px-3 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase opacity-90 transition-colors group-hover:bg-[#B4834E]">
+                    <span className="absolute right-3 bottom-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0B0F17]/80 px-3 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase opacity-90 transition-colors group-hover:bg-[#B4834E]">
                       <Expand className="h-3 w-3" />
                       Zoom
                     </span>
@@ -451,6 +481,7 @@ export default function HospitalityProjectDetailPage() {
       </section>
 
       {/* Related Projects */}
+      {siblingProjects.length > 0 && (
       <section className="mx-auto max-w-[1380px] px-5 pt-14 md:px-10 md:pt-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#E2DFD7] pb-5">
           <div>
@@ -459,7 +490,7 @@ export default function HospitalityProjectDetailPage() {
             </p>
             <h2 className="font-display text-2xl md:text-4xl">
               {isKendriyaVidyalaya
-                ? 'More Institute Projects'
+                ? 'More Institutional Projects'
                 : isResidential
                   ? 'More Residential Projects'
                   : isCommercial
@@ -468,9 +499,15 @@ export default function HospitalityProjectDetailPage() {
                       ? 'More Interior Projects'
                       : isHealth
                         ? 'More Health Projects'
-                        : isGovernment
-                          ? 'More Government Projects'
-                          : 'More Hospitality Projects'}
+                        : isIndustrial
+                          ? 'More Industrial Projects'
+                          : isLandscaping
+                            ? 'More Landscaping Projects'
+                            : isUrbanPlanning
+                              ? 'More Urban Planning Projects'
+                              : isGovernment
+                                ? 'More Government Projects'
+                                : 'More Hospitality Projects'}
             </h2>
           </div>
           <Link
@@ -488,12 +525,14 @@ export default function HospitalityProjectDetailPage() {
               to={item.detailRoute}
               className="group overflow-hidden rounded-xl border border-[#E2DFD7] bg-white transition-colors hover:border-[#B4834E]"
             >
-              <div className="aspect-[16/10] overflow-hidden bg-[#E4E1D9]">
-                <img
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#E4E1D9]">
+                <SmartImage
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  decoding="async"
+                  positionClass={item.imagePositionClass || 'object-center'}
+                  className="transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="p-5">
@@ -508,6 +547,7 @@ export default function HospitalityProjectDetailPage() {
           ))}
         </div>
       </section>
+      )}
 
       {/* Fullscreen Lightbox */}
       <AnimatePresence>

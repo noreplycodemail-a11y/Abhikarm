@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import PageHero from '../components/PageHero';
+import SmartImage from '../components/SmartImage';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { GALLERY_PAGE_ITEMS } from '../data/studioData';
 import galleryHeroImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
@@ -69,19 +70,19 @@ function GalleryPage({ onOpenContact }) {
                 className="relative block h-full w-full text-left cursor-pointer focus:outline-none"
               >
                 <figure className="relative h-full w-full">
-                  <img
+                  <SmartImage
                     src={item.image}
                     alt={item.caption}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/80 via-[#070A10]/5 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
-                  <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 border border-white/25 bg-[#0B0F17]/75 px-3 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:border-[#B4834E] group-hover:bg-[#B4834E] group-hover:opacity-100">
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#070A10]/80 via-[#070A10]/5 to-transparent opacity-90 transition-opacity group-hover:opacity-100" />
+                  <span className="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 border border-white/25 bg-[#0B0F17]/75 px-3 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:border-[#B4834E] group-hover:bg-[#B4834E] group-hover:opacity-100">
                     <Expand className="h-3 w-3" />
                     <span>View</span>
                   </span>
-                  <figcaption className="absolute inset-x-0 bottom-0 p-5 text-sm leading-relaxed text-white md:p-6">
+                  <figcaption className="absolute inset-x-0 bottom-0 z-10 p-5 text-sm leading-relaxed text-white md:p-6">
                     {item.caption}
                   </figcaption>
                 </figure>
