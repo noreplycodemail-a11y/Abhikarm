@@ -9,12 +9,8 @@ import { GALLERY_PAGE_ITEMS } from '../data/studioData';
 import galleryHeroImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
 
 function getGallerySpanClass(idx) {
-  if (idx === 24 || idx === 27 || idx === 30) return 'sm:col-span-2 lg:col-span-2';
-  if (idx === 28) return 'lg:col-span-2';
-  if (idx >= 24) return '';
   const cycleIdx = idx % 8;
-  if (cycleIdx === 0 || cycleIdx === 5) return 'sm:col-span-2 lg:col-span-2';
-  if (cycleIdx === 7) return 'lg:col-span-2';
+  if (cycleIdx === 0 || cycleIdx === 5 || cycleIdx === 7) return 'sm:col-span-2 lg:col-span-2';
   if (cycleIdx === 2) return 'lg:row-span-2';
   return '';
 }

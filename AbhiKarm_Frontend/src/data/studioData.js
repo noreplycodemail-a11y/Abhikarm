@@ -42,10 +42,8 @@ import { LANDSCAPING_PROJECTS } from './landscapingProjectsData';
 import { URBAN_PLANNING_PROJECTS } from './urbanPlanningProjectsData';
 import kvBadamalheraHero from '../assets/Kendriya vidyalaya/extracted/kv-badamalhera/view-01-hero.webp';
 import brijeshDoubleLobby from '../assets/residential/brijesh ji residence/double height lobby 1.webp';
-import anandaBhimtalHero from '../assets/Hospitality/Ananda Homestays Bhimtal/bhimtal/1.webp';
 import kvDarbhangaHero from '../assets/Kendriya vidyalaya/extracted/kv-darbhanga/view-01-hero.webp';
 import banquetSarojiniEntry from '../assets/Hospitality/BANQUET SAROJINI NAGAR/1.webp';
-import hardoiAtriumView from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
 import kvGarhaHero from '../assets/Kendriya vidyalaya/extracted/kv-garha-jabalpur/view-01-hero.webp';
 import kinderClosetArch from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5726.webp';
 import ratiVyasFacade from '../assets/residential/Residence at Aliganj For Rati vyas.webp';
@@ -61,10 +59,32 @@ import kvNowgongHero from '../assets/Kendriya vidyalaya/extracted/kv-nowgong-chh
 import hardoiDuskFacade from '../assets/gallery/hardoi-dusk-facade.webp';
 import classicalColumnDetail from '../assets/gallery/classical-column-detail.webp';
 import helicalStairAtriumHall from '../assets/gallery/helical-stair-atrium-hall.webp';
-import carvedOculusStaircase from '../assets/gallery/carved-oculus-staircase.webp';
 import domeScallopedCeilingOculus from '../assets/gallery/dome-scalloped-ceiling-oculus.webp';
-import clerestoryRotundaStair from '../assets/gallery/clerestory-rotunda-stair.webp';
-import atriumCraftsmanshipProgress from '../assets/gallery/atrium-craftsmanship-progress.webp';
+import unitedOrchidFront from '../assets/residential/Housing/United Infracity/01-front-elevation.webp';
+import unitedOrchidCorner from '../assets/residential/Housing/United Infracity/02-corner-elevation.webp';
+import unitedOrchidPool from '../assets/residential/Housing/United Infracity/06-swimming-pool.webp';
+import officersNishatganjCover from '../assets/residential/officers-residences-nishatganj/05-campus-perspective.webp';
+import rajeshResidenceExterior from '../assets/residential/RAJESH SINGH/WhatsApp Unknown 2026-01-05 at 3.07.33 PM/WhatsApp Image 2026-01-03 at 8.25.50 PM.webp';
+import hotelCheersRoyaleExt from '../assets/Hospitality/hotel Cheers Royale at Bareilly/b.webp';
+import rahiHotelDeoriaExt from '../assets/Hospitality/Rahi Hotel Deoria/deoria/2.webp';
+import kinderStorefront from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5714.webp';
+import pankajSinghLivingInt from '../assets/interiors/pankaj-singh/04-living-staircase.webp';
+import rajuYadavMandirInt from '../assets/interiors/raju-yadav/02-jaali-mandir.webp';
+import vodafoneOfficeInt from '../assets/interiors/vodafone/01-office-view.webp';
+import dkSinghTerraceInt from '../assets/interiors/dk-singh/01-terrace-lounge.webp';
+import banquetHallSarojiniInt from '../assets/interiors/banquet-sarojini-nagar/03-banquet.webp';
+import raniKatiyariHospital from '../assets/health/rani-katiyari-hardoi/01-facade.webp';
+import kiranlataHospital from '../assets/health/kiranlata-hospital/01-elevation.webp';
+import veterinaryHospital from '../assets/Hospitality/Veterinary hospital Shatabdi at lucknow/FINAL VIEW/WhatsApp Image 2026-07-27 at 12.07.36.webp';
+import modelTehsilMaholi from '../assets/government/model-tehsil-maholi/02-tehsil.webp';
+import dairyPlantDehriHero from '../assets/industrial/dairy-plant-dehri/01-hero-perspective.webp';
+import kisanParkLakefront from '../assets/landscaping/kisan-park-lucknow/05-lakefront.webp';
+import kisanParkStatuePlaza from '../assets/landscaping/kisan-park-statue-plaza/03-statue-court-3d.webp';
+import guptarParkAyodhya from '../assets/landscaping/ayodhya-guptar-park/01-view.webp';
+import puntherLakeWalkway from '../assets/urban-planning/punther-lake/01-lake-walkway.webp';
+import navgrahUjjainCourtyard from '../assets/urban-planning/navgrah-ujjain/02-mandir-courtyard.webp';
+import cmCompositeAligarh from '../assets/Kendriya vidyalaya/extracted/cm-composite-vidyalaya-aligarh/view-01-hero.webp';
+import rajivAwasMeerut from '../assets/urban-planning/rajiv-awas-meerut/01-cover.webp';
 
 export const STUDIO_INFO = {
   name: 'ABHIKARM',
@@ -299,33 +319,54 @@ export const GALLERY_STRIP = [
 
 export const GALLERY_PAGE_ITEMS = [
   ...GALLERY_STRIP,
-  { image: kvBadamalheraHero, caption: 'Kendriya Vidyalaya, Bada Malhera · Institutional Brick Campus Approach' },
+  { image: unitedOrchidFront, caption: 'United Orchid Heights · 15-Storey Residential Elevation, Lucknow' },
   { image: pristineTowerFacade, caption: 'Pristine Tower · Glazed Retail Arcade & Rooftop Lounge, Lucknow' },
   { image: brijeshDoubleLobby, caption: 'Brijesh Ji Residence · Double-Height Lobby & Chandelier Court' },
-  { image: anandaBhimtalHero, caption: 'Ananda Homestays, Bhimtal · Himalayan Valley Retreat Balcony' },
-  { image: kvDarbhangaHero, caption: 'Kendriya Vidyalaya, Darbhanga · Vernacular Brick & Arch Elevation' },
+  { image: kvBadamalheraHero, caption: 'Kendriya Vidyalaya, Bada Malhera · Institutional Brick Campus Approach' },
   { image: sportsCanttCover, caption: 'Sports Centre, Cantt Lucknow · Multipurpose Indoor Arena Elevation' },
-  { image: banquetSarojiniEntry, caption: 'Sarojini Nagar Banquet · Grand Colonnaded Lawn & Entrance' },
-  { image: hardoiAtriumView, caption: 'Hardoi Residence · Double-Height Dome Atrium & Grand Stair' },
-  { image: kvGarhaHero, caption: 'Kendriya Vidyalaya, Garha Jabalpur · Rotunda & Brick Verandah Wing' },
-  { image: kinderClosetArch, caption: 'The Kinder Closet Showroom · Coral-Arched Footwear Boutique' },
-  { image: ratiVyasFacade, caption: 'Aliganj Urban Villa · Perforated Metal Jaali & Planter Balconies' },
   { image: ramayanaSunsetHotel, caption: 'Hotel Ramayana, Chitrakoot · Neoclassical Sunset Courtyard Facade' },
+  { image: officersNishatganjCover, caption: 'Officers Residences, Nishatganj · UPPCL Transit Hostel Campus' },
+  { image: gangaSinchaiCover, caption: 'Ganga Sinchai Bhawan, Lucknow · Retrofitted Institutional Facade' },
+  { image: kisanParkLakefront, caption: 'Pt. Deen Dayal Upadhyaya Kisan Park · Lakefront Plaza, Lucknow' },
+  { image: kvDarbhangaHero, caption: 'Kendriya Vidyalaya, Darbhanga · Vernacular Brick & Arch Elevation' },
+  { image: kinderClosetArch, caption: 'The Kinder Closet Showroom · Coral-Arched Footwear Boutique' },
+  { image: ratiVyasFacade, caption: 'Residence at Aliganj for Rati Vyas · Perforated Metal Jaali Facade' },
   { image: dentalReceptionImg, caption: 'Dr. Kopal Pathak Dental Clinic · Illuminated Reception & Suite' },
-  { image: kvHajipurHero, caption: 'Kendriya Vidyalaya, Hajipur · Chaitya-Arched Campus Elevation' },
-  { image: hestiaHousingImg, caption: 'Hestia Group Housing, Lucknow · Mid-Rise Courtyard Residential Towers' },
-  { image: kvMauranipurHero, caption: 'Kendriya Vidyalaya, Mauranipur Jhansi · Dual-Courtyard Campus & Track' },
+  { image: kvGarhaHero, caption: 'Kendriya Vidyalaya, Garha Jabalpur · Rotunda & Brick Verandah Wing' },
+  { image: hestiaHousingImg, caption: 'Hestia Housing, Lucknow · Mid-Rise Courtyard Residential Towers' },
+  { image: modelTehsilMaholi, caption: 'Model Tehsil Campus, Maholi · Administrative Civic Complex' },
+  { image: dairyPlantDehriHero, caption: '5 LLP Dairy Plant, Dehri-on-Sone · Automated Processing Complex' },
   { image: ayodhyaGuestHouseImg, caption: 'Ayodhya Guest House · Heritage Sandstone Arched Verandah' },
+  { image: banquetSarojiniEntry, caption: 'Sarojini Nagar Banquet · Grand Colonnaded Lawn & Entrance' },
   { image: vaishaliParkingImg, caption: 'Vaishali Metro Parking · Illuminated Multi-Deck Transit Hub' },
   { image: drOfficeAyodhyaImg, caption: 'D.R. Office & Rooms, Rampath Ayodhya · Stilt + 4 UPRNSS Complex' },
+  { image: hardoiDuskFacade, caption: 'Hardoi Residence · Illuminated Dusk Loggia & Pediment' },
+  { image: kvHajipurHero, caption: 'Kendriya Vidyalaya, Hajipur · Chaitya-Arched Campus Elevation' },
+  { image: classicalColumnDetail, caption: 'Hardoi Residence · Sculpted Ionic Colonnade Capital' },
+  { image: guptarParkAyodhya, caption: 'Guptar Park Beautification, Ayodhya · Heritage Waterfront Landscape' },
+  { image: kvMauranipurHero, caption: 'Kendriya Vidyalaya, Mauranipur Jhansi · Dual-Courtyard Campus & Track' },
+  { image: domeScallopedCeilingOculus, caption: 'Hardoi Residence · Lotus-Coffered Dome & Chandelier Skylight' },
   { image: kvNowgongHero, caption: 'Kendriya Vidyalaya, Nowgong Chhatarpur · Terracotta Fin Entrance Pylon' },
-  { image: hardoiDuskFacade, caption: 'Classical Villa, Hardoi · Illuminated Dusk Loggia & Pediment' },
-  { image: classicalColumnDetail, caption: 'Classical Villa, Hardoi · Sculpted Ionic Colonnade Capital' },
-  { image: helicalStairAtriumHall, caption: 'Classical Residence · Sculptural Helical Staircase & Living Hall' },
-  { image: carvedOculusStaircase, caption: 'Classical Residence · Hand-Carved Timber Oculus & Curved Stair' },
-  { image: domeScallopedCeilingOculus, caption: 'Classical Residence · Lotus-Coffered Dome & Chandelier Skylight' },
-  { image: clerestoryRotundaStair, caption: 'Classical Residence · Double-Height Clerestory Atrium View' },
-  { image: atriumCraftsmanshipProgress, caption: 'Studio Execution · On-Site Timber Carving & Rotunda Formwork' },
+  { image: helicalStairAtriumHall, caption: 'Hardoi Residence · Sculptural Helical Staircase & Living Hall' },
+  { image: hotelCheersRoyaleExt, caption: 'Hotel Cheers Royale, Bareilly · Boutique Hospitality Facade' },
+  { image: rahiHotelDeoriaExt, caption: 'Rahi Hotel Samridhi, Deoria · Classicist Banquet & Hotel Wing' },
+  { image: pankajSinghLivingInt, caption: 'Shri Pankaj Singh Residence · Double-Height Timber & Marble Lounge' },
+  { image: puntherLakeWalkway, caption: 'Punther Lake Development · Eco-Waterfront Promenade & Pavilions' },
+  { image: rajuYadavMandirInt, caption: 'Raju Yadav Apartment · Backlit CNC Jaali Mandir Feature Wall' },
+  { image: unitedOrchidCorner, caption: 'United Orchid Heights · Street Corner Elevation & Ornamental Gates' },
+  { image: vodafoneOfficeInt, caption: 'Vodafone Corporate Office, Lucknow · Open Collaborative Workplace' },
+  { image: dkSinghTerraceInt, caption: 'D.K. Singh Residence · Pergola-Shaded Terrace Sky Lounge' },
+  { image: raniKatiyariHospital, caption: 'Rani Katiyari Hospital, Hardoi · Contemporary Healthcare Facade' },
+  { image: banquetHallSarojiniInt, caption: 'Banquet Sarojini Nagar · Coffered Chandelier Celebration Hall' },
+  { image: navgrahUjjainCourtyard, caption: 'Navgrah Shani Mandir Precinct, Ujjain · Sacred Forecourt Plaza' },
+  { image: kisanParkStatuePlaza, caption: 'Kisan Park Statue Plaza · Semicircular Interpretation Wall' },
+  { image: cmCompositeAligarh, caption: 'CM Composite School, Aligarh · Modern Institutional Campus' },
+  { image: rajeshResidenceExterior, caption: 'Rajesh Singh Residence, Lucknow · Terracotta Brick & Curved Frame' },
+  { image: unitedOrchidPool, caption: 'United Orchid Heights · Podium Swimming Pool & Sun Deck' },
+  { image: kinderStorefront, caption: 'The Kinder Closet Showroom · Emerald Glass Storefront Elevation' },
+  { image: kiranlataHospital, caption: 'Kiranlata Memorial Hospital · Terracotta & Glazed Wing' },
+  { image: rajivAwasMeerut, caption: 'Rajiv Awas Yojana, Meerut · Integrated Urban Group Housing' },
+  { image: veterinaryHospital, caption: 'Veterinary Hospital, Shatabdi Lucknow · Govt. Animal Care Facility' },
 ];
 
 export const PROCESS_STEPS = [

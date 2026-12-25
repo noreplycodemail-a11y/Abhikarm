@@ -1,7 +1,18 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { STUDIO_INFO } from '../data/studioData';
+
+const isLocalBrowser =
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const envAdminUrl = import.meta.env.VITE_ADMIN_URL?.trim();
+const ADMIN_LOGIN_URL =
+  envAdminUrl && (isLocalBrowser || !envAdminUrl.includes('localhost'))
+    ? envAdminUrl
+    : isLocalBrowser
+      ? 'http://localhost:5174/login'
+      : 'https://admin-abhikarm.vercel.app/login';
 
 const QUICK_LINKS = [
   { label: 'Studio', to: '/studio' },
@@ -73,13 +84,27 @@ export default function Footer({ onOpenContact }) {
               </div>
             </div>
             
-            <button
-              onClick={onOpenContact}
-              className="mt-12 inline-flex items-center gap-2 font-mono text-xs tracking-[0.1em] uppercase text-[#0B0F17] transition-colors hover:text-[#B4834E] md:mt-24"
-            >
-              <span>Contact Us</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
+            <div className="mt-12 flex flex-wrap items-center gap-4 md:mt-24">
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.1em] uppercase text-[#0B0F17] transition-colors hover:text-[#B4834E] cursor-pointer"
+              >
+                <span>Contact Us</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+
+              <a
+                href={ADMIN_LOGIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-[#D8D6D1] bg-[#F7F6F2] px-3.5 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#0B0F17] transition-colors hover:border-[#8E6234] hover:bg-[#8E6234] hover:text-white"
+              >
+                <Lock className="h-3 w-3" />
+                <span>Admin Login</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
 
           {/* Column 2: Large Logo Center (Fixed Visibility) */}
@@ -130,6 +155,17 @@ export default function Footer({ onOpenContact }) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={ADMIN_LOGIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2E3440] transition-colors hover:text-[#B4834E]"
+                  >
+                    <span>Admin Panel</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#8E6234]" />
+                  </a>
+                </li>
               </ul>
             </div>
 

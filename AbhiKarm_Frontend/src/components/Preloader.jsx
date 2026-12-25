@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { STUDIO_INFO } from '../data/studioData';
 
-// Loading ke dauran dikhne wale words
-const LOADING_TEXTS = [
-  'Initializing',
+const LOADING_PHASES = [
+  'Envisioning',
   'Designing',
   'Engineering',
-  'Refining',
-  'Ready',
+  'Crafting',
+  'Welcome',
 ];
 
 export default function Preloader({ onComplete }) {
@@ -18,22 +17,26 @@ export default function Preloader({ onComplete }) {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1800; // Thoda slow kiya taaki words padhne ka time mile
+    const duration = 2400;
 
     let raf;
     let timeoutId;
     const tick = (now) => {
       const elapsed = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - elapsed, 3);
-      const currentProgress = Math.round(eased * 100);
-      
+      // Balanced pacing so every word gets even ~480ms readability without feeling slow
+      const eased =
+        elapsed < 0.5
+          ? 2 * elapsed * elapsed
+          : 1 - Math.pow(-2 * elapsed + 2, 2) / 2;
+      const smooth = 0.65 * elapsed + 0.35 * eased;
+      const currentProgress = Math.round(smooth * 100);
+
       setProgress(currentProgress);
 
-      // Text index update based on progress
       if (currentProgress < 20) setTextIndex(0);
-      else if (currentProgress < 45) setTextIndex(1);
-      else if (currentProgress < 70) setTextIndex(2);
-      else if (currentProgress < 95) setTextIndex(3);
+      else if (currentProgress < 40) setTextIndex(1);
+      else if (currentProgress < 60) setTextIndex(2);
+      else if (currentProgress < 80) setTextIndex(3);
       else setTextIndex(4);
 
       if (elapsed < 1) {
@@ -42,9 +45,10 @@ export default function Preloader({ onComplete }) {
         timeoutId = setTimeout(() => {
           setVisible(false);
           onComplete?.();
-        }, 400);
+        }, 480);
       }
     };
+
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
@@ -58,109 +62,146 @@ export default function Preloader({ onComplete }) {
         <motion.div
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
-          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#0B0F17] text-[#F7F6F2] px-6 py-8 md:px-12 md:py-10 overflow-hidden"
+          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[90] flex flex-col justify-between overflow-hidden border-b border-[#B4834E]/50 bg-[#F5F1E8] px-6 py-7 text-[#0B0F17] md:px-12 md:py-10"
         >
-          {/* Ambient background glows */}
+          {/* Ambient Warm Architectural Aura */}
           <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#B4834E]/10 blur-[120px]" />
-            <div className="absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-[#B4834E]/5 blur-[120px]" />
-            <div className="absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.02] blur-[100px]" />
+            <div className="absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B4834E]/[0.14] blur-[140px]" />
+            <div className="absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full bg-[#D8C5A8]/40 blur-[120px]" />
+            <div className="absolute -right-32 -bottom-32 h-[420px] w-[420px] rounded-full bg-[#E6D7BE]/45 blur-[120px]" />
           </div>
 
-          {/* Grid overlay */}
+          {/* 5-Column Architectural Drafting Grid */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.04]"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, #F7F6F2 1px, transparent 1px), linear-gradient(to bottom, #F7F6F2 1px, transparent 1px)',
-              backgroundSize: '80px 80px',
-            }}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 grid grid-cols-5"
+          >
+            <div className="h-full border-r border-[#0B0F17]/[0.055]" />
+            <div className="h-full border-r border-[#0B0F17]/[0.055]" />
+            <div className="h-full border-r border-[#0B0F17]/[0.055]" />
+            <div className="h-full border-r border-[#0B0F17]/[0.055]" />
+            <div className="h-full" />
+          </div>
+
+          {/* Subtle Animated Blueprint Crosshair */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute inset-x-0 top-1/2 h-px origin-center bg-gradient-to-r from-transparent via-[#8E6234]/25 to-transparent"
           />
 
-          {/* Top bar */}
+          {/* Top Bar */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="relative flex items-center justify-between font-mono text-[11px] tracking-[0.18em] uppercase text-white/60"
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="relative z-10 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] tracking-[0.2em] text-[#424852] uppercase md:text-[11px]"
           >
-            <span className="flex items-center gap-2">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B4834E] opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#B4834E]" />
+            <span className="flex items-center gap-2.5">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8E6234] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#8E6234]" />
               </span>
-              {STUDIO_INFO.name} STUDIO
+              <span>{STUDIO_INFO.name} Studio · Est. 1997</span>
             </span>
-            <span>{STUDIO_INFO.location}</span>
+            <span className="text-[#6A707A]">{STUDIO_INFO.location}</span>
           </motion.div>
 
-          {/* Center content */}
-          <div className="relative flex flex-col items-center gap-10">
-            <div className="relative flex items-center justify-center">
+          {/* Centerpiece Stage */}
+          <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center">
+            {/* Architectural Framed Logo Stage */}
+            <div className="relative flex items-center justify-center px-10 py-8 md:px-14 md:py-10">
+              {/* Rotating Outer Orbital Rings */}
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
-                className="pointer-events-none absolute h-48 w-48 rounded-full border border-dashed border-[#B4834E]/30"
+                transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+                className="pointer-events-none absolute h-64 w-64 rounded-full border border-dashed border-[#8E6234]/30 md:h-80 md:w-80"
               />
               <motion.div
                 animate={{ rotate: -360 }}
-                transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-                className="pointer-events-none absolute h-64 w-64 rounded-full border border-[#B4834E]/10"
+                transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+                className="pointer-events-none absolute h-80 w-80 rounded-full border border-[#0B0F17]/[0.08] md:h-[24rem] md:w-[24rem]"
               />
-              <motion.img
-                src={STUDIO_INFO.logoLight}
-                alt="Abhikarm"
-                initial={{ opacity: 0, scale: 0.92, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                transition={{ duration: 0.7, ease: 'easeOut' }}
-                className="relative z-10 h-28 md:h-32 w-auto object-contain"
-              />
+
+              {/* Architectural Corner Viewfinder Brackets */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="relative flex items-center justify-center border border-[#0B0F17]/10 bg-white/75 px-8 py-6 shadow-[0_20px_50px_rgba(11,15,23,0.06)] backdrop-blur-md md:px-12 md:py-7"
+              >
+                <span className="pointer-events-none absolute -top-px -left-px h-3 w-3 border-t-2 border-l-2 border-[#8E6234]" />
+                <span className="pointer-events-none absolute -top-px -right-px h-3 w-3 border-t-2 border-r-2 border-[#8E6234]" />
+                <span className="pointer-events-none absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 border-[#8E6234]" />
+                <span className="pointer-events-none absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 border-[#8E6234]" />
+
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.94, filter: 'blur(6px)' }}
+                  animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative inline-flex"
+                >
+                  <img
+                    src={STUDIO_INFO.logoDark}
+                    alt="Abhikarm — The Architect Studio"
+                    className="h-20 w-auto object-contain brightness-0 md:h-24"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-[13%] top-[33%] aspect-square w-[6%] rounded-full border border-white bg-[#B4834E]"
+                  />
+                </motion.span>
+              </motion.div>
             </div>
 
-            {/* Animated Creative Text replacing the number */}
-            <div className="h-12 flex items-center justify-center overflow-hidden">
+            {/* Unclipped Animated Editorial Phase Word */}
+            <div className="mt-5 flex min-h-[56px] items-center justify-center overflow-hidden px-4 py-1 md:min-h-[68px]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={textIndex}
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.4 }}
-                  className="font-display text-4xl md:text-5xl text-[#F0CFA4] tracking-tight"
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className="block font-serif text-3xl italic leading-[1.2] tracking-[-0.01em] text-[#8E6234] md:text-5xl"
                 >
-                  {LOADING_TEXTS[textIndex]}
+                  {LOADING_PHASES[textIndex]}
                 </motion.span>
               </AnimatePresence>
             </div>
 
-            {/* Premium Progress Bar */}
-            <div className="w-64 md:w-80 mt-2">
-              <div className="relative h-[2px] w-full overflow-hidden bg-white/10">
+            {/* Architectural Drafting Scale Progress */}
+            <div className="mt-5 w-64 sm:w-80 md:w-96">
+              <div className="relative h-[2px] w-full overflow-hidden bg-[#0B0F17]/12">
                 <motion.div
-                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#B4834E] via-[#D9A96B] to-[#F0CFA4]"
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#8E6234] via-[#B4834E] to-[#0B0F17]"
                   style={{ width: `${progress}%` }}
-                  transition={{ duration: 0.05 }}
                 />
               </div>
-              <div className="mt-3 flex items-center justify-between font-mono text-[9px] tracking-[0.2em] uppercase text-white/40">
-                <span>Please Wait</span>
-                <span>Loading Assets</span>
+
+              <div className="mt-2.5 flex items-center justify-between font-mono text-[9px] tracking-[0.18em] text-[#5A606D] uppercase">
+                <span>Preparing Studio</span>
+                <span className="tabular-nums font-medium text-[#8E6234]">
+                  {String(progress).padStart(2, '0')}%
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Bottom bar (percentage removed from here) */}
+          {/* Bottom Bar */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative flex items-end justify-between"
+            transition={{ duration: 0.6, delay: 0.18 }}
+            className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#0B0F17]/10 pt-4 font-mono text-[10px] tracking-[0.18em] text-[#5A606D] uppercase md:text-[11px]"
           >
-            <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-white/50">
-              Architecture · Interiors · Vastu
+            <span>Architecture · Urban Design · Interiors · Vastu</span>
+            <span className="hidden font-medium text-[#8E6234] sm:inline">
+              Beyond Architecture.
             </span>
-            {/* Bottom right percentage text is removed as requested */}
           </motion.div>
         </motion.div>
       )}
