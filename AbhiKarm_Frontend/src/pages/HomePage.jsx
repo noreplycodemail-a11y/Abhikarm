@@ -21,7 +21,7 @@ function HomePage({ ready, onOpenContact, onSelectProject, onToggleBlogModal }) 
       <StickyCurtain zIndex={4}>
         <FoundersSection />
       </StickyCurtain>
-      <StickyCurtain zIndex={5}>
+      {/* <StickyCurtain zIndex={5}>
         <ProjectsShowcase onSelectProject={onSelectProject} />
       </StickyCurtain>
       <StickyCurtain zIndex={6}>
@@ -29,8 +29,8 @@ function HomePage({ ready, onOpenContact, onSelectProject, onToggleBlogModal }) 
       </StickyCurtain>
       <StickyCurtain zIndex={7}>
         <ClientsSlider />
-      </StickyCurtain>
-      <StickyCurtain zIndex={8}>
+      </StickyCurtain> */}
+      <StickyCurtain zIndex={8} isLast>
         <BlogSection onModalToggle={onToggleBlogModal} />
       </StickyCurtain>
     </main>

@@ -8,11 +8,6 @@ import brijeshBedroom from '../assets/residential/brijesh ji residence/sunlit be
 import kinderShowroom from '../assets/Commercial/Kinder Closet/SNAPS SHOWROOM/IMG_5713.webp';
 import gangaLobby from '../assets/pdf-projects/ganga-sinchai-page-11.webp';
 
-import sushantJaaliVilla from '../assets/pdf-projects/sushant-jaali-villa.webp';
-import sarojiniPhoto1 from '../assets/residential/SAROJININAGAR A17/SAROJINI NAGAR PNG/DVJ_9537 copy.webp';
-import ratiVyasAliganj from '../assets/residential/Residence at Aliganj For Rati vyas.webp';
-import chitrakootCourtyard from '../assets/residential/chitrakoot residence/Residence at Chitrakoot/Resi_chitrkoot (5).webp';
-
 import warMuseumAerial from '../assets/war-museum/aerial-courtyard.webp';
 import canttProposedSite from '../assets/cantt/proposed-site-plan.webp';
 import hestiaHousingExt from '../assets/pdf-projects/hestia-housing-ext.webp';
@@ -28,7 +23,7 @@ export const DISCIPLINE_DETAILS = [
     id: '01',
     slug: 'architecture',
     title: 'Architecture',
-    eyebrow: '01 / FIVE CORE DISCIPLINES',
+    eyebrow: '01 / FOUR CORE DISCIPLINES',
     subtitle: 'Residential · Commercial · Institutional',
     summary: 'Climate-responsive residences, campuses & timeless civic landmarks.',
     image: pristine1,
@@ -112,7 +107,7 @@ export const DISCIPLINE_DETAILS = [
     id: '02',
     slug: 'interior',
     title: 'Interior',
-    eyebrow: '02 / FIVE CORE DISCIPLINES',
+    eyebrow: '02 / FOUR CORE DISCIPLINES',
     subtitle: 'Hospitality · Living · Workspaces',
     summary: 'Tactile, light-filled spaces for living, hospitality & workspaces.',
     image: drSandeepInterior,
@@ -194,87 +189,9 @@ export const DISCIPLINE_DETAILS = [
   },
   {
     id: '03',
-    slug: 'vastu',
-    title: 'Vastu',
-    eyebrow: '03 / FIVE CORE DISCIPLINES',
-    subtitle: 'Orientation · Daylight · Passive Thermal Comfort',
-    summary: 'Harmonizing orientation, daylight & passive thermal comfort.',
-    image: sushantJaaliVilla,
-    heroImage: sushantJaaliVilla,
-    heroCaption: 'Sushant Golf City Residence — Perforated jaali screens & Vastu-oriented openings',
-    meta: {
-      pillar: 'Vastu & Passive Climate',
-      typologies: 'Custom Homes, Villas & Campuses',
-      focus: 'Solar Path, Wind & Cardinal Balance',
-      experience: 'Science-Backed Vastu Integration',
-    },
-    stats: [
-      { value: '100%', label: 'Cardinal Alignment' },
-      { value: 'Passive Cool', label: 'Cross-Ventilation Paths' },
-      { value: 'Morning Light', label: 'North-East Courtyards' },
-      { value: 'Zero Compromise', label: 'Modern Form & Heritage Wisdom' },
-    ],
-    essayTitle: 'Ancient cardinal wisdom aligned with modern environmental physics.',
-    overview: [
-      'True Vastu Shastra was conceived as a climate-conscious science of orientation—channeling cool morning east light into living and prayer spaces, opening north courtyards for diffused glare-free daylight, and buffering harsh south-west afternoon heat with service cores and shaded verandahs.',
-      'We integrate Vastu principles organically at the earliest concept grid so homes and offices never suffer awkward rooms or cramped corners—yielding balanced energy, lower cooling loads, and effortless spatial harmony.',
-    ],
-    principles: [
-      {
-        num: '01',
-        title: 'North-East Light & Water',
-        detail: 'Placing foyers, mandirs, and open garden courts toward morning sun and gentle breezes.',
-      },
-      {
-        num: '02',
-        title: 'Thermal Buffer Zoning',
-        detail: 'Positioning staircases, storage, and thicker stone/jaali facades along high solar-gain west edges.',
-      },
-      {
-        num: '03',
-        title: 'Brahmasthan Openness',
-        detail: 'Keeping central double-height lobbies and courtyards uncluttered for stack ventilation.',
-      },
-      {
-        num: '04',
-        title: 'Jaali & Louver Craft',
-        detail: 'Cutting direct glare while filtering soft dappled sunlight deep inside habitable rooms.',
-      },
-    ],
-    deliverables: [
-      'Site Compass & Sun-Path Orientation Study',
-      'Vastu Mandala Zoning Overlay',
-      'Passive Ventilation & Stack-Effect Planning',
-      'Solar Shading & Jaali Screen Detailing',
-      'Rainwater Harvesting & Bore-Well Placement',
-      'Harmonic Courtyard & Entrance Thresholds',
-    ],
-    showcaseProjects: [
-      {
-        title: 'Sarojini Nagar A-17 Villa',
-        category: 'Vastu Courtyard Residence',
-        route: '/work/sarojini-nagar-a17-villa',
-        image: sarojiniPhoto1,
-      },
-      {
-        title: 'Residence for Rati Vyas, Aliganj',
-        category: 'Contemporary Sunlit Home',
-        route: '/work/residence-aliganj-rati-vyas',
-        image: ratiVyasAliganj,
-      },
-      {
-        title: 'Chitrakoot Residence',
-        category: 'Travertine & Timber Elevation',
-        route: '/work/chitrakoot-residence',
-        image: chitrakootCourtyard,
-      },
-    ],
-  },
-  {
-    id: '04',
     slug: 'urban-planning',
     title: 'Urban Planning',
-    eyebrow: '04 / FIVE CORE DISCIPLINES',
+    eyebrow: '03 / FOUR CORE DISCIPLINES',
     subtitle: 'Townships · Campuses · Civic Infrastructure',
     summary: 'Cohesive master plans, townships & civic infrastructure.',
     image: warMuseumAerial,
@@ -355,10 +272,10 @@ export const DISCIPLINE_DETAILS = [
     ],
   },
   {
-    id: '05',
+    id: '04',
     slug: 'landscaping',
     title: 'Landscaping',
-    eyebrow: '05 / FIVE CORE DISCIPLINES',
+    eyebrow: '04 / FOUR CORE DISCIPLINES',
     subtitle: 'Courtyards · Hill Terraces · Water Courts',
     summary: 'Shaded courtyards, native flora & reflective water courts.',
     image: dhanachuliHillResort,

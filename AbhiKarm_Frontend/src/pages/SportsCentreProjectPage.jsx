@@ -61,12 +61,11 @@ export default function SportsCentreProjectPage() {
         </CurtainPlate>
       </section>
 
-      <section className="mx-auto max-w-[1380px] px-5 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-[1380px] px-5 py-10 md:px-10 md:py-14">
         <RevealBlock className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
           <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">Project Brief</p>
           <div>
             <h2 className="max-w-4xl font-display text-3xl leading-[1.12] tracking-[-0.025em] md:text-5xl">A complete destination for sport, wellness, dining, and community events.</h2>
-            <p className="mt-6 max-w-3xl text-base leading-7 text-[#5A606D] md:text-lg">The proposal brings a full-size cricket ground, multi-sport complex, clubhouse and landscaped public realm together on a 4.03-acre cantonment site. Contemporary architecture and active frontages create a welcoming civic sports destination.</p>
           </div>
         </RevealBlock>
       </section>
@@ -93,10 +92,10 @@ export default function SportsCentreProjectPage() {
           <h2 className="font-display text-3xl md:text-5xl">Architecture and sports planning</h2>
         </div>
         <div className="grid gap-5 md:grid-cols-2">
-          {photos.map(([image, title, caption]) => (
+          {photos.map(([image, title]) => (
             <figure key={title} className="group overflow-hidden rounded-xl border border-[#E2DFD7] bg-white">
               <div className="aspect-[16/10] overflow-hidden"><img src={image} alt={title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
-              <figcaption className="p-5"><h3 className="font-display text-xl">{title}</h3><p className="mt-2 text-sm leading-6 text-[#5A606D]">{caption}</p></figcaption>
+              <figcaption className="p-5"><h3 className="truncate font-display text-xl">{title}</h3></figcaption>
             </figure>
           ))}
         </div>

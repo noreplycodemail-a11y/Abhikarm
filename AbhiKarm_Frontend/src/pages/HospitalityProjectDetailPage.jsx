@@ -63,6 +63,16 @@ const STAT_ICONS = {
   sparkles: Sparkles,
 };
 
+const NON_PHOTO_GROUPS = new Set([
+  'CAD Drawings',
+  'Composite & Brief',
+  'Floor Plans',
+  'Location',
+  'Plans',
+  'Elevations',
+  'Estimate',
+]);
+
 function getGalleryGridClass(count) {
   if (count % 3 === 0) return 'grid gap-5 md:grid-cols-2 lg:grid-cols-3';
   return 'grid gap-5 md:grid-cols-2';
@@ -99,17 +109,26 @@ export default function HospitalityProjectDetailPage() {
     setLightboxIndex(null);
   }, [slug]);
 
-  const groups = useMemo(() => {
+  const realisticGallery = useMemo(() => {
     if (!project) return [];
-    const unique = [...new Set(project.gallery.map((item) => item.group).filter(Boolean))];
+    const filtered = project.gallery.filter((item) => {
+      if (NON_PHOTO_GROUPS.has(item.group)) return false;
+      if (slug === 'dr-office-ayodhya' && item.group !== '3D View') return false;
+      if (slug === 'punther-lake-development' && /site plan/i.test(item.title)) return false;
+      return true;
+    });
+    return filtered.length > 0 ? filtered : project.gallery;
+  }, [project, slug]);
+
+  const groups = useMemo(() => {
+    const unique = [...new Set(realisticGallery.map((item) => item.group).filter(Boolean))];
     return unique.length > 1 ? ['All', ...unique] : [];
-  }, [project]);
+  }, [realisticGallery]);
 
   const visibleGallery = useMemo(() => {
-    if (!project) return [];
-    if (activeGroup === 'All') return project.gallery;
-    return project.gallery.filter((item) => item.group === activeGroup);
-  }, [project, activeGroup]);
+    if (activeGroup === 'All') return realisticGallery;
+    return realisticGallery.filter((item) => item.group === activeGroup);
+  }, [realisticGallery, activeGroup]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -165,8 +184,8 @@ export default function HospitalityProjectDetailPage() {
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
       <PageHero
-        image={project.gallery?.[1]?.src || project.image}
-        imageAlt={project.gallery?.[1]?.title || project.title}
+        image={realisticGallery?.[1]?.src || realisticGallery?.[0]?.src || project.image}
+        imageAlt={realisticGallery?.[1]?.title || project.title}
         projectCredit={`${project.location} · ${project.area}`}
         backTo="/work"
         backLabel="Back to Projects"
@@ -234,44 +253,15 @@ export default function HospitalityProjectDetailPage() {
         </CurtainPlate>
       </section>
 
-      {/* Project Brief */}
-      <section className="mx-auto max-w-[1380px] px-5 py-14 md:px-10 md:py-20">
-        <RevealBlock className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="rounded-xl border border-[#E2DFD7] bg-white p-6 lg:col-span-4">
-            <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-              Project Brief
-            </p>
-            <p className="mt-2 font-display text-xl text-[#0B0F17]">{project.clientLabel}</p>
-            <div className="mt-5 space-y-3 border-t border-[#E2DFD7] pt-4 text-sm">
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-[#5A606D] uppercase">
-                  Category
-                </span>
-                <span className="font-medium text-[#0B0F17]">{project.category}</span>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-[#5A606D] uppercase">
-                  Location
-                </span>
-                <span className="text-right font-medium text-[#0B0F17]">{project.location}</span>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-[10px] tracking-[0.12em] text-[#5A606D] uppercase">
-                  Status
-                </span>
-                <span className="font-medium text-[#8E6234]">{project.year}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-8">
-            <h2 className="font-display text-3xl leading-[1.12] tracking-[-0.025em] md:text-5xl">
-              {project.briefHeading}
-            </h2>
-            <p className="mt-6 text-base leading-7 text-[#5A606D] md:text-lg">
-              {project.briefBody}
-            </p>
-          </div>
+      {/* Compact Project Statement */}
+      <section className="mx-auto max-w-[1380px] px-5 py-10 md:px-10 md:py-12">
+        <RevealBlock>
+          <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
+            {project.clientLabel}
+          </p>
+          <h2 className="mt-2 max-w-4xl font-display text-2xl leading-[1.16] tracking-[-0.025em] md:text-4xl">
+            {project.briefHeading}
+          </h2>
         </RevealBlock>
       </section>
 
@@ -301,17 +291,14 @@ export default function HospitalityProjectDetailPage() {
       </section>
 
       {/* Project Gallery */}
-      <section className="mx-auto max-w-[1380px] px-5 py-14 md:px-10 md:py-20">
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#E2DFD7] pb-6 lg:flex-row lg:items-end">
+      <section className="mx-auto max-w-[1380px] px-5 py-12 md:px-10 md:py-16">
+        <div className="mb-8 flex flex-col justify-between gap-6 border-b border-[#E2DFD7] pb-6 lg:flex-row lg:items-end">
           <div>
-            <p className="mb-3 font-mono text-[11px] tracking-[0.16em] text-[#8E6234] uppercase">
-              Architectural Documentation ({project.gallery.length}{' '}
-              {project.gallery.length === 1 ? 'Plate' : 'Plates'})
+            <p className="mb-2 font-mono text-[11px] tracking-[0.16em] text-[#8E6234] uppercase">
+              Project Gallery ({realisticGallery.length}{' '}
+              {realisticGallery.length === 1 ? 'View' : 'Views'})
             </p>
-            <h2 className="font-display text-3xl md:text-5xl">{project.galleryHeading}</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5A606D] md:text-base">
-              {project.gallerySubheading}
-            </p>
+            <h2 className="font-display text-3xl md:text-4xl">{project.galleryHeading}</h2>
           </div>
 
           {groups.length > 0 && (
@@ -395,9 +382,6 @@ export default function HospitalityProjectDetailPage() {
                 <h3 className="mt-3 font-display text-2xl leading-tight md:text-3xl">
                   {visibleGallery[0].title}
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-[#5A606D] md:text-base">
-                  {visibleGallery[0].caption}
-                </p>
               </div>
               <button
                 type="button"
@@ -444,40 +428,19 @@ export default function HospitalityProjectDetailPage() {
                       Zoom
                     </span>
                   </button>
-                  <figcaption className="p-5">
+                  <figcaption className="p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-xl">{item.title}</h3>
-                      <span className="font-mono text-[10px] text-[#8E6234]">
+                      <h3 className="truncate font-display text-lg md:text-xl">{item.title}</h3>
+                      <span className="shrink-0 font-mono text-[10px] text-[#8E6234]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm leading-6 text-[#5A606D]">{item.caption}</p>
                   </figcaption>
                 </figure>
               );
             })}
           </div>
         )}
-      </section>
-
-      {/* Programme / Key Architectural Features */}
-      <section className="border-y border-[#E2DFD7] bg-white">
-        <div className="mx-auto max-w-[1380px] px-5 py-14 md:px-10 md:py-20">
-          <p className="mb-3 font-mono text-[11px] tracking-[0.16em] text-[#8E6234] uppercase">
-            Programme &amp; Craft
-          </p>
-          <h2 className="font-display text-3xl md:text-5xl">Key architectural features</h2>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[#E2DFD7] bg-[#E2DFD7] md:grid-cols-2">
-            {project.programme.map((feature, index) => (
-              <div key={feature} className="flex gap-4 bg-[#F7F6F2] p-5 md:p-7">
-                <span className="font-mono text-[10px] text-[#8E6234]">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <p className="text-sm leading-relaxed md:text-base">{feature}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Related Projects */}

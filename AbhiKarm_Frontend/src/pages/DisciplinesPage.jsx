@@ -11,13 +11,13 @@ function DisciplinesPage() {
         projectCredit="Dr. Sandeep Tiwari Residence · Lucknow"
         breadcrumb="Disciplines"
         eyebrow="What We Do"
-        title="Five disciplines."
+        title="Four disciplines."
         accentTitle="One considered approach."
-        description="From the first site reading to the final planted courtyard, our teams bring architecture, interiors, Vastu, planning, and landscape together."
+        description="From the first site reading to the final planted courtyard, our teams bring architecture, interiors, urban planning, and landscape together."
       />
       <DisciplinesIndex
         showHeader={false}
-        cardMinHeightClass="min-h-[260px] md:min-h-[320px]"
+        cardMinHeightClass="min-h-[280px] md:min-h-[360px]"
         sectionPaddingClass="py-14 md:py-20"
       />
     </main>

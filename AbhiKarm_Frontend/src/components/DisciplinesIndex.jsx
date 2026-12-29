@@ -6,7 +6,7 @@ import { DISCIPLINE_DETAILS } from '../data/disciplinesData';
 
 export default function DisciplinesIndex({
   showHeader = true,
-  cardMinHeightClass = 'min-h-[190px] md:min-h-[220px]',
+  cardMinHeightClass = 'min-h-[260px] md:min-h-[340px]',
   sectionPaddingClass = 'py-20 md:py-28',
 }) {
   return (
@@ -48,7 +48,7 @@ export default function DisciplinesIndex({
                 <span>Our Expertise</span>
               </div>
              <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.06] tracking-[-0.02em] text-[#0B0F17]">
-  Five disciplines,{" "}
+  Four disciplines,{" "}
   <span className="font-serif italic text-[#B49A7A]">
     one shared vision.
   </span>
@@ -57,16 +57,9 @@ export default function DisciplinesIndex({
           </div>
         )}
 
-        {/* 3 in Row 1 + 2 Centered in Row 2 — Notched Architectural Cards */}
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
+        {/* Balanced 2x2 Architectural Grid — Notched Cards */}
+        <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
           {DISCIPLINE_DETAILS.map((card, idx) => {
-            let placement = 'lg:col-span-2';
-            if (idx === 3) placement = 'lg:col-span-2 lg:col-start-2';
-            if (idx === 4) {
-              placement =
-                'sm:col-span-2 sm:mx-auto sm:w-[calc(50%-1rem)] lg:col-span-2 lg:col-start-4 lg:mx-0 lg:w-full';
-            }
-
             return (
               <motion.article
                 key={card.id}
@@ -74,7 +67,7 @@ export default function DisciplinesIndex({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.55, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className={`group relative flex h-full w-full flex-col ${placement}`}
+                className="group relative flex h-full w-full flex-col"
               >
                 <Link
                   to={`/disciplines/${card.slug}`}

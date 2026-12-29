@@ -1,36 +1,125 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Award,
   Building2,
-  Check,
   Compass,
   Layers,
-  X,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
-import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
+import SmartImage from '../components/SmartImage';
+import { RevealBlock } from '../components/ArchitecturalMotion';
 import { DISCIPLINE_DETAILS } from '../data/disciplinesData';
+import { FEATURED_PROJECTS } from '../data/studioData';
+
+const DISCIPLINE_PROJECT_FILTERS = {
+  architecture: {
+    eyebrow: 'Architecture Typologies',
+    heading: 'Explore Projects by Sector',
+    ariaLabel: 'Filter Architecture projects by sector',
+    defaultFilter: 'Commercial',
+    filters: [
+      { label: 'Commercial', match: (p) => p.category === 'Commercial' },
+      {
+        label: 'Government Projects',
+        match: (p) => p.category === 'Government Projects' || p.isGovernment,
+      },
+      { label: 'Health', match: (p) => p.category === 'Health' },
+      { label: 'Hospitality', match: (p) => p.category === 'Hospitality' },
+      { label: 'Industrial', match: (p) => p.category === 'Industrial' },
+      { label: 'Institutional', match: (p) => p.category === 'Institutional' },
+    ],
+  },
+  interior: {
+    eyebrow: 'Interior Typologies',
+    heading: 'Explore Interior Projects',
+    ariaLabel: 'Filter Interior projects by type',
+    defaultFilter: 'All',
+    filters: [
+      { label: 'All', match: (p) => p.category === 'Interior' },
+      {
+        label: 'Residential',
+        match: (p) =>
+          p.category === 'Interior' &&
+          (p.index.includes('RESIDENTIAL') ||
+            p.index.includes('APARTMENT') ||
+            p.index.includes('TERRACE')),
+      },
+      {
+        label: 'Workplace',
+        match: (p) => p.category === 'Interior' && p.index.includes('WORKPLACE'),
+      },
+      {
+        label: 'Banquet & Hospitality',
+        match: (p) => p.category === 'Interior' && p.index.includes('BANQUET'),
+      },
+    ],
+  },
+  'urban-planning': {
+    eyebrow: 'Urban Planning Typologies',
+    heading: 'Explore Master Plan Projects',
+    ariaLabel: 'Filter Urban Planning projects by type',
+    defaultFilter: 'All',
+    filters: [
+      { label: 'All', match: (p) => p.category === 'Urban Planning' },
+      {
+        label: 'Waterfront & Riverfront',
+        match: (p) =>
+          p.category === 'Urban Planning' &&
+          (p.index.includes('WATERFRONT') || p.index.includes('RIVERFRONT')),
+      },
+      {
+        label: 'Heritage Precinct',
+        match: (p) => p.category === 'Urban Planning' && p.index.includes('HERITAGE'),
+      },
+      {
+        label: 'Industrial Township',
+        match: (p) => p.category === 'Urban Planning' && p.index.includes('TOWNSHIP'),
+      },
+      {
+        label: 'Urban Rehabilitation',
+        match: (p) => p.category === 'Urban Planning' && p.index.includes('REHABILITATION'),
+      },
+    ],
+  },
+  landscaping: {
+    eyebrow: 'Landscape Typologies',
+    heading: 'Explore Landscape Projects',
+    ariaLabel: 'Filter Landscaping projects by type',
+    defaultFilter: 'All',
+    filters: [
+      { label: 'All', match: (p) => p.category === 'Landscaping' },
+      {
+        label: 'Public & Heritage Parks',
+        match: (p) =>
+          p.category === 'Landscaping' &&
+          (p.index.includes('PUBLIC LANDSCAPE') || p.index.includes('HERITAGE PARK')),
+      },
+      {
+        label: 'Memorial & Statue Plaza',
+        match: (p) => p.category === 'Landscaping' && p.index.includes('STATUE'),
+      },
+      {
+        label: 'Boundary & Mural Wall',
+        match: (p) => p.category === 'Landscaping' && p.index.includes('BOUNDARY'),
+      },
+    ],
+  },
+};
 
 export default function DisciplineDetailPage({ onOpenContact }) {
   const { slug } = useParams();
   const discipline = DISCIPLINE_DETAILS.find((item) => item.slug === slug);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const filterConfig = DISCIPLINE_PROJECT_FILTERS[slug] || null;
+  const [activeFilter, setActiveFilter] = useState(
+    () => DISCIPLINE_PROJECT_FILTERS[slug]?.defaultFilter || 'All'
+  );
 
   useEffect(() => {
-    setLightboxOpen(false);
+    setActiveFilter(DISCIPLINE_PROJECT_FILTERS[slug]?.defaultFilter || 'All');
   }, [slug]);
-
-  useEffect(() => {
-    if (!lightboxOpen) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setLightboxOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxOpen]);
 
   if (!discipline) {
     return <Navigate to="/disciplines" replace />;
@@ -39,6 +128,13 @@ export default function DisciplineDetailPage({ onOpenContact }) {
   const otherDisciplines = DISCIPLINE_DETAILS.filter((item) => item.slug !== discipline.slug);
   const bannerImage = discipline.showcaseProjects?.[1]?.image || discipline.heroImage;
   const bannerCaption = discipline.showcaseProjects?.[1]?.title || discipline.heroCaption;
+
+  const currentFilterEntry = filterConfig
+    ? filterConfig.filters.find((entry) => entry.label === activeFilter) || filterConfig.filters[0]
+    : null;
+  const filteredProjects = currentFilterEntry
+    ? FEATURED_PROJECTS.filter(currentFilterEntry.match)
+    : [];
 
   return (
     <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-28">
@@ -53,60 +149,15 @@ export default function DisciplineDetailPage({ onOpenContact }) {
         description={discipline.summary}
       />
 
-      {/* Hero Split Plate */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-10 md:px-10 md:pt-12">
-        <CurtainPlate>
-          <div className="grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.55fr_0.45fr]">
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(true)}
-            className="group relative aspect-[16/10] w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer lg:h-full lg:min-h-[440px]"
-          >
-            <img
-              src={discipline.heroImage}
-              alt={discipline.heroCaption}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-          </button>
-
-          <div className="grid grid-cols-2 border-t border-[#E2DFD7] lg:grid-cols-1 lg:grid-rows-4 lg:border-t-0 lg:border-l">
-            {[
-              ['Practice Pillar', discipline.meta.pillar],
-              ['Primary Typologies', discipline.meta.typologies],
-              ['Design Focus', discipline.meta.focus],
-              ['Studio Experience', discipline.meta.experience],
-            ].map(([label, value], idx) => (
-              <div
-                key={label}
-                className={`flex flex-col justify-center border-[#E2DFD7] p-5 md:p-7 ${
-                  idx < 2 ? 'border-b' : 'lg:border-b'
-                } ${idx % 2 === 0 ? 'border-r lg:border-r-0' : ''} ${
-                  idx === 3 ? 'lg:border-b-0' : ''
-                }`}
-              >
-                <p className="font-mono text-[9px] tracking-[0.14em] text-[#8E6234] uppercase">
-                  {label}
-                </p>
-                <p className="mt-2 text-sm font-medium leading-snug md:text-base">{value}</p>
-              </div>
-            ))}
-          </div>
-          </div>
-        </CurtainPlate>
-        <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-[#5A606D] uppercase">
-          {discipline.heroCaption}
-        </p>
-      </section>
-
-      {/* Metrics Strip */}
-      <section className="mt-10 border-y border-[#E2DFD7] bg-white md:mt-14">
+      {/* Compact Metrics Strip */}
+      <section className="border-b border-[#E2DFD7] bg-white">
         <div className="mx-auto grid max-w-[1380px] grid-cols-1 divide-y divide-[#E2DFD7] px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x md:px-10">
           {[Compass, Layers, Building2, Award].map((Icon, idx) => {
             const stat = discipline.stats[idx];
             return (
               <div
                 key={stat.label}
-                className={`flex items-center gap-4 py-6 sm:px-6 lg:py-7 lg:px-7 lg:first:pl-0 lg:last:pr-0 ${
+                className={`flex items-center gap-4 py-5 sm:px-6 lg:py-6 lg:px-7 lg:first:pl-0 lg:last:pr-0 ${
                   idx < 2 ? 'sm:border-b sm:border-[#E2DFD7] lg:border-b-0' : ''
                 } ${idx % 2 === 0 ? 'sm:border-r sm:border-[#E2DFD7] lg:border-r-0 sm:pl-0' : 'sm:pr-0'}`}
               >
@@ -123,108 +174,95 @@ export default function DisciplineDetailPage({ onOpenContact }) {
         </div>
       </section>
 
-      {/* Approach Essay, Scope & Design Principles */}
-      <section className="mx-auto max-w-[1380px] px-5 py-14 md:px-10 md:py-20">
-        <RevealBlock className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Practice Philosophy */}
-          <article className="flex flex-col justify-between rounded-2xl border border-[#E2DFD7] bg-white p-6 md:p-10 lg:col-span-7">
+      {/* Discipline Project Typologies & Filter Showcase */}
+      {filterConfig && (
+        <section className="mx-auto max-w-[1380px] border-b border-[#E2DFD7] px-5 py-12 md:px-10 md:py-16">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="mb-5 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-                <span className="h-[1px] w-7 bg-[#B4834E]" />
-                <span>Practice Philosophy</span>
-              </div>
-              <h2 className="font-display text-[clamp(1.6rem,2.6vw,2.35rem)] leading-[1.12] tracking-[-0.025em] text-[#0B0F17]">
-                {discipline.essayTitle}
-              </h2>
-              <div className="mt-6 space-y-5 text-base leading-[1.82] text-[#424852] md:text-[1.06rem]">
-                {discipline.overview.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </div>
-          </article>
-
-          {/* Scope & Deliverables */}
-          <aside className="flex flex-col justify-between rounded-2xl border border-[#E2DFD7] bg-white p-6 md:p-10 lg:col-span-5">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                Scope &amp; Deliverables
+              <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
+                {filterConfig.eyebrow}
               </p>
-              <h3 className="mt-2 font-display text-2xl tracking-[-0.02em] md:text-3xl">
-                What our studio delivers
-              </h3>
-              <ul className="mt-6 space-y-3.5 border-t border-[#E2DFD7] pt-5">
-                {discipline.deliverables.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-[#2E3440] md:text-base"
-                  >
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#8E6234]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <h2 className="mt-2 font-display text-[clamp(1.75rem,3vw,2.6rem)] tracking-[-0.025em]">
+                {filterConfig.heading}
+              </h2>
             </div>
-          </aside>
-        </RevealBlock>
-
-        {/* 4 Key Design Principles Full-Width Row */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {discipline.principles.map((principle, idx) => (
-            <RevealBlock
-              key={principle.num}
-              delay={idx * 0.06}
-              className="flex flex-col justify-between rounded-2xl border border-[#E2DFD7] bg-white p-6"
-            >
-              <div>
-                <span className="font-mono text-[11px] tracking-[0.16em] text-[#8E6234] uppercase">
-                  {principle.num}
-                </span>
-                <h3 className="mt-2 font-display text-xl font-medium tracking-[-0.015em] text-[#0B0F17]">
-                  {principle.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5A606D]">
-                  {principle.detail}
-                </p>
-              </div>
-            </RevealBlock>
-          ))}
-        </div>
-
-        {/* Full-Width Consultation Banner */}
-        <RevealBlock className="mt-8 flex flex-col gap-6 rounded-2xl bg-[#0B0F17] p-7 text-white md:flex-row md:items-center md:justify-between md:p-10">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-[#E6C59C] uppercase">
-              Commission Consultation
-            </p>
-            <h3 className="mt-2 font-display text-2xl leading-snug md:text-3xl">
-              Planning {/^[aeiou]/i.test(discipline.title) ? 'an' : 'a'}{' '}
-              {discipline.title.toLowerCase()} brief?
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-white/75 md:text-base">
-              Share your plot location, area requirements, or reference drawings with our senior
-              architects in Lucknow or Delhi NCR.
-            </p>
+            <span className="font-mono text-xs tracking-[0.12em] text-[#5A606D] uppercase">
+              {filteredProjects.length}{' '}
+              {filteredProjects.length === 1 ? 'Project' : 'Projects'}
+              {activeFilter === 'All' ? '' : ` in ${activeFilter}`}
+            </span>
           </div>
-          <button
-            type="button"
-            onClick={onOpenContact}
-            className="inline-flex w-fit shrink-0 items-center gap-2 border border-white/35 px-6 py-3.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] cursor-pointer"
-          >
-            <span>Schedule a discussion</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
-        </RevealBlock>
-      </section>
 
-      {/* Representative Built & Proposed Works */}
-      <section className="mx-auto max-w-[1380px] border-t border-[#E2DFD7] px-5 pt-14 md:px-10 md:pt-18">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div
+            className="mb-10 border border-[#D4CCC0] border-l-4 border-l-[#B4834E] bg-white p-4 shadow-[0_12px_30px_-20px_rgba(11,15,23,0.18)] md:px-6 md:py-5"
+            aria-label={filterConfig.ariaLabel}
+          >
+            <div className="flex flex-wrap gap-2.5 lg:items-center">
+              {filterConfig.filters.map(({ label }) => {
+                const isActive = activeFilter === label;
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setActiveFilter(label)}
+                    aria-pressed={isActive}
+                    className={`shrink-0 cursor-pointer whitespace-nowrap border px-4 py-2.5 font-mono text-[10px] font-medium tracking-[0.08em] uppercase transition-all ${
+                      isActive
+                        ? 'border-[#B4834E] bg-[#B4834E] text-white shadow-sm'
+                        : 'border-[#C5BEB0] bg-[#FAF8F4] text-[#0B0F17] hover:border-[#0B0F17] hover:bg-[#0B0F17] hover:text-white'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project, idx) => (
+              <motion.div
+                key={`${slug}-${activeFilter}-${project.id}`}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: (idx % 3) * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Link
+                  to={project.detailRoute || '/work'}
+                  data-cursor="VIEW"
+                  className="group block text-left"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#E4E1D9]">
+                    <SmartImage
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      positionClass={project.imagePositionClass || 'object-center'}
+                      className="transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="mt-3.5 flex items-center justify-between gap-2">
+                    <h3 className="truncate font-display text-xl tracking-[-0.02em] transition-colors group-hover:text-[#8E6234]">
+                      {project.title}
+                    </h3>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8E6234] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Visual Highlights Strip */}
+      <section className="mx-auto max-w-[1380px] px-5 pt-12 md:px-10 md:pt-14">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-              Selected Projects
+              Visual Highlights
             </p>
-            <h2 className="mt-2 font-display text-[clamp(1.75rem,3vw,2.6rem)] tracking-[-0.025em]">
+            <h2 className="mt-1.5 font-display text-[clamp(1.5rem,2.6vw,2.2rem)] tracking-[-0.025em]">
               {discipline.title} in practice
             </h2>
           </div>
@@ -238,7 +276,7 @@ export default function DisciplineDetailPage({ onOpenContact }) {
         </div>
 
         <div
-          className={`grid gap-6 sm:grid-cols-2 ${
+          className={`grid gap-4 sm:grid-cols-2 ${
             discipline.showcaseProjects.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
           }`}
         >
@@ -246,91 +284,81 @@ export default function DisciplineDetailPage({ onOpenContact }) {
             <Link
               key={proj.title}
               to={proj.route}
-              className="group overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white transition-all hover:-translate-y-1 hover:border-[#B4834E]/60"
+              data-cursor="VIEW"
+              className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#E4E1D9]"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[#E4E1D9]">
-                <img
-                  src={proj.image}
-                  alt={proj.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-5">
-                <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
-                  {proj.category}
-                </p>
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <h3 className="font-display text-lg leading-snug text-[#0B0F17] transition-colors group-hover:text-[#8E6234]">
-                    {proj.title}
-                  </h3>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#5A606D] transition-colors group-hover:text-[#8E6234]" />
-                </div>
+              <img
+                src={proj.image}
+                alt={proj.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070A10]/85 via-[#070A10]/20 to-transparent" />
+              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 text-white">
+                <h3 className="truncate font-display text-base leading-snug md:text-lg">
+                  {proj.title}
+                </h3>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-white/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E6C59C]" />
               </div>
             </Link>
           ))}
         </div>
+
+        {/* Minimal Consultation CTA */}
+        <RevealBlock className="mt-10 flex flex-col gap-5 rounded-2xl bg-[#0B0F17] p-6 text-white md:flex-row md:items-center md:justify-between md:px-9 md:py-7">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.16em] text-[#E6C59C] uppercase">
+              Commission Consultation
+            </p>
+            <h3 className="mt-1.5 font-display text-2xl leading-snug md:text-3xl">
+              Planning {/^[aeiou]/i.test(discipline.title) ? 'an' : 'a'}{' '}
+              {discipline.title.toLowerCase()} project?
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenContact}
+            className="inline-flex w-fit shrink-0 cursor-pointer items-center gap-2 border border-white/35 px-6 py-3.5 font-mono text-xs tracking-[0.12em] uppercase transition-colors hover:border-[#B4834E] hover:bg-[#B4834E]"
+          >
+            <span>Schedule a discussion</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </button>
+        </RevealBlock>
       </section>
 
-      {/* Explore Other Disciplines */}
-      <section className="mx-auto mt-16 max-w-[1380px] border-t border-[#E2DFD7] px-5 pt-14 md:px-10">
+      {/* Explore Other Disciplines — Visual Cards */}
+      <section className="mx-auto mt-12 max-w-[1380px] border-t border-[#E2DFD7] px-5 pt-12 md:px-10">
         <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
           Continue Exploring
         </p>
-        <h2 className="mt-2 font-display text-2xl tracking-[-0.02em] md:text-3xl">
+        <h2 className="mt-1.5 font-display text-2xl tracking-[-0.02em] md:text-3xl">
           Other Core Disciplines
         </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {otherDisciplines.map((item) => (
             <Link
               key={item.id}
               to={`/disciplines/${item.slug}`}
-              className="group flex flex-col justify-between rounded-xl border border-[#E2DFD7] bg-white p-5 transition-colors hover:border-[#B4834E]"
+              className="group relative aspect-[16/10] overflow-hidden rounded-xl bg-[#E4E1D9]"
             >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs tracking-[0.14em] text-[#8E6234]">
-                    {item.id}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#5A606D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#8E6234]" />
-                </div>
-                <h3 className="mt-3 font-display text-xl font-medium text-[#0B0F17] group-hover:text-[#8E6234]">
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070A10]/85 via-[#070A10]/20 to-transparent" />
+              <div className="absolute right-5 bottom-4 left-5 flex items-center justify-between gap-2 text-white">
+                <h3 className="truncate font-display text-xl font-medium md:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#5A606D]">{item.summary}</p>
+                <ArrowUpRight className="h-5 w-5 shrink-0 text-white/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E6C59C]" />
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Fullscreen Plate Lightbox */}
-      <AnimatePresence>
-        {lightboxOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(false)}
-              aria-label="Close plate"
-              className="fixed top-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/70 text-white transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] cursor-pointer"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src={discipline.heroImage}
-              alt={discipline.heroCaption}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[88vh] max-w-[92vw] rounded-lg object-contain shadow-2xl"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
     </main>
   );
 }

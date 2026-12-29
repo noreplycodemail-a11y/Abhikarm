@@ -2,7 +2,7 @@ import logoLight from '../assets/media/logo-light.png';
 import logoDark from '../assets/media/logo-dark.png';
 import codeCrafterLogo from '../assets/media/codeCrafter.png';
 
-import hero1Civic from '../assets/hero/hero-1-civic.jpg';
+import hero1Civic from '../assets/hero/hero-1-civic.webp';
 import hero2Civic from '../assets/hero/hero-2-civic.jpg';
 import hero2Commercial from '../assets/hero/hero-2-commercial.jpg';
 import hero3Villa from '../assets/hero/hero-3-villa.jpg';
@@ -104,9 +104,9 @@ export const STUDIO_INFO = {
 
 export const HERO_HIGHLIGHTS = [
   {
-    label: '01 / BESPOKE RESIDENCE',
-    title: 'Classical Arched Residence',
-    meta: 'Lucknow · Heritage Form & Craft',
+    label: '01 / CIVIC & INSTITUTIONAL',
+    title: 'Biomorphic Colonnade Pavilion',
+    meta: 'Kanpur · Sculptural Ribs & Glazed Court',
     image: hero1Civic,
   },
   {

@@ -253,7 +253,7 @@ export const COMMERCIAL_PROJECTS = [
     typology: 'Government Office & Guest House (S+4)',
     clientLabel: 'U.P.R.N.S.S. Ltd., Prakhand-Ayodhya',
     briefHeading:
-      'A five-level Rampath Road complex uniting stilt parking, two floors of Deputy Registrar office halls, and upper hospitality suites.',
+      'A stilt parking, two floors of Deputy Registrar office halls, and upper hospitality suites.',
     briefBody:
       'Prepared for Uttar Pradesh Rajya Nirman Sahkari Sangh (UPRNSS) on a 696.92 Sqm. plot along Ayodhya’s prominent Rampath Road, this Stilt + 4 building replaces a dilapidated structure with 1,806.27 Sqm. of modern civic infrastructure. The stilt level accommodates 10 covered cars and entrance lobby; Floors 1 and 2 house expansive Deputy Registrar office halls; and Floors 3 and 4 provide 22 guest rooms with a 25 KW rooftop solar array.',
     stats: [

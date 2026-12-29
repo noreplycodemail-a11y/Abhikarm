@@ -1,4 +1,4 @@
-import { Compass, Layers, PenTool, Ruler, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { Compass, Layers, PenTool, Ruler, CheckCircle2, ClipboardCheck, ArrowUpRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { STUDIO_INFO } from '../data/studioData';
@@ -7,6 +7,7 @@ import conceptFacadeImg from '../assets/csjm/facade-opt4-main.webp';
 import interiorMaterialImg from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.webp';
 import workingDrawingImg from '../assets/pdf-projects/ganga-sinchai-cover.webp';
 import handoverImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
+import siteInspectionImg from '../assets/site-inspection.webp';
 
 const PROCESS_PHASES = [
   {
@@ -61,13 +62,25 @@ const PROCESS_PHASES = [
     num: '05',
     phase: 'Stage 05 · Execution',
     timeline: 'Build to Handover',
-    title: 'Site Supervision ',
+    title: 'Site Supervision',
     description:
       'We stay deeply engaged on site from excavation through finishing—conducting scheduled structural and quality audits, resolving craftsman details in real time, and delivering a snag-free space on schedule.',
     deliverables: ['Periodic Site Audits', 'Craft & Contractor Quality Control', 'As-Built Documentation'],
     icon: CheckCircle2,
     image: handoverImg,
     imageAlt: 'Finished double-height dome atrium handover quality',
+  },
+  {
+    num: '06',
+    phase: 'Stage 06 · Verification',
+    timeline: 'Pre-Handover QA',
+    title: 'Site Inspection',
+    description:
+      'Before commissioning and handover, our senior architects conduct thorough multi-point site inspections—verifying structural tolerances, waterproofing, MEP performance, finishes, and strict GFC drawing compliance.',
+    deliverables: ['Snag-List Audits', 'MEP & Testing Verification', 'Final Handover Sign-Off'],
+    icon: ClipboardCheck,
+    image: siteInspectionImg,
+    imageAlt: 'Hotel Cheers Royale Bareilly executed building site verification',
   },
 ];
 
@@ -79,14 +92,14 @@ function ProcessPage({ onOpenContact }) {
         imageAlt="Ganga Sinchai Bhawan architectural elevation by Abhikarm"
         projectCredit="Ganga Sinchai Bhawan · Lucknow"
         breadcrumb="Process"
-        eyebrow="Our 5-Stage Process"
+        eyebrow="Our 6-Stage Process"
         title="From first question"
         accentTitle="to built reality."
         description={STUDIO_INFO.manifesto}
       />
 
       <section className="mx-auto max-w-[1380px] px-5 pb-20 pt-12 md:px-10 md:pb-28 md:pt-16">
-        {/* 5 Architectural Process Stages */}
+        {/* 6 Architectural Process Stages */}
         <div className="space-y-6 md:space-y-8">
           {PROCESS_PHASES.map((step, idx) => {
             const Icon = step.icon;

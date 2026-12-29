@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowUpRight,
-  Compass,
   Expand,
   Flame,
   Landmark,
-  MapPin,
   Shield,
-  SunMedium,
   X,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -86,10 +82,10 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
         </div>
       </section>
 
-      {/* Vision, Objectives & Geographic Context */}
-      <section className="border-t border-[#E2DFD7] bg-white py-16 md:py-24">
+      {/* Vision & Cultural Mandate — Compact */}
+      <section className="border-t border-[#E2DFD7] bg-white py-12 md:py-16">
         <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="grid gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
                 01 / Vision & Cultural Mandate
@@ -97,23 +93,19 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
               <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
                 Commemorating India’s Military Heritage
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#383D47] md:text-base">
-                {WAR_MUSEUM_PROJECT.visionAndObjectives.vision}
-              </p>
 
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {WAR_MUSEUM_PROJECT.visionAndObjectives.objectives.map((obj) => (
                   <div key={obj.title} className="border border-[#E2DFD7] bg-[#F7F6F2] p-4">
-                    <p className="font-mono text-[10px] font-medium tracking-[0.16em] text-[#8E6234] uppercase">
+                    <p className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#8E6234] uppercase">
                       {obj.title}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#5A606D]">{obj.detail}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-6 lg:col-span-6">
+            <div className="lg:col-span-6">
               <button
                 type="button"
                 onClick={() =>
@@ -122,7 +114,7 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
                     title: 'Entrance Axial Promenade & Central Water Basin',
                   })
                 }
-                className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] text-left"
+                className="group relative block w-full overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] text-left"
               >
                 <img
                   src={WAR_MUSEUM_PROJECT.secondaryBanner}
@@ -134,146 +126,51 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
                   Enlarge Vista
                 </span>
               </button>
-
-              <div className="grid gap-4 border border-[#E2DFD7] bg-[#F7F6F2] p-6 sm:grid-cols-2">
-                <div>
-                  <div className="mb-2 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                    <MapPin className="h-3.5 w-3.5" />
-                    Site & Soil Context
-                  </div>
-                  <p className="text-xs leading-relaxed text-[#5A606D]">
-                    {WAR_MUSEUM_PROJECT.siteAndClimate.geography}
-                  </p>
-                </div>
-                <div>
-                  <div className="mb-2 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                    <SunMedium className="h-3.5 w-3.5" />
-                    Lucknow Climate Study
-                  </div>
-                  <div className="space-y-2">
-                    {WAR_MUSEUM_PROJECT.siteAndClimate.climate.map((c) => (
-                      <p key={c.season} className="text-xs leading-snug text-[#5A606D]">
-                        <strong className="font-medium text-[#0B0F17]">{c.season}:</strong>{' '}
-                        {c.detail}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Building Concept — Pancha Mahabhuta (5 Elements) */}
-      <section className="border-t border-[#E2DFD7] bg-[#0B0F17] py-16 text-white md:py-24">
+      <section className="border-t border-[#E2DFD7] bg-[#0B0F17] py-12 text-white md:py-16">
         <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#B4834E] uppercase">
-                02 / Architectural Concept — Pancha Mahabhuta
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
-                Five Elements Shaping Fluid Museum Wings
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-white/65">
-              Envisioning the museum itself as an artifact—composed through Indian architectural
-              terraces, courtyards, and pavilions around five symbolic wings.
+          <div className="mb-8">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#B4834E] uppercase">
+              02 / Architectural Concept — Pancha Mahabhuta
             </p>
+            <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
+              Five Elements Shaping Fluid Museum Wings
+            </h2>
           </div>
 
           <div className="grid gap-px bg-white/10 md:grid-cols-2 lg:grid-cols-5">
             {WAR_MUSEUM_PROJECT.fiveElements.map((item) => (
-              <div key={item.element} className="flex flex-col justify-between bg-[#0B0F17] p-6 md:p-7">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-medium text-[#B4834E]">
-                      Z{item.number}
-                    </span>
-                    <Flame className="h-4 w-4 text-[#B4834E]/80" />
-                  </div>
-                  <h3 className="mt-4 font-display text-xl font-medium text-white">
-                    {item.element}
-                  </h3>
-                  <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#B4834E] uppercase">
-                    {item.branch}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">{item.description}</p>
+              <div key={item.element} className="bg-[#0B0F17] p-6">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-2xl font-medium text-[#B4834E]">
+                    Z{item.number}
+                  </span>
+                  <Flame className="h-4 w-4 text-[#B4834E]/80" />
                 </div>
+                <h3 className="mt-4 font-display text-xl font-medium text-white">
+                  {item.element}
+                </h3>
+                <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#B4834E] uppercase">
+                  {item.branch}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Master Plan & 26 Numbered Campus Zones */}
-      <section className="border-t border-[#E2DFD7] bg-[#F7F6F2] py-16 md:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-                03 / 31.135-Acre Campus Master Plan
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
-                Proposed Site Plan & 26 Zoning Precincts
-              </h2>
-            </div>
-            <span className="font-mono text-[11px] tracking-[0.14em] text-[#5A606D] uppercase">
-              Site Area: 1,26,000 Sqm.
-            </span>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxImage({
-                    src: WAR_MUSEUM_PROJECT.masterPlanImage,
-                    title: 'Proposed Site Plan — 26 Programmed Zones (1,26,000 Sqm.)',
-                  })
-                }
-                className="group relative block w-full border border-[#E2DFD7] bg-white p-3 text-left"
-              >
-                <div className="relative overflow-hidden bg-[#F7F6F2]">
-                  <img
-                    src={WAR_MUSEUM_PROJECT.masterPlanImage}
-                    alt="Proposed War Museum 31.135-acre Master Plan with numbered zones 1 to 26"
-                    className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.015]"
-                  />
-                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-2 bg-[#0B0F17]/85 px-4 py-2 font-mono text-[10px] tracking-[0.15em] text-white uppercase transition-colors group-hover:bg-[#B4834E]">
-                    <Expand className="h-3.5 w-3.5" />
-                    Inspect Master Plan
-                  </span>
-                </div>
-              </button>
-            </div>
-
-            <div className="border border-[#E2DFD7] bg-white p-6 lg:col-span-4">
-              <div className="mb-4 flex items-center gap-2 border-b border-[#E2DFD7] pb-3 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                <Compass className="h-3.5 w-3.5" />
-                Site Legend (Zones 01 – 26)
-              </div>
-              <div className="grid grid-cols-1 gap-1.5 text-xs text-[#383D47] sm:grid-cols-2 lg:grid-cols-1">
-                {WAR_MUSEUM_PROJECT.masterPlanZones.map((zone) => (
-                  <p key={zone} className="leading-relaxed">
-                    {zone}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Architectural Spaces & Visualizations Explorer */}
-      <section className="border-t border-[#E2DFD7] bg-white py-16 md:py-24">
+      <section className="border-t border-[#E2DFD7] bg-white py-12 md:py-16">
         <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-                04 / Architectural Visualizations
+                03 / Architectural Visualizations
               </p>
               <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
                 Galleries, Courtyards & Civic Grounds
@@ -312,18 +209,13 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
               transition={{ duration: 0.22 }}
               className="border border-[#E2DFD7] bg-[#F7F6F2] p-5 md:p-8"
             >
-              <div className="mb-5 flex flex-col justify-between gap-4 border-b border-[#E2DFD7] pb-5 md:flex-row md:items-end">
-                <div>
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
-                    {activeSpace.tabLabel}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-2xl font-medium tracking-[-0.025em] text-[#0B0F17]">
-                    {activeSpace.title}
-                  </h3>
-                </div>
-                <p className="max-w-xl text-sm leading-relaxed text-[#5A606D]">
-                  {activeSpace.caption}
-                </p>
+              <div className="mb-5 border-b border-[#E2DFD7] pb-4">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
+                  {activeSpace.tabLabel}
+                </span>
+                <h3 className="mt-1.5 font-display text-2xl font-medium tracking-[-0.025em] text-[#0B0F17]">
+                  {activeSpace.title}
+                </h3>
               </div>
 
               {activeSpace.images ? (
@@ -379,12 +271,12 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
       </section>
 
       {/* Curatorial Program & Museum Exhibits */}
-      <section className="border-t border-[#E2DFD7] bg-[#F7F6F2] py-16 md:py-24">
+      <section className="border-t border-[#E2DFD7] bg-[#F7F6F2] py-12 md:py-16">
         <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-                05 / Exhibition Curation & Program
+                04 / Exhibition Curation & Program
               </p>
               <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
                 Museum Displays, Archives & Memorial Precincts
@@ -421,7 +313,7 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22 }}
-              className="grid gap-8 border border-[#E2DFD7] bg-white p-6 md:p-10 lg:grid-cols-12"
+              className="grid gap-8 border border-[#E2DFD7] bg-white p-6 md:p-8 lg:grid-cols-12"
             >
               <div className="lg:col-span-5">
                 <div className="mb-2 flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
@@ -431,9 +323,6 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
                 <h3 className="font-display text-2xl font-medium tracking-[-0.025em] text-[#0B0F17] md:text-3xl">
                   {activeCuration.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#5A606D]">
-                  {activeCuration.summary}
-                </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
                 {activeCuration.highlights.map((hl) => (

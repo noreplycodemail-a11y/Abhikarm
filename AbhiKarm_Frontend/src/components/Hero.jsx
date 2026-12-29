@@ -17,8 +17,8 @@ function HeroSlideImage({ slide, transitionProps, className }) {
         src={slide.image}
         alt={slide.title}
         decoding="async"
-        initial={{ opacity: 0, scale: 1.06 }}
-        animate={{ opacity: 1, scale: 1.0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={transitionProps}
         className={className}
@@ -28,8 +28,7 @@ function HeroSlideImage({ slide, transitionProps, className }) {
 }
 
 const SLIDE_TRANSITION = {
-  opacity: { duration: 1.0, ease: 'easeInOut' },
-  scale: { duration: 5.4, ease: 'easeOut' },
+  opacity: { duration: 0.9, ease: 'easeInOut' },
 };
 
 export default function Hero({ ready, onOpenContact }) {
@@ -56,12 +55,17 @@ export default function Hero({ ready, onOpenContact }) {
     const updateProgress = () => {
       rafId = 0;
       const vh = Math.max(window.innerHeight, 1);
-      const next = Math.min(Math.max((window.scrollY - overflowHeight) / vh, 0), 1);
-      coverProgress.set(next);
+      const nextEl = el.nextElementSibling;
+      const next = nextEl
+        ? Math.min(Math.max((vh - nextEl.getBoundingClientRect().top) / Math.max(el.offsetHeight, 1), 0), 1)
+        : Math.min(Math.max((window.scrollY - overflowHeight) / vh, 0), 1);
+      if (Math.abs(coverProgress.get() - next) > 0.001) {
+        coverProgress.set(next);
+      }
     };
 
-    const scheduleProgress = () => {
-      if (rafId) return;
+    const scheduleFallbackProgress = () => {
+      if (window.__lenis || rafId) return;
       rafId = requestAnimationFrame(updateProgress);
     };
 
@@ -70,28 +74,39 @@ export default function Hero({ ready, onOpenContact }) {
 
     const ro = new ResizeObserver(() => {
       updateBounds();
-      scheduleProgress();
+      if (!rafId) rafId = requestAnimationFrame(updateProgress);
     });
     ro.observe(el);
 
     const onResize = () => {
       updateBounds();
-      scheduleProgress();
+      if (!rafId) rafId = requestAnimationFrame(updateProgress);
     };
 
-    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    let detachLenis = null;
+    const attachLenis = () => {
+      detachLenis?.();
+      const lenis = window.__lenis;
+      if (lenis?.on) {
+        detachLenis = lenis.on('scroll', updateProgress);
+      }
+    };
+    attachLenis();
+
+    window.addEventListener('abhikarm:lenis-ready', attachLenis);
+    window.addEventListener('scroll', scheduleFallbackProgress, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      detachLenis?.();
       ro.disconnect();
-      window.removeEventListener('scroll', scheduleProgress);
+      window.removeEventListener('abhikarm:lenis-ready', attachLenis);
+      window.removeEventListener('scroll', scheduleFallbackProgress);
       window.removeEventListener('resize', onResize);
     };
   }, [coverProgress]);
 
-  const stageScale = useTransform(coverProgress, [0, 1], [1, 0.96]);
-  const contentY = useTransform(coverProgress, [0, 1], ['0px', '-40px']);
   const contentOpacity = useTransform(coverProgress, [0, 0.85], [1, 0.25]);
   const curtainShadowOpacity = useTransform(coverProgress, [0, 1], [0, 0.45]);
 
@@ -109,29 +124,27 @@ export default function Hero({ ready, onOpenContact }) {
       id="hero"
       ref={sectionRef}
       style={{ top: `${stickyTop}px` }}
-      className="sticky z-[1] min-h-[45svh] w-full overflow-hidden bg-[#0B0F17] text-white md:min-h-[100svh] lg:min-h-[115svh]"
+      className="sticky z-[1] mt-20 min-h-[50svh] w-full overflow-hidden bg-[#0B0F17] text-white md:h-[calc(100svh-5rem)] md:min-h-[560px]"
     >
       {/* Background Stage */}
-      <motion.div
-        style={{ scale: stageScale }}
-        className="absolute inset-0 h-full will-change-transform transform-gpu"
-      >
-        <HeroSlideImage
-          slide={activeSlide}
-          transitionProps={SLIDE_TRANSITION}
-          className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
-        />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0B0F17]">
+        <div className="relative h-full w-full">
+          <HeroSlideImage
+            slide={activeSlide}
+            transitionProps={SLIDE_TRANSITION}
+            className="absolute inset-0 h-full w-full object-cover object-top will-change-[opacity]"
+          />
 
-        <div className="absolute inset-0 bg-[#070A10]/28 backdrop-blur-[1.25px] md:bg-[#070A10]/22" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070A10]/40 via-[#070A10]/25 via-[48%] to-[#070A10]/75 md:from-[#070A10]/26 md:via-[#070A10]/22 md:to-[#070A10]/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/72 via-transparent via-[45%] to-transparent" />
 
-        {/* Dynamic dimming overlay */}
-        <motion.div
-          aria-hidden="true"
-          style={{ opacity: curtainShadowOpacity }}
-          className="pointer-events-none absolute inset-0 bg-[#070A10]"
-        />
-      </motion.div>
+          {/* Dynamic dimming overlay */}
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: curtainShadowOpacity }}
+            className="pointer-events-none absolute inset-0 bg-[#070A10]"
+          />
+        </div>
+      </div>
 
       {/* Architectural Vertical Grid Lines (5 Columns) */}
       <div
@@ -146,70 +159,14 @@ export default function Hero({ ready, onOpenContact }) {
       </div>
 
       {/* Foreground Content */}
-      <div className="relative z-10 mx-auto flex min-h-[45svh] max-w-[1380px] flex-col justify-between px-4 pt-20 pb-6 sm:px-5 md:min-h-[100svh] md:px-10 md:pt-0 md:pb-12 lg:min-h-[115svh]">
-        
-        {/* Center Text Area */}
-        <motion.div
-          style={{ y: contentY, opacity: contentOpacity }}
-          className="pointer-events-none flex flex-1 flex-col items-center justify-center px-2 pt-3 pb-5 text-center md:px-6 md:pt-24 md:pb-6 lg:relative lg:top-32 lg:z-10 lg:h-[100svh] lg:min-h-[560px] lg:flex-none lg:pt-24 lg:pb-0"
-        >
-          {/* Heading */}
-          <div className="w-full max-w-[1280px] px-1 py-1">
-            <motion.h1
-              initial={{ y: '105%' }}
-              animate={ready ? { y: '0%' } : {}}
-              transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto font-display text-[clamp(1.75rem,4.5vw,4.5rem)] font-semibold leading-[1.08] tracking-[0.04em] text-white uppercase md:tracking-[0.06em] md:whitespace-nowrap [word-spacing:0.06em] [text-shadow:0_4px_26px_rgba(0,0,0,0.85)]"
-            >
-              BEYOND ARCHITECTURE.
-            </motion.h1>
-          </div>
-
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={ready ? { scaleX: 1, opacity: 1 } : {}}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="my-3 h-[1px] w-12 bg-white/60 md:my-7 md:w-14"
-          />
-
-          {/* Subtext */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.75, delay: 0.4 }}
-            className="max-w-4xl text-sm font-medium tracking-[0.03em] text-white/95 [text-shadow:0_2px_16px_rgba(0,0,0,0.85)] sm:text-lg md:text-2xl"
-          >
-            Envisioning Spaces. Enriching Experiences. Shaping Futures.
-          </motion.p>
-
-          {/* Disciplines line */}
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={ready ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.75, delay: 0.48 }}
-            className="mt-2.5 font-mono text-[10px] font-medium tracking-[0.18em] uppercase text-[#F7CE86] [text-shadow:0_2px_14px_rgba(0,0,0,0.9)] sm:text-xs sm:tracking-[0.24em] md:mt-3.5"
-          >
-            ARCHITECTURE · URBAN DESIGN · INTERIORS · LANDSCAPE
-          </motion.p>
-
-          <motion.button
-            type="button"
-            aria-label="Scroll to studio section"
-            onClick={() => smoothScrollTo('#studio')}
-            whileHover={{ y: 3 }}
-            className="pointer-events-auto mt-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/50 text-white/90 transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer md:mt-7 md:h-10 md:w-10 lg:mt-12"
-          >
-            <ArrowDown className="h-4 w-4 md:h-5 md:w-5" />
-          </motion.button>
-        </motion.div>
-
-        {/* Bottom Bar: Info + Dots + CTAs */}
+      <div className="relative z-10 mx-auto flex min-h-[50svh] max-w-[1380px] flex-col justify-end px-4 pt-8 pb-6 sm:px-5 md:h-full md:px-10 md:pb-8">
+        {/* Bottom Bar: Info + Dots + Down Arrow + CTAs */}
         <motion.div
           style={{ opacity: contentOpacity }}
-          className="relative z-20 mt-auto flex flex-col gap-3.5 pt-2 md:flex-row md:items-end md:justify-between md:gap-6 md:pt-6"
+          className="relative z-20 mt-auto grid grid-cols-1 gap-4 pt-2 md:grid-cols-[1fr_auto_1fr] md:items-end md:gap-6 md:pt-6"
         >
           {/* Left Side: Slide Info & Dots */}
-          <div className="min-h-[44px] flex-1 md:min-h-[54px]">
+          <div className="min-h-[44px] md:min-h-[54px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIdx}
@@ -249,8 +206,21 @@ export default function Hero({ ready, onOpenContact }) {
             </div>
           </div>
 
+          {/* Center: Down Scroll Arrow */}
+          <div className="flex justify-center md:pb-1">
+            <motion.button
+              type="button"
+              aria-label="Scroll to studio section"
+              onClick={() => smoothScrollTo('#studio')}
+              whileHover={{ y: 3 }}
+              className="pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/55 bg-[#0B0F17]/35 text-white/95 backdrop-blur-sm transition-colors hover:bg-white hover:text-[#0B0F17] cursor-pointer md:h-11 md:w-11"
+            >
+              <ArrowDown className="h-4 w-4 md:h-5 md:w-5" />
+            </motion.button>
+          </div>
+
           {/* Right Side: CTAs */}
-          <div className="grid grid-cols-2 items-center gap-3 md:flex md:flex-wrap">
+          <div className="grid grid-cols-2 items-center gap-3 md:flex md:flex-wrap md:justify-end">
             <button
               type="button"
               onClick={() => smoothScrollTo('#work')}

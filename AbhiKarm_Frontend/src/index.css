@@ -24,6 +24,23 @@
     font-family: var(--font-sans);
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
   body {
     overflow-x: clip;
   }
@@ -131,6 +148,54 @@
   animation-play-state: paused;
 }
 
+@keyframes vertical-marquee-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes vertical-marquee-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-clients-vertical-up {
+  display: flex;
+  flex-direction: column;
+  animation: vertical-marquee-up 26s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.animate-clients-vertical-up-slow {
+  display: flex;
+  flex-direction: column;
+  animation: vertical-marquee-up 30s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.animate-clients-vertical-down {
+  display: flex;
+  flex-direction: column;
+  animation: vertical-marquee-down 28s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.vertical-clients-col:hover .animate-clients-vertical-up,
+.vertical-clients-col:hover .animate-clients-vertical-up-slow,
+.vertical-clients-col:hover .animate-clients-vertical-down {
+  animation-play-state: paused;
+}
+
 /* Smooth hairline underline hover */
 .hover-line {
   position: relative;
@@ -154,7 +219,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-slow,
-  .animate-ticker {
+  .animate-ticker,
+  .animate-clients-vertical-up,
+  .animate-clients-vertical-up-slow,
+  .animate-clients-vertical-down {
     animation: none;
   }
 }

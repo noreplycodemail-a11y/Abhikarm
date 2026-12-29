@@ -25,7 +25,6 @@ const QUICK_LINKS = [
 const SERVICES_LINKS = [
   { label: 'Architecture Design', to: '/disciplines/architecture' },
   { label: 'Interior Design', to: '/disciplines/interior' },
-  { label: 'Vastu', to: '/disciplines/vastu' },
   { label: 'Urban Planning', to: '/disciplines/urban-planning' },
   { label: 'Landscaping', to: '/disciplines/landscaping' },
 ];

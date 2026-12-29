@@ -98,10 +98,7 @@ function WorkPage({ onOpenContact, onSelectProject }) {
                     View project <span aria-hidden="true">↗</span>
                   </span>
                 </div>
-                <p className="mt-5 font-mono text-[10px] tracking-[0.15em] text-[#8E6234] uppercase">
-                  {project.index}
-                </p>
-                <h2 className="mt-2 font-display text-2xl tracking-[-0.02em] transition-colors group-hover:text-[#8E6234]">
+                <h2 className="mt-4 font-display text-2xl tracking-[-0.02em] transition-colors group-hover:text-[#8E6234]">
                   {project.title}
                 </h2>
                 <p className="mt-2 text-sm text-[#6A707A]">{project.location}</p>

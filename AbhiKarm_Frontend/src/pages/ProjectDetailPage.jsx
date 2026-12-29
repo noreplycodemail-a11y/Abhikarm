@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Compass, Layers, MapPin, SunMedium, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Compass, Expand, Layers, X } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { CurtainPlate } from '../components/ArchitecturalMotion';
 import { CSJM_PROJECT } from '../data/csjmProjectData';
@@ -74,139 +74,27 @@ export default function ProjectDetailPage({ onOpenContact }) {
         </div>
       </section>
 
-      {/* Site Context, Topography & Climate Analysis */}
-      <section className="border-t border-[#E2DFD7] bg-white py-16 md:py-24">
+      {/* Design Principles — Compact */}
+      <section className="border-t border-[#E2DFD7] bg-[#0B0F17] py-12 text-white md:py-16">
         <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-                01 / Site, Location & Climate
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
-                Campus Context & Environmental Study
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#5A606D]">
-              Situated in Kanpur Nagar on the southern bank of the River Ganga, integrated seamlessly
-              with university circulation arteries and neighboring public nodes.
+          <div className="mb-8">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#B4834E] uppercase">
+              01 / Architectural Framework
             </p>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-12">
-            {/* Existing Site CAD Plan */}
-            <div className="lg:col-span-7">
-              <div className="border border-[#E2DFD7] bg-[#F7F6F2] p-3">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxImage({
-                      src: CSJM_PROJECT.sitePlanImage,
-                      title: 'Existing Site Plan — CSJM University Campus (3,713.9 Sqm.)',
-                    })
-                  }
-                  className="group relative block w-full overflow-hidden bg-white text-left"
-                >
-                  <img
-                    src={CSJM_PROJECT.sitePlanImage}
-                    alt="Existing Site Plan for CSJM University Community Centre"
-                    className="w-full object-contain transition-transform duration-500 group-hover:scale-[1.015]"
-                  />
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 bg-[#0B0F17]/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-white uppercase">
-                    <Expand className="h-3 w-3" />
-                    Inspect CAD Plan
-                  </span>
-                </button>
-                <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-3 font-mono text-[10px] tracking-[0.14em] text-[#5A606D] uppercase">
-                  <span>Existing Campus Boundary & Roads (7.50 m & 5.0 m)</span>
-                  <span>3,713.9 Sqm. Plot</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Context + Climate Details */}
-            <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-              <div className="border border-[#E2DFD7] bg-[#F7F6F2] p-6">
-                <div className="mb-3 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                  <MapPin className="h-3.5 w-3.5" />
-                  Location & Topography
-                </div>
-                <p className="text-sm leading-relaxed text-[#0B0F17]">
-                  {CSJM_PROJECT.locationContext.region}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#5A606D]">
-                  {CSJM_PROJECT.locationContext.terrain}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#5A606D]">
-                  {CSJM_PROJECT.locationContext.roadsAndLandmarks}
-                </p>
-
-                <div className="mt-5 grid grid-cols-3 gap-3 border-t border-[#E2DFD7] pt-4">
-                  {CSJM_PROJECT.locationContext.distances.map((d) => (
-                    <div key={d.city}>
-                      <span className="block font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
-                        {d.city}
-                      </span>
-                      <span className="mt-0.5 block font-display text-base font-medium text-[#0B0F17]">
-                        {d.distance}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="border border-[#E2DFD7] bg-[#F7F6F2] p-6">
-                <div className="mb-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                  <SunMedium className="h-3.5 w-3.5" />
-                  Subtropical Climate Response
-                </div>
-                <div className="space-y-4">
-                  {CSJM_PROJECT.locationContext.climate.map((item) => (
-                    <div key={item.season} className="border-l-2 border-[#B4834E] pl-3.5">
-                      <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#0B0F17] uppercase">
-                        {item.season}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#5A606D]">{item.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Design Principles */}
-      <section className="border-t border-[#E2DFD7] bg-[#0B0F17] py-16 text-white md:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#B4834E] uppercase">
-                02 / Architectural Framework
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
-                Five Core Design Principles
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-white/65">
-              Every spatial and facade proposal is anchored in inclusive access, climate resilience,
-              and rapid multi-event adaptability.
-            </p>
+            <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
+              Five Core Design Principles
+            </h2>
           </div>
 
           <div className="grid gap-px bg-white/10 md:grid-cols-2 lg:grid-cols-5">
             {CSJM_PROJECT.designPrinciples.map((principle) => (
-              <div key={principle.number} className="flex flex-col justify-between bg-[#0B0F17] p-6 md:p-7">
-                <div>
-                  <span className="font-mono text-2xl font-medium text-[#B4834E]">
-                    {principle.number}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl font-medium tracking-[-0.02em] text-white">
-                    {principle.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">
-                    {principle.description}
-                  </p>
-                </div>
+              <div key={principle.number} className="bg-[#0B0F17] p-6">
+                <span className="font-mono text-2xl font-medium text-[#B4834E]">
+                  {principle.number}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-medium tracking-[-0.02em] text-white">
+                  {principle.title}
+                </h3>
               </div>
             ))}
           </div>
@@ -214,12 +102,12 @@ export default function ProjectDetailPage({ onOpenContact }) {
       </section>
 
       {/* Spatial Proposals Comparison (01 / 02 / 04) */}
-      <section className="border-t border-[#E2DFD7] bg-[#F7F6F2] py-16 md:py-24">
+      <section className="border-t border-[#E2DFD7] bg-[#F7F6F2] py-12 md:py-16">
         <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-                03 / Spatial Planning Studies
+                02 / Spatial Planning Studies
               </p>
               <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
                 Architectural Design Proposals
@@ -250,136 +138,78 @@ export default function ProjectDetailPage({ onOpenContact }) {
             </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeProposal.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-              className="border border-[#E2DFD7] bg-white p-6 md:p-10"
-            >
-              <div className="grid gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-6">
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
-                    {activeProposal.badge}
-                  </span>
-                  <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.025em] md:text-3xl">
-                    {activeProposal.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#5A606D] md:text-base">
-                    {activeProposal.tagline}
-                  </p>
+          <motion.div
+            key={activeProposal.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className="border border-[#E2DFD7] bg-white p-6 md:p-8"
+          >
+            <div className="grid gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
+                  {activeProposal.badge}
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.025em] md:text-3xl">
+                  {activeProposal.title}
+                </h3>
 
-                  {/* Metrics Grid */}
-                  <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[#E2DFD7] py-5">
-                    {activeProposal.metrics.map((m) => (
-                      <div key={m.label}>
-                        <span className="block font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
-                          {m.label}
-                        </span>
-                        <span className="mt-1 block font-display text-base font-medium text-[#0B0F17]">
-                          {m.value}
+                {/* Metrics Grid */}
+                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-[#E2DFD7] pt-5">
+                  {activeProposal.metrics.map((m) => (
+                    <div key={m.label}>
+                      <span className="block font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
+                        {m.label}
+                      </span>
+                      <span className="mt-1 block font-display text-base font-medium text-[#0B0F17]">
+                        {m.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Seating / Hall Transformation Matrix */}
+              <div className="lg:col-span-6">
+                <div className="border border-[#E2DFD7] bg-[#F7F6F2] p-6">
+                  <div className="mb-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
+                    <Compass className="h-3.5 w-3.5" />
+                    Hall Modularity & Seating Capacity
+                  </div>
+                  <div className="divide-y divide-[#E2DFD7]">
+                    {activeProposal.seatingModes.map((mode) => (
+                      <div
+                        key={mode.mode}
+                        className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
+                      >
+                        <div>
+                          <p className="font-display text-base font-medium text-[#0B0F17]">
+                            {mode.mode}
+                          </p>
+                          <p className="font-mono text-[11px] text-[#5A606D]">
+                            {mode.dimensions}
+                          </p>
+                        </div>
+                        <span className="border border-[#B4834E]/40 bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#8E6234] uppercase">
+                          {mode.seats}
                         </span>
                       </div>
                     ))}
                   </div>
-
-                  {/* Program Highlights */}
-                  <div className="mt-6">
-                    <div className="mb-3 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                      <Layers className="h-3.5 w-3.5" />
-                      Program & Technical Highlights
-                    </div>
-                    <ul className="space-y-2.5 text-sm text-[#383D47]">
-                      {activeProposal.programHighlights.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2.5">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#B4834E]" />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Seating / Hall Transformation Matrix */}
-                <div className="flex flex-col justify-between gap-6 lg:col-span-6">
-                  <div className="border border-[#E2DFD7] bg-[#F7F6F2] p-6">
-                    <div className="mb-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                      <Compass className="h-3.5 w-3.5" />
-                      Hall Modularity & Seating Capacity
-                    </div>
-                    <div className="divide-y divide-[#E2DFD7]">
-                      {activeProposal.seatingModes.map((mode) => (
-                        <div
-                          key={mode.mode}
-                          className="flex flex-wrap items-center justify-between gap-2 py-3.5 first:pt-0 last:pb-0"
-                        >
-                          <div>
-                            <p className="font-display text-base font-medium text-[#0B0F17]">
-                              {mode.mode}
-                            </p>
-                            <p className="font-mono text-[11px] text-[#5A606D]">
-                              {mode.dimensions}
-                            </p>
-                          </div>
-                          <span className="border border-[#B4834E]/40 bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#8E6234] uppercase">
-                            {mode.seats}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Proposal Floor Plan Plates */}
-                  <div
-                    className={`grid gap-4 ${
-                      activeProposal.drawings.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
-                    }`}
-                  >
-                    {activeProposal.drawings.map((drawing) => (
-                      <button
-                        key={drawing.title}
-                        type="button"
-                        onClick={() =>
-                          setLightboxImage({
-                            src: drawing.image,
-                            title: drawing.title,
-                          })
-                        }
-                        className="group border border-[#E2DFD7] bg-[#F7F6F2] p-2.5 text-left transition-colors hover:border-[#0B0F17]"
-                      >
-                        <div className="relative aspect-[4/3] overflow-hidden bg-white">
-                          <img
-                            src={drawing.image}
-                            alt={drawing.title}
-                            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-                          <span className="absolute right-2 bottom-2 bg-[#0B0F17]/80 p-1.5 text-white opacity-85 transition-opacity group-hover:opacity-100">
-                            <Expand className="h-3 w-3" />
-                          </span>
-                        </div>
-                        <p className="mt-2.5 font-display text-sm font-medium text-[#0B0F17]">
-                          {drawing.title}
-                        </p>
-                        <p className="mt-1 text-xs leading-snug text-[#5A606D]">{drawing.caption}</p>
-                      </button>
-                    ))}
-                  </div>
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Conceptual Facade Design Options */}
-      <section className="border-t border-[#E2DFD7] bg-white py-16 md:py-24">
+      <section className="border-t border-[#E2DFD7] bg-white py-12 md:py-16">
         <div className="mx-auto max-w-[1380px] px-5 md:px-10">
-          <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-                04 / Architectural Language
+                03 / Architectural Language
               </p>
               <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.03em] md:text-4xl">
                 Conceptual Façade Explorations
@@ -409,73 +239,65 @@ export default function ProjectDetailPage({ onOpenContact }) {
             </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeFacade.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-            >
-              <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#E2DFD7] pb-6 md:flex-row md:items-end">
-                <div>
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
-                    {activeFacade.code} // {activeFacade.materiality}
-                  </span>
-                  <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.025em] md:text-3xl">
-                    {activeFacade.title}
-                  </h3>
-                </div>
-                <p className="max-w-xl text-sm leading-relaxed text-[#5A606D]">
-                  {activeFacade.description}
-                </p>
-              </div>
+          <motion.div
+            key={activeFacade.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <div className="mb-6 border-b border-[#E2DFD7] pb-4">
+              <span className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
+                {activeFacade.code} // {activeFacade.materiality}
+              </span>
+              <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.025em] md:text-3xl">
+                {activeFacade.title}
+              </h3>
+            </div>
 
-              <div className="grid gap-5 lg:grid-cols-12">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxImage({
-                      src: activeFacade.primaryImage,
-                      title: `${activeFacade.code}: ${activeFacade.title} — Primary View`,
-                    })
-                  }
-                  className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] text-left lg:col-span-7"
-                >
-                  <img
-                    src={activeFacade.primaryImage}
-                    alt={`${activeFacade.title} primary facade render`}
-                    className="h-[260px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] sm:h-[340px] lg:h-[400px]"
-                  />
-                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 bg-[#0B0F17]/80 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-white uppercase">
-                    <Expand className="h-3 w-3" />
-                    Enlarge Elevation
-                  </span>
-                </button>
+            <div className="grid gap-5 lg:grid-cols-12">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImage({
+                    src: activeFacade.primaryImage,
+                    title: `${activeFacade.code}: ${activeFacade.title} — Primary View`,
+                  })
+                }
+                className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] text-left lg:col-span-7"
+              >
+                <img
+                  src={activeFacade.primaryImage}
+                  alt={`${activeFacade.title} primary facade render`}
+                  className="h-[260px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] sm:h-[340px] lg:h-[400px]"
+                />
+                <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 bg-[#0B0F17]/80 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-white uppercase">
+                  <Expand className="h-3 w-3" />
+                  Enlarge Elevation
+                </span>
+              </button>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxImage({
-                      src: activeFacade.secondaryImage,
-                      title: `${activeFacade.code}: ${activeFacade.title} — Alternate Perspective`,
-                    })
-                  }
-                  className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] text-left lg:col-span-5"
-                >
-                  <img
-                    src={activeFacade.secondaryImage}
-                    alt={`${activeFacade.title} alternate perspective`}
-                    className="h-[260px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] sm:h-[340px] lg:h-[400px]"
-                  />
-                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 bg-[#0B0F17]/80 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-white uppercase">
-                    <Expand className="h-3 w-3" />
-                    Alternate View
-                  </span>
-                </button>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImage({
+                    src: activeFacade.secondaryImage,
+                    title: `${activeFacade.code}: ${activeFacade.title} — Alternate Perspective`,
+                  })
+                }
+                className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] text-left lg:col-span-5"
+              >
+                <img
+                  src={activeFacade.secondaryImage}
+                  alt={`${activeFacade.title} alternate perspective`}
+                  className="h-[260px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] sm:h-[340px] lg:h-[400px]"
+                />
+                <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 bg-[#0B0F17]/80 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-white uppercase">
+                  <Expand className="h-3 w-3" />
+                  Alternate View
+                </span>
+              </button>
+            </div>
+          </motion.div>
         </div>
       </section>
 

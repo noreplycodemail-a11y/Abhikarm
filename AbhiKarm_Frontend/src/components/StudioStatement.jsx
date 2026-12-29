@@ -67,7 +67,7 @@ export default function StudioStatement() {
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-[#070A10]/65 backdrop-blur-[1px]" />
+            <div className="absolute inset-0 bg-[#070A10]/68" />
           </motion.div>
         )}
       </AnimatePresence>

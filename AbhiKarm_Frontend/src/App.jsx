@@ -48,13 +48,14 @@ export default function App() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.095,
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.15,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.35,
     });
     lenisRef.current = lenis;
     window.__lenis = lenis;
+    window.dispatchEvent(new Event('abhikarm:lenis-ready'));
 
     let rafId;
     function raf(time) {
@@ -175,7 +176,7 @@ export default function App() {
           element={<HospitalityProjectDetailPage onOpenContact={handleOpenContact} />}
         />
         <Route
-          path="/process"
+          path="/Services"
           element={<ProcessPage onOpenContact={handleOpenContact} />}
         />
         <Route

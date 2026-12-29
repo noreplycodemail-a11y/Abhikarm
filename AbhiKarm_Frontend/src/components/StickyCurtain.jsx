@@ -25,24 +25,26 @@ export default function StickyCurtain({ zIndex, children, isLast = false }) {
     const updateProgress = () => {
       rafId = 0;
       if (isLast) {
-        coverProgress.set(0);
+        if (coverProgress.get() !== 0) coverProgress.set(0);
         return;
       }
 
       const nextEl = el.nextElementSibling;
       if (!nextEl) {
-        coverProgress.set(0);
+        if (coverProgress.get() !== 0) coverProgress.set(0);
         return;
       }
 
       const vh = Math.max(window.innerHeight, 1);
       const nextTop = nextEl.getBoundingClientRect().top;
       const nextProgress = Math.min(Math.max((vh - nextTop) / vh, 0), 1);
-      coverProgress.set(nextProgress);
+      if (Math.abs(coverProgress.get() - nextProgress) > 0.001) {
+        coverProgress.set(nextProgress);
+      }
     };
 
-    const scheduleProgress = () => {
-      if (isLast || rafId) return;
+    const scheduleFallbackProgress = () => {
+      if (isLast || window.__lenis || rafId) return;
       rafId = requestAnimationFrame(updateProgress);
     };
 
@@ -51,22 +53,35 @@ export default function StickyCurtain({ zIndex, children, isLast = false }) {
 
     const ro = new ResizeObserver(() => {
       updateStickyTop();
-      scheduleProgress();
+      if (!isLast && !rafId) rafId = requestAnimationFrame(updateProgress);
     });
     ro.observe(el);
 
     const onResize = () => {
       updateStickyTop();
-      scheduleProgress();
+      if (!isLast && !rafId) rafId = requestAnimationFrame(updateProgress);
     };
 
-    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    let detachLenis = null;
+    const attachLenis = () => {
+      detachLenis?.();
+      const lenis = window.__lenis;
+      if (!isLast && lenis?.on) {
+        detachLenis = lenis.on('scroll', updateProgress);
+      }
+    };
+    attachLenis();
+
+    window.addEventListener('abhikarm:lenis-ready', attachLenis);
+    window.addEventListener('scroll', scheduleFallbackProgress, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      detachLenis?.();
       ro.disconnect();
-      window.removeEventListener('scroll', scheduleProgress);
+      window.removeEventListener('abhikarm:lenis-ready', attachLenis);
+      window.removeEventListener('scroll', scheduleFallbackProgress);
       window.removeEventListener('resize', onResize);
     };
   }, [coverProgress, isLast]);
@@ -78,7 +93,7 @@ export default function StickyCurtain({ zIndex, children, isLast = false }) {
       ref={layerRef}
       data-curtain-layer
       style={{ position: 'sticky', top: `${stickyTop}px`, zIndex }}
-      className="relative overflow-x-clip bg-[#F7F6F2] shadow-[0_-18px_40px_rgba(7,10,16,0.14)]"
+      className="relative overflow-x-clip bg-[#F7F6F2] shadow-[0_-18px_40px_rgba(7,10,16,0.14)] transform-gpu will-change-transform"
     >
       <div>{children}</div>
 
@@ -86,7 +101,7 @@ export default function StickyCurtain({ zIndex, children, isLast = false }) {
         <motion.div
           aria-hidden="true"
           style={{ opacity: dimOpacity }}
-          className="pointer-events-none absolute inset-0 z-30 bg-[#070A10]"
+          className="pointer-events-none absolute inset-0 z-30 bg-[#070A10] will-change-[opacity]"
         />
       )}
     </div>

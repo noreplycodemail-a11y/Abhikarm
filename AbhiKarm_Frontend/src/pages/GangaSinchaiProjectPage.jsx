@@ -2,7 +2,6 @@ import { Building2, CheckCircle2, Download, IndianRupee, MapPin, ShieldCheck, Su
 import PageHero from '../components/PageHero';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import gangaFacade from '../assets/pdf-projects/ganga-sinchai-page-9.webp';
-import gangaExisting from '../assets/pdf-projects/ganga-sinchai-page-8.webp';
 import gangaLobby from '../assets/pdf-projects/ganga-sinchai-page-11.webp';
 import gangaOffice from '../assets/pdf-projects/ganga-sinchai-page-14.webp';
 import gangaConference from '../assets/pdf-projects/ganga-sinchai-page-16.webp';
@@ -83,7 +82,7 @@ export default function GangaSinchaiProjectPage() {
         </CurtainPlate>
       </section>
 
-      <section className="mx-auto max-w-[1380px] px-5 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-[1380px] px-5 py-10 md:px-10 md:py-14">
         <RevealBlock className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
             <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">Project Brief</p>
@@ -92,11 +91,6 @@ export default function GangaSinchaiProjectPage() {
             <h2 className="max-w-4xl font-display text-3xl leading-[1.12] tracking-[-0.025em] md:text-5xl">
               A public institutional building reimagined for accessibility, efficiency, and a confident civic identity.
             </h2>
-            <p className="mt-6 max-w-3xl text-base leading-7 text-[#5A606D] md:text-lg">
-              The revised renovation proposal modernizes the Ganga Sinchai Bhawan while preserving its administrative role.
-              The scheme improves the building exterior, offices, conference facilities, services, fire safety, accessibility,
-              energy performance, and environmental systems.
-            </p>
           </div>
         </RevealBlock>
       </section>
@@ -144,13 +138,13 @@ export default function GangaSinchaiProjectPage() {
             <h2 className="font-display text-3xl md:text-5xl">Clarity, flow, and civic presence</h2>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {[gangaExisting, gangaLobby, gangaOffice].map((image, index) => (
+            {[gangaConference, gangaLobby, gangaOffice].map((image, index) => (
               <figure key={image} className="group overflow-hidden rounded-xl border border-white/10">
                 <div className="aspect-[4/3] overflow-hidden">
-                  <img src={image} alt={['Existing building condition', 'Proposed entrance lobby', 'Proposed office interior'][index]} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <img src={image} alt={['Conference hall proposal', 'Proposed entrance lobby', 'Proposed office interior'][index]} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-[10px] tracking-[0.12em] text-white/70 uppercase">
-                  {['Existing condition', 'Entrance lobby', 'Officer interior'][index]}
+                  {['Conference hall', 'Entrance lobby', 'Officer interior'][index]}
                 </figcaption>
               </figure>
             ))}
