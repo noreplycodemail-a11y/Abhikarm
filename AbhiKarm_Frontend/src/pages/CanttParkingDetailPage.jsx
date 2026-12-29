@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowUpRight,
   Building2,
   CarFront,
@@ -13,6 +11,8 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { CANTT_PARKING_PROJECT } from '../data/canttParkingData';
 
 export default function CanttParkingDetailPage({ onOpenContact }) {
@@ -33,84 +33,57 @@ export default function CanttParkingDetailPage({ onOpenContact }) {
 
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
-      {/* Top Breadcrumb & Title Header */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-28 pb-12 md:px-10 md:pt-36 md:pb-16">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
-          <Link
-            to="/#work"
-            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#5A606D] uppercase transition-colors hover:text-[#0B0F17]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Selected Work
-          </Link>
-          <span className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-            {CANTT_PARKING_PROJECT.code}
-          </span>
-        </div>
+      <PageHero
+        image={CANTT_PARKING_PROJECT.siteSurroundingsImage}
+        imageAlt="Aerial site surroundings at Sadar Bazaar, Lucknow Cantonment"
+        projectCredit={CANTT_PARKING_PROJECT.code}
+        backTo="/work"
+        backLabel="Back to Selected Work"
+        eyebrow={`${CANTT_PARKING_PROJECT.clientAgency} · ${CANTT_PARKING_PROJECT.location}`}
+        title={CANTT_PARKING_PROJECT.title}
+        description={CANTT_PARKING_PROJECT.subtitle}
+      />
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="mb-3 font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
-              {CANTT_PARKING_PROJECT.clientAgency} · {CANTT_PARKING_PROJECT.location}
-            </p>
-            <h1 className="font-display text-[clamp(2.3rem,5vw,4.5rem)] leading-[0.98] font-medium tracking-[-0.04em] text-[#0B0F17]">
-              {CANTT_PARKING_PROJECT.title}
-            </h1>
-          </div>
-          <div className="lg:col-span-4">
-            <p className="text-[15px] leading-relaxed text-[#5A606D] md:text-base">
-              {CANTT_PARKING_PROJECT.subtitle}
-            </p>
-          </div>
-        </div>
-
-        {/* Hero Architectural Split Plate: Aerial Context + Proposed Site Plan */}
-        <div className="mt-10 grid gap-5 lg:grid-cols-12">
-          <button
-            type="button"
+      {/* Architectural Split Plate & Key Metrics */}
+      <section className="mx-auto max-w-[1380px] px-5 pt-10 pb-12 md:px-10 md:pt-12 md:pb-14">
+        <CurtainPlate>
+          <div className="grid gap-5 lg:grid-cols-12">
+          <div
             onClick={() =>
               setLightboxImage({
                 src: CANTT_PARKING_PROJECT.siteSurroundingsImage,
                 title: 'Site & Surroundings — Sadar Bazaar, Cantt Board Lucknow',
               })
             }
-            className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] text-left lg:col-span-7"
+            className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] text-left cursor-pointer lg:col-span-7"
           >
             <img
               src={CANTT_PARKING_PROJECT.siteSurroundingsImage}
               alt="Aerial site surroundings at Sadar Bazaar, Lucknow Cantonment"
               className="h-[280px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] sm:h-[380px] lg:h-[460px]"
             />
-            <span className="absolute right-4 bottom-4 inline-flex items-center gap-2 border border-white/25 bg-[#0B0F17]/80 px-4 py-2 font-mono text-[10px] tracking-[0.16em] text-white uppercase backdrop-blur-sm transition-colors group-hover:bg-[#B4834E]">
-              <Expand className="h-3.5 w-3.5" />
-              Aerial Context Map
-            </span>
-          </button>
+          </div>
 
-          <button
-            type="button"
+          <div
             onClick={() =>
               setLightboxImage({
                 src: CANTT_PARKING_PROJECT.heroImage,
                 title: 'Proposed Site & Clockwise Circulation Plan (1,595.78 Sqm.)',
               })
             }
-            className="group relative overflow-hidden border border-[#E2DFD7] bg-white p-3 text-left lg:col-span-5"
+            className="group relative overflow-hidden border border-[#E2DFD7] bg-white p-3 text-left cursor-pointer lg:col-span-5"
           >
             <img
               src={CANTT_PARKING_PROJECT.heroImage}
               alt="Proposed site layout plan for Sadar Cantt Robotic Car Parking"
               className="h-[260px] w-full object-contain transition-transform duration-700 group-hover:scale-[1.02] sm:h-[360px] lg:h-[436px]"
             />
-            <span className="absolute right-4 bottom-4 inline-flex items-center gap-2 bg-[#0B0F17]/85 px-3.5 py-2 font-mono text-[10px] tracking-[0.14em] text-white uppercase transition-colors group-hover:bg-[#B4834E]">
-              <Expand className="h-3.5 w-3.5" />
-              Inspect Site Plan
-            </span>
-          </button>
-        </div>
+          </div>
+          </div>
+        </CurtainPlate>
 
         {/* Architectural Specification Strip */}
-        <div className="mt-6 grid grid-cols-2 border border-[#E2DFD7] bg-white sm:grid-cols-3 lg:grid-cols-6">
+        <RevealBlock className="mt-6 grid grid-cols-2 border border-[#E2DFD7] bg-white sm:grid-cols-3 lg:grid-cols-6">
           {CANTT_PARKING_PROJECT.keyMetrics.map((metric, idx) => (
             <div
               key={metric.label}
@@ -124,7 +97,7 @@ export default function CanttParkingDetailPage({ onOpenContact }) {
               </p>
             </div>
           ))}
-        </div>
+        </RevealBlock>
       </section>
 
       {/* Concept, Massing & Area Schedule */}
@@ -429,34 +402,6 @@ export default function CanttParkingDetailPage({ onOpenContact }) {
             </strong>
             {CANTT_PARKING_PROJECT.costEstimate.statutorySummary}
           </p>
-
-          {/* Bottom Commission Action */}
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 border border-[#E2DFD7] bg-[#F7F6F2] p-7 md:flex-row md:items-center md:p-10">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
-                Public Infrastructure & Automated Mobility
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.02em] text-[#0B0F17]">
-                Planning a smart parking or mixed-use urban infrastructure facility?
-              </h3>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/work"
-                className="inline-flex items-center gap-2 border border-[#D8D6D1] bg-white px-5 py-3 font-mono text-[11px] tracking-[0.15em] text-[#0B0F17] uppercase transition-colors hover:border-[#0B0F17]"
-              >
-                Explore All Work
-              </Link>
-              <button
-                type="button"
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 bg-[#0B0F17] px-6 py-3 font-mono text-[11px] tracking-[0.15em] text-white uppercase transition-colors hover:bg-[#B4834E]"
-              >
-                Discuss a Project
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 

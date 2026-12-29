@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowLeft,
   ArrowUpRight,
   Compass,
   Expand,
@@ -13,6 +11,8 @@ import {
   SunMedium,
   X,
 } from 'lucide-react';
+import PageHero from '../components/PageHero';
+import { CurtainPlate } from '../components/ArchitecturalMotion';
 import { WAR_MUSEUM_PROJECT } from '../data/warMuseumData';
 
 export default function WarMuseumDetailPage({ onOpenContact }) {
@@ -37,54 +37,36 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
 
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
-      {/* Header & Aerial Hero Render */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-28 pb-12 md:px-10 md:pt-36 md:pb-16">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#E2DFD7] pb-5">
-          <Link
-            to="/#work"
-            className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#5A606D] uppercase transition-colors hover:text-[#0B0F17]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Selected Work
-          </Link>
-          <span className="font-mono text-[10px] tracking-[0.2em] text-[#8E6234] uppercase">
-            {WAR_MUSEUM_PROJECT.code}
-          </span>
-        </div>
+      <PageHero
+        image={WAR_MUSEUM_PROJECT.secondaryBanner}
+        imageAlt="Proposed War Museum ceremonial entrance axis view in Lucknow"
+        projectCredit={WAR_MUSEUM_PROJECT.code}
+        backTo="/work"
+        backLabel="Back to Selected Work"
+        eyebrow="Civic & Cultural Landmark"
+        title={WAR_MUSEUM_PROJECT.title}
+        description={WAR_MUSEUM_PROJECT.subtitle}
+      />
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <h1 className="font-display text-[clamp(2.4rem,5.2vw,4.75rem)] leading-[0.98] font-medium tracking-[-0.04em] text-[#0B0F17]">
-              {WAR_MUSEUM_PROJECT.title}
-            </h1>
-          </div>
-          <div className="lg:col-span-4">
-            <p className="text-[15px] leading-relaxed text-[#5A606D] md:text-base">
-              {WAR_MUSEUM_PROJECT.subtitle}
-            </p>
-          </div>
-        </div>
-
-        <div className="group relative mt-10 overflow-hidden border border-[#E2DFD7] bg-[#0B0F17]">
-          <img
-            src={WAR_MUSEUM_PROJECT.heroImage}
-            alt="Aerial view of Proposed War Museum ring galleries and central courtyard in Lucknow"
-            className="h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.015] sm:h-[420px] lg:h-[560px]"
-          />
-          <button
-            type="button"
+      {/* Full-View Aerial Courtyard & Spec Strip */}
+      <section className="mx-auto max-w-[1380px] px-5 pt-10 pb-12 md:px-10 md:pt-12 md:pb-14">
+        <CurtainPlate>
+          <div
             onClick={() =>
               setLightboxImage({
                 src: WAR_MUSEUM_PROJECT.heroImage,
                 title: 'Proposed War Museum, Lucknow — Aerial View & Skylit Ring Galleries',
               })
             }
-            className="absolute right-5 bottom-5 inline-flex items-center gap-2 border border-white/25 bg-[#0B0F17]/80 px-4 py-2 font-mono text-[10px] tracking-[0.16em] text-white uppercase backdrop-blur-sm transition-colors hover:bg-[#B4834E]"
+            className="group relative overflow-hidden border border-[#E2DFD7] bg-[#0B0F17] cursor-pointer"
           >
-            <Expand className="h-3.5 w-3.5" />
-            View Full Plate
-          </button>
-        </div>
+            <img
+              src={WAR_MUSEUM_PROJECT.heroImage}
+              alt="Aerial view of Proposed War Museum ring galleries and central courtyard in Lucknow"
+              className="h-[300px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.015] sm:h-[420px] lg:h-[560px]"
+            />
+          </div>
+        </CurtainPlate>
 
         {/* Spec Strip */}
         <div className="mt-6 grid grid-cols-2 border border-[#E2DFD7] bg-white sm:grid-cols-3 lg:grid-cols-6">
@@ -463,34 +445,6 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
               </div>
             </motion.div>
           </AnimatePresence>
-
-          {/* Bottom Commission Action */}
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 border border-[#E2DFD7] bg-white p-7 md:flex-row md:items-center md:p-10">
-            <div>
-              <p className="font-mono text-[10px] tracking-[0.18em] text-[#8E6234] uppercase">
-                Cultural Campuses & Civic Memorials
-              </p>
-              <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.02em] text-[#0B0F17]">
-                Envisioning a civic museum, cultural park, or public institution?
-              </h3>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/work"
-                className="inline-flex items-center gap-2 border border-[#D8D6D1] bg-[#F7F6F2] px-5 py-3 font-mono text-[11px] tracking-[0.15em] text-[#0B0F17] uppercase transition-colors hover:border-[#0B0F17]"
-              >
-                Explore All Work
-              </Link>
-              <button
-                type="button"
-                onClick={onOpenContact}
-                className="inline-flex items-center gap-2 bg-[#0B0F17] px-6 py-3 font-mono text-[11px] tracking-[0.15em] text-white uppercase transition-colors hover:bg-[#B4834E]"
-              >
-                Discuss a Project
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 

@@ -1,22 +1,33 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { STUDIO_INFO } from '../data/studioData';
 
+const isLocalBrowser =
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const envAdminUrl = import.meta.env.VITE_ADMIN_URL?.trim();
+const ADMIN_LOGIN_URL =
+  envAdminUrl && (isLocalBrowser || !envAdminUrl.includes('localhost'))
+    ? envAdminUrl
+    : isLocalBrowser
+      ? 'http://localhost:5174/login'
+      : 'https://admin-abhikarm.vercel.app/login';
+
 const QUICK_LINKS = [
-  { label: 'About Us', to: '/studio' },
+  { label: 'Studio', to: '/studio' },
   { label: 'Disciplines', to: '/disciplines' },
   { label: 'Projects', to: '/work' },
-  { label: 'Clients', to: '/#clients' },
+  { label: 'Clients', to: '/clients' },
   { label: 'Journal & Blog', to: '/blogs' },
 ];
 
 const SERVICES_LINKS = [
-  'Architecture Design',
-  'Interior Design',
-  'Vastu & Climate',
-  'Urban Planning',
-  'Landscaping',
+  { label: 'Architecture Design', to: '/disciplines/architecture' },
+  { label: 'Interior Design', to: '/disciplines/interior' },
+  { label: 'Vastu', to: '/disciplines/vastu' },
+  { label: 'Urban Planning', to: '/disciplines/urban-planning' },
+  { label: 'Landscaping', to: '/disciplines/landscaping' },
 ];
 
 function SocialIcon({ label, href, children }) {
@@ -52,29 +63,48 @@ export default function Footer({ onOpenContact }) {
               >
                 {STUDIO_INFO.email}
               </a>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <a
-                  href={`tel:${STUDIO_INFO.phone}`}
-                  className="block font-mono text-sm tracking-wide text-[#2E3440] transition-colors hover:text-[#B4834E]"
+                  href={`tel:${STUDIO_INFO.phone.replace(/\s+/g, '')}`}
+                  className="inline-block font-mono text-sm tracking-wide text-[#2E3440] transition-colors hover:text-[#B4834E] hover:underline"
                 >
                   {STUDIO_INFO.phone}
                 </a>
-                {/* Address text made darker */}
-                <p className="text-xs leading-relaxed text-[#5A606D]">
+                {/* Clickable Map Redirect */}
+                <a
+                  href={STUDIO_INFO.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-xs leading-relaxed text-[#5A606D] transition-colors hover:text-[#B4834E]"
+                >
                   2/75-A, Vibhuti Khand,
                   <br />
                   Gomti Nagar, Lucknow - 226016
-                </p>
+                </a>
               </div>
             </div>
             
-            <button
-              onClick={onOpenContact}
-              className="mt-12 inline-flex items-center gap-2 font-mono text-xs tracking-[0.1em] uppercase text-[#0B0F17] transition-colors hover:text-[#B4834E] md:mt-24"
-            >
-              <span>Contact Us</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
+            <div className="mt-12 flex flex-wrap items-center gap-4 md:mt-24">
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.1em] uppercase text-[#0B0F17] transition-colors hover:text-[#B4834E] cursor-pointer"
+              >
+                <span>Contact Us</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+
+              <a
+                href={ADMIN_LOGIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-[#D8D6D1] bg-[#F7F6F2] px-3.5 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#0B0F17] transition-colors hover:border-[#8E6234] hover:bg-[#8E6234] hover:text-white"
+              >
+                <Lock className="h-3 w-3" />
+                <span>Admin Login</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
 
           {/* Column 2: Large Logo Center (Fixed Visibility) */}
@@ -125,6 +155,17 @@ export default function Footer({ onOpenContact }) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={ADMIN_LOGIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#2E3440] transition-colors hover:text-[#B4834E]"
+                  >
+                    <span>Admin Panel</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#8E6234]" />
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -136,12 +177,12 @@ export default function Footer({ onOpenContact }) {
               </h3>
               <ul className="space-y-4">
                 {SERVICES_LINKS.map((svc) => (
-                  <li key={svc}>
+                  <li key={svc.to}>
                     <Link
-                      to="/disciplines"
+                      to={svc.to}
                       className="text-sm font-medium text-[#2E3440] transition-colors hover:text-[#B4834E]"
                     >
-                      {svc}
+                      {svc.label}
                     </Link>
                   </li>
                 ))}

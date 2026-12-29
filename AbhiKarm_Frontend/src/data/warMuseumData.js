@@ -1,14 +1,14 @@
-import aerialCourtyardImg from '../assets/war-museum/aerial-courtyard.jpg';
-import entranceAxisImg from '../assets/war-museum/entrance-axis.jpg';
-import proposedSitePlanImg from '../assets/war-museum/proposed-site-plan.jpg';
-import entrancePlazaImg from '../assets/war-museum/entrance-plaza.jpg';
-import hangarDisplayImg from '../assets/war-museum/hangar-display.jpg';
-import doubleHeightLobbyImg from '../assets/war-museum/double-height-lobby.jpg';
-import courtyardNavalImg from '../assets/war-museum/courtyard-naval.jpg';
-import foodCourtImg from '../assets/war-museum/food-court.jpg';
-import galleriesParadeImg from '../assets/war-museum/galleries-parade.jpg';
-import lightSoundShowImg from '../assets/war-museum/light-sound-show.jpg';
-import amphitheatreImg from '../assets/war-museum/amphitheatre.jpg';
+import aerialCourtyardImg from '../assets/war-museum/aerial-courtyard.webp';
+import entranceAxisImg from '../assets/war-museum/entrance-axis.webp';
+import proposedSitePlanImg from '../assets/war-museum/proposed-site-plan.webp';
+import entrancePlazaImg from '../assets/war-museum/entrance-plaza.webp';
+import hangarDisplayImg from '../assets/war-museum/hangar-display.webp';
+import doubleHeightLobbyImg from '../assets/war-museum/double-height-lobby.webp';
+import courtyardNavalImg from '../assets/war-museum/courtyard-naval.webp';
+import foodCourtImg from '../assets/war-museum/food-court.webp';
+import galleriesParadeImg from '../assets/war-museum/galleries-parade.webp';
+import lightSoundShowImg from '../assets/war-museum/light-sound-show.webp';
+import amphitheatreImg from '../assets/war-museum/amphitheatre.webp';
 
 export const WAR_MUSEUM_PROJECT = {
   slug: 'war-museum-lucknow',

@@ -18,6 +18,7 @@
 @layer base {
   html {
     scroll-behavior: auto;
+    overflow-x: clip;
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);

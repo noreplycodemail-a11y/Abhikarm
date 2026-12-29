@@ -1,27 +1,35 @@
 # Dependencies
-node_modules/
+**/node_modules/
 
 # Build output
-dist/
-build/
+**/dist/
+**/build/
 
 # Environment files
-.env
-.env.*
-!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# ZIP and archive files
+**/*.zip
+**/*.rar
+**/*.7z
+**/*.tar
+**/*.gz
+**/*.tgz
 
 # Logs
-*.log
+**/*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
 # Framework/cache/tooling
-.vite/
-.cache/
-coverage/
-*.tsbuildinfo
+**/.vite/
+**/.cache/
+**/coverage/
+**/*.tsbuildinfo
 
 # Editors and OS files
 .vscode/

@@ -1,6 +1,7 @@
 import Hero from '../components/Hero';
 import StudioStatement from '../components/StudioStatement';
 import DisciplinesIndex from '../components/DisciplinesIndex';
+import FoundersSection from '../components/FoundersSection';
 import ProjectsShowcase from '../components/ProjectsShowcase';
 import OurProcessSection from '../components/OurProcessSection';
 import ClientsSlider from '../components/ClientsSlider';
@@ -18,15 +19,18 @@ function HomePage({ ready, onOpenContact, onSelectProject, onToggleBlogModal }) 
         <DisciplinesIndex />
       </StickyCurtain>
       <StickyCurtain zIndex={4}>
-        <ProjectsShowcase onSelectProject={onSelectProject} />
+        <FoundersSection />
       </StickyCurtain>
       <StickyCurtain zIndex={5}>
-        <OurProcessSection />
+        <ProjectsShowcase onSelectProject={onSelectProject} />
       </StickyCurtain>
       <StickyCurtain zIndex={6}>
-        <ClientsSlider />
+        <OurProcessSection />
       </StickyCurtain>
       <StickyCurtain zIndex={7}>
+        <ClientsSlider />
+      </StickyCurtain>
+      <StickyCurtain zIndex={8}>
         <BlogSection onModalToggle={onToggleBlogModal} />
       </StickyCurtain>
     </main>

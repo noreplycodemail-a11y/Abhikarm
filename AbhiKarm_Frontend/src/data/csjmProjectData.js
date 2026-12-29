@@ -1,20 +1,20 @@
-import facadeOpt1Main from '../assets/csjm/facade-opt1-main.jpg';
-import facadeOpt1Alt from '../assets/csjm/facade-opt1-alt.jpg';
-import facadeOpt2Main from '../assets/csjm/facade-opt2-main.jpg';
-import facadeOpt2Alt from '../assets/csjm/facade-opt2-alt.jpg';
-import facadeOpt3Front from '../assets/csjm/facade-opt3-front.jpg';
-import facadeOpt3Rear from '../assets/csjm/facade-opt3-rear.jpg';
-import facadeOpt4Main from '../assets/csjm/facade-opt4-main.jpg';
-import facadeOpt4Plaza from '../assets/csjm/facade-opt4-plaza.jpg';
-import sitePlanImg from '../assets/csjm/site-plan.jpg';
-import siteAerialImg from '../assets/csjm/site-aerial-view.jpg';
-import prop1GroundPlan from '../assets/csjm/prop1-ground-plan.jpg';
-import prop1FirstPlan from '../assets/csjm/prop1-first-plan.jpg';
-import prop1SeatingPlan from '../assets/csjm/prop1-seating-plan.jpg';
-import prop2GroundPlan from '../assets/csjm/prop2-ground-plan.jpg';
-import prop2FirstPlan from '../assets/csjm/prop2-first-plan.jpg';
-import prop4GroundPlan from '../assets/csjm/prop4-ground-plan.jpg';
-import prop4FirstPlan from '../assets/csjm/prop4-first-plan.jpg';
+import facadeOpt1Main from '../assets/csjm/facade-opt1-main.webp';
+import facadeOpt1Alt from '../assets/csjm/facade-opt1-alt.webp';
+import facadeOpt2Main from '../assets/csjm/facade-opt2-main.webp';
+import facadeOpt2Alt from '../assets/csjm/facade-opt2-alt.webp';
+import facadeOpt3Front from '../assets/csjm/facade-opt3-front.webp';
+import facadeOpt3Rear from '../assets/csjm/facade-opt3-rear.webp';
+import facadeOpt4Main from '../assets/csjm/facade-opt4-main.webp';
+import facadeOpt4Plaza from '../assets/csjm/facade-opt4-plaza.webp';
+import sitePlanImg from '../assets/csjm/site-plan.webp';
+import siteAerialImg from '../assets/csjm/site-aerial-view.webp';
+import prop1GroundPlan from '../assets/csjm/prop1-ground-plan.webp';
+import prop1FirstPlan from '../assets/csjm/prop1-first-plan.webp';
+import prop1SeatingPlan from '../assets/csjm/prop1-seating-plan.webp';
+import prop2GroundPlan from '../assets/csjm/prop2-ground-plan.webp';
+import prop2FirstPlan from '../assets/csjm/prop2-first-plan.webp';
+import prop4GroundPlan from '../assets/csjm/prop4-ground-plan.webp';
+import prop4FirstPlan from '../assets/csjm/prop4-first-plan.webp';
 
 export const CSJM_PROJECT = {
   slug: 'csjm-community-centre',

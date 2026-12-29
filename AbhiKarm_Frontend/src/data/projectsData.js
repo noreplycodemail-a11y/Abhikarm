@@ -1,9 +1,9 @@
-import civicComplex from '../assets/portfolio/civic-complex.jpg';
-import corporateHub from '../assets/portfolio/corporate-hub.jpg';
-import infraHq from '../assets/portfolio/infra-hq.jpg';
-import courtyardResidences from '../assets/portfolio/courtyard-residences.jpg';
-import executiveSuite from '../assets/portfolio/executive-suite.jpg';
-import trainingBlock from '../assets/portfolio/training-block.jpg';
+import civicComplex from '../assets/portfolio/civic-complex.webp';
+import corporateHub from '../assets/portfolio/corporate-hub.webp';
+import infraHq from '../assets/portfolio/infra-hq.webp';
+import courtyardResidences from '../assets/portfolio/courtyard-residences.webp';
+import executiveSuite from '../assets/portfolio/executive-suite.webp';
+import trainingBlock from '../assets/portfolio/training-block.webp';
 
 export const PROJECT_CATEGORIES = [
   'All',

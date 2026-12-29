@@ -35,7 +35,7 @@ export default function ClientsSlider() {
               <span>Our Valued Clients</span>
             </div>
             <h2 className="font-display text-[clamp(1.9rem,3.8vw,3.1rem)] leading-[1.06] tracking-[-0.02em] text-[#0B0F17]">
-              Trusted by institutions &amp; enterprises
+              Trusted by Institutions &amp; Enterprises
             </h2>
           </div>
 

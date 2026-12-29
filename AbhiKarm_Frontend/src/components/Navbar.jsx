@@ -24,6 +24,7 @@ export default function Navbar({ onOpenContact }) {
   const fixed = sticky || !isHome;
 
   useEffect(() => {
+    setMobileOpen(false);
     let previousY = window.scrollY;
     let isSticky = pathname !== '/';
     setSticky(isSticky);
