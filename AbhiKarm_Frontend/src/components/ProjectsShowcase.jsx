@@ -17,6 +17,7 @@ export default function ProjectsShowcase({ onSelectProject }) {
               Built &amp; ongoing Projects
             </h2>
           </div>
+          
 
           {/* <p className="font-mono text-xs tracking-[0.14em] uppercase text-[#5A606D]">
             10 Practice Sectors
