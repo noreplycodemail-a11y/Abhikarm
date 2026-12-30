@@ -6,7 +6,7 @@ import TrustedClientsVertical from '../components/TrustedClientsVertical';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { STUDIO_INFO } from '../data/studioData';
 import { submitContactInquiry } from '../Api/contactApi';
-import contactHeroImg from '../assets/war-museum/aerial-courtyard.webp';
+import contactHeroImg from '../assets/headers/contact-header.webp';
 
 const INITIAL_FORM = {
   name: '',

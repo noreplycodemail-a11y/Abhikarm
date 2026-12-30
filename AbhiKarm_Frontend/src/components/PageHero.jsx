@@ -7,6 +7,7 @@ const HERO_EASE = [0.22, 1, 0.36, 1];
 export default function PageHero({
   image,
   imageAlt,
+  imagePositionClass = 'object-center',
   projectCredit,
   breadcrumb,
   backTo,
@@ -19,16 +20,16 @@ export default function PageHero({
 }) {
   return (
     <section
-      className="relative isolate mt-16 flex min-h-[45vh] items-end overflow-hidden bg-[#0B0F17] text-white sm:min-h-[45vh] md:h-[45vh] md:min-h-[340px]"
+      className="relative isolate mt-16 flex min-h-[45vh] w-full items-end overflow-hidden bg-[#0B0F17] text-white sm:min-h-[45vh] md:h-[45vh] md:min-h-[340px]"
     >
-      {/* Real Project Architectural Background Sized Cleanly Within 45vh */}
+      {/* Full-Width Wide Panoramic Header Banner */}
       <motion.img
-        initial={{ scale: 1.03 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 0.75, ease: HERO_EASE }}
+        initial={{ opacity: 0.9 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.65, ease: HERO_EASE }}
         src={image}
         alt={imageAlt || title}
-        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+        className={`absolute inset-0 z-0 h-full w-full object-cover ${imagePositionClass}`}
       />
 
       {/* Balanced Contrast Veils (Keep Project Photo Bright & Clear) */}

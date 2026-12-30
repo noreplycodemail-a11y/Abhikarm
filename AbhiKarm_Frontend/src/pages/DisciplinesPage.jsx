@@ -1,6 +1,6 @@
 import PageHero from '../components/PageHero';
 import DisciplinesIndex from '../components/DisciplinesIndex';
-import disciplinesHeroImg from '../assets/residential/dr.Sandeep tiwari/shortlisted pics/double height drawing room 1.webp';
+import disciplinesHeroImg from '../assets/headers/disciplines-header.webp';
 
 function DisciplinesPage() {
   return (

@@ -3,13 +3,9 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Building2,
   ChevronLeft,
   ChevronRight,
   Expand,
-  Layers,
-  MapPin,
-  Sparkles,
   X,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -55,13 +51,7 @@ import {
   URBAN_PLANNING_PROJECTS,
   URBAN_PLANNING_PROJECT_BY_SLUG,
 } from '../data/urbanPlanningProjectsData';
-
-const STAT_ICONS = {
-  location: MapPin,
-  building: Building2,
-  layers: Layers,
-  sparkles: Sparkles,
-};
+import { getProjectCategoryHeader } from '../data/categoryHeaders';
 
 const NON_PHOTO_GROUPS = new Set([
   'CAD Drawings',
@@ -72,11 +62,6 @@ const NON_PHOTO_GROUPS = new Set([
   'Elevations',
   'Estimate',
 ]);
-
-function getGalleryGridClass(count) {
-  if (count % 3 === 0) return 'grid gap-5 md:grid-cols-2 lg:grid-cols-3';
-  return 'grid gap-5 md:grid-cols-2';
-}
 
 export default function HospitalityProjectDetailPage() {
   const { slug } = useParams();
@@ -178,14 +163,14 @@ export default function HospitalityProjectDetailPage() {
     setLightboxIndex(idx >= 0 ? idx : 0);
   };
 
-  const spanFirstInTwoCol =
-    visibleGallery.length > 1 && visibleGallery.length % 3 !== 0 && visibleGallery.length % 2 !== 0;
+  const categoryHeader = getProjectCategoryHeader(project);
 
   return (
-    <main className="bg-[#F7F6F2] text-[#0B0F17]">
+    <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-24">
       <PageHero
-        image={realisticGallery?.[1]?.src || realisticGallery?.[0]?.src || project.image}
-        imageAlt={realisticGallery?.[1]?.title || project.title}
+        image={categoryHeader.image}
+        imagePositionClass={categoryHeader.positionClass}
+        imageAlt={`${project.category} architectural banner`}
         projectCredit={`${project.location} · ${project.area}`}
         backTo="/work"
         backLabel="Back to Projects"
@@ -213,13 +198,14 @@ export default function HospitalityProjectDetailPage() {
           <button
             type="button"
             onClick={openHeroInLightbox}
-            className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer lg:h-full lg:min-h-[460px]"
+            className="group relative block w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer"
           >
-            <SmartImage
+            <img
               src={project.image}
               alt={project.title}
-              positionClass={project.imagePositionClass || 'object-center'}
-              className="transition-transform duration-700 group-hover:scale-[1.02]"
+              className={`block max-h-[780px] w-full object-cover ${
+                project.imagePositionClass || 'object-center'
+              } transition-transform duration-700 group-hover:scale-[1.02]`}
             />
             <span className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0B0F17]/80 px-3.5 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase opacity-90 transition-colors group-hover:bg-[#B4834E]">
               <Expand className="h-3 w-3" />
@@ -254,8 +240,8 @@ export default function HospitalityProjectDetailPage() {
       </section>
 
       {/* Compact Project Statement */}
-      <section className="mx-auto max-w-[1380px] px-5 py-10 md:px-10 md:py-12">
-        <RevealBlock>
+      <section className="mx-auto max-w-[1380px] px-5 pt-10 md:px-10 md:pt-12">
+        <RevealBlock className="border-b border-[#E2DFD7] pb-8 md:pb-10">
           <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
             {project.clientLabel}
           </p>
@@ -265,40 +251,20 @@ export default function HospitalityProjectDetailPage() {
         </RevealBlock>
       </section>
 
-      {/* Metrics Strip */}
-      <section className="border-y border-[#E2DFD7] bg-white">
-        <div className="mx-auto grid max-w-[1380px] grid-cols-1 divide-y divide-[#E2DFD7] px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x md:px-10">
-          {project.stats.map((stat, idx) => {
-            const Icon = STAT_ICONS[stat.icon] || Building2;
-            return (
-              <div
-                key={stat.label}
-                className={`flex items-center gap-4 py-6 sm:px-6 lg:py-7 lg:px-7 lg:first:pl-0 lg:last:pr-0 ${
-                  idx < 2 ? 'sm:border-b sm:border-[#E2DFD7] lg:border-b-0' : ''
-                } ${idx % 2 === 0 ? 'sm:border-r sm:border-[#E2DFD7] lg:border-r-0 sm:pl-0' : 'sm:pr-0'}`}
-              >
-                <Icon className="h-5 w-5 shrink-0 text-[#8E6234]" />
-                <div>
-                  <p className="font-display text-xl md:text-2xl">{stat.value}</p>
-                  <p className="mt-1 font-mono text-[9px] tracking-[0.12em] text-[#5A606D] uppercase">
-                    {stat.label}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Project Gallery */}
-      <section className="mx-auto max-w-[1380px] px-5 py-12 md:px-10 md:py-16">
+      <section className="mx-auto max-w-[1380px] px-5 pt-8 pb-12 md:px-10 md:pt-10 md:pb-16">
         <div className="mb-8 flex flex-col justify-between gap-6 border-b border-[#E2DFD7] pb-6 lg:flex-row lg:items-end">
           <div>
             <p className="mb-2 font-mono text-[11px] tracking-[0.16em] text-[#8E6234] uppercase">
               Project Gallery ({realisticGallery.length}{' '}
               {realisticGallery.length === 1 ? 'View' : 'Views'})
             </p>
-            <h2 className="font-display text-3xl md:text-4xl">{project.galleryHeading}</h2>
+            <h2 className="font-display text-3xl md:text-4xl">
+              {realisticGallery.length < project.gallery.length &&
+              /cad|plan|cost/i.test(project.galleryHeading)
+                ? 'Architectural Views'
+                : project.galleryHeading}
+            </h2>
           </div>
 
           {groups.length > 0 && (
@@ -351,94 +317,59 @@ export default function HospitalityProjectDetailPage() {
         )}
 
         {visibleGallery.length === 1 ? (
-          <figure className="group grid overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white lg:grid-cols-[1.45fr_0.55fr]">
+          <CurtainPlate
+            delay={0.05}
+            className="group relative mx-auto max-w-5xl overflow-hidden bg-[#D8D6D1]"
+          >
             <button
               type="button"
               onClick={() => setLightboxIndex(0)}
-              className="relative block aspect-[16/10] w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer lg:max-h-[560px]"
+              data-cursor="ZOOM"
+              aria-label={`Open full preview: ${visibleGallery[0].title}`}
+              className="relative block w-full cursor-pointer text-left focus:outline-none"
             >
-              <SmartImage
+              <img
                 src={visibleGallery[0].src}
                 alt={visibleGallery[0].title}
                 loading="lazy"
                 decoding="async"
-                className="transition-transform duration-700 group-hover:scale-[1.02]"
+                className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
               />
-              {visibleGallery[0].group && (
-                <span className="absolute top-4 left-4 z-10 rounded-full bg-[#0B0F17]/80 px-3.5 py-1 font-mono text-[9px] tracking-[0.14em] text-[#E6C59C] uppercase backdrop-blur-sm">
-                  {visibleGallery[0].group}
-                </span>
-              )}
-              <span className="absolute right-4 bottom-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0B0F17]/80 px-3.5 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase transition-colors group-hover:bg-[#B4834E]">
-                <Expand className="h-3 w-3" />
-                Enlarge Plate
-              </span>
+              <div className="pointer-events-none absolute inset-0 z-10 bg-[#070A10]/12 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </button>
-            <figcaption className="flex flex-col justify-between border-t border-[#E2DFD7] p-6 md:p-8 lg:border-t-0 lg:border-l">
-              <div>
-                <span className="font-mono text-[10px] tracking-[0.16em] text-[#8E6234] uppercase">
-                  Plate 01
-                </span>
-                <h3 className="mt-3 font-display text-2xl leading-tight md:text-3xl">
-                  {visibleGallery[0].title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(0)}
-                className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-[#D8D6D1] px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-[#0B0F17] uppercase transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] hover:text-white cursor-pointer"
-              >
-                <Expand className="h-3.5 w-3.5" />
-                Inspect Full View
-              </button>
-            </figcaption>
-          </figure>
+          </CurtainPlate>
         ) : (
-          <div className={getGalleryGridClass(visibleGallery.length)}>
-            {visibleGallery.map((item, idx) => {
-              const isSpanFull = spanFirstInTwoCol && idx === 0;
-              return (
-                <figure
-                  key={`${item.title}-${idx}`}
-                  className={`group overflow-hidden rounded-xl border border-[#E2DFD7] bg-white ${
-                    isSpanFull ? 'md:col-span-2' : ''
-                  }`}
+          <div
+            className={
+              visibleGallery.length === 2
+                ? 'grid grid-cols-1 items-start gap-4 sm:grid-cols-2'
+                : 'columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3'
+            }
+          >
+            {visibleGallery.map((item, idx) => (
+              <CurtainPlate
+                key={`${item.title}-${idx}`}
+                delay={(idx % 3) * 0.05}
+                className="group relative break-inside-avoid overflow-hidden bg-[#D8D6D1]"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  data-cursor="ZOOM"
+                  aria-label={`Open full preview: ${item.title}`}
+                  className="relative block w-full cursor-pointer text-left focus:outline-none"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(idx)}
-                    className={`relative block w-full overflow-hidden bg-[#E4E1D9] text-left cursor-pointer ${
-                      isSpanFull ? 'aspect-[16/9] max-h-[520px]' : 'aspect-[16/10]'
-                    }`}
-                  >
-                    <SmartImage
-                      src={item.src}
-                      alt={item.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                    {item.group && (
-                      <span className="absolute top-3 left-3 z-10 rounded-full bg-[#0B0F17]/80 px-3 py-1 font-mono text-[9px] tracking-[0.14em] text-[#E6C59C] uppercase backdrop-blur-sm">
-                        {item.group}
-                      </span>
-                    )}
-                    <span className="absolute right-3 bottom-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0B0F17]/80 px-3 py-1.5 font-mono text-[9px] tracking-[0.14em] text-white uppercase opacity-90 transition-colors group-hover:bg-[#B4834E]">
-                      <Expand className="h-3 w-3" />
-                      Zoom
-                    </span>
-                  </button>
-                  <figcaption className="p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="truncate font-display text-lg md:text-xl">{item.title}</h3>
-                      <span className="shrink-0 font-mono text-[10px] text-[#8E6234]">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                    </div>
-                  </figcaption>
-                </figure>
-              );
-            })}
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 z-10 bg-[#070A10]/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                </button>
+              </CurtainPlate>
+            ))}
           </div>
         )}
       </section>
@@ -499,10 +430,7 @@ export default function HospitalityProjectDetailPage() {
                 />
               </div>
               <div className="p-5">
-                <p className="font-mono text-[10px] tracking-[0.14em] text-[#8E6234] uppercase">
-                  {item.location}
-                </p>
-                <h3 className="mt-1.5 font-display text-xl text-[#0B0F17] transition-colors group-hover:text-[#8E6234]">
+                <h3 className="font-display text-xl text-[#0B0F17] transition-colors group-hover:text-[#8E6234]">
                   {item.title}
                 </h3>
               </div>
@@ -529,64 +457,47 @@ export default function HospitalityProjectDetailPage() {
               onClick={(e) => e.stopPropagation()}
               className="relative max-h-[92vh] w-full max-w-6xl border border-white/15 bg-[#0B0F17] p-3 md:p-5"
             >
-              <div className="mb-3 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-                <div>
-                  <p className="font-mono text-[11px] tracking-[0.14em] text-white/90 uppercase">
-                    {activeLightboxItem.title}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[10px] text-[#E6C59C]">
-                    {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
-                    {String(visibleGallery.length).padStart(2, '0')}
-                    {activeLightboxItem.group ? ` · ${activeLightboxItem.group}` : ''}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  {visibleGallery.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setLightboxIndex(
-                            (lightboxIndex - 1 + visibleGallery.length) % visibleGallery.length
-                          )
-                        }
-                        className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-colors hover:bg-[#B4834E] cursor-pointer"
-                        aria-label="Previous image"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setLightboxIndex((lightboxIndex + 1) % visibleGallery.length)}
-                        className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-colors hover:bg-[#B4834E] cursor-pointer"
-                        aria-label="Next image"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(null)}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-colors hover:bg-[#B4834E] cursor-pointer"
-                    aria-label="Close image preview"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
+              <div className="mb-3 flex items-center justify-end gap-2">
+                {visibleGallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxIndex(
+                          (lightboxIndex - 1 + visibleGallery.length) % visibleGallery.length
+                        )
+                      }
+                      className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-colors hover:bg-[#B4834E] cursor-pointer"
+                      aria-label="Previous image"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex((lightboxIndex + 1) % visibleGallery.length)}
+                      className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-colors hover:bg-[#B4834E] cursor-pointer"
+                      aria-label="Next image"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(null)}
+                  className="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white transition-colors hover:bg-[#B4834E] cursor-pointer"
+                  aria-label="Close image preview"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <div className="flex max-h-[74vh] items-center justify-center overflow-auto bg-[#070A10]">
+              <div className="flex max-h-[78vh] items-center justify-center overflow-auto bg-[#070A10]">
                 <img
                   src={activeLightboxItem.src}
-                  alt={activeLightboxItem.title}
-                  className="max-h-[72vh] w-auto object-contain"
+                  alt={activeLightboxItem.title || project.title}
+                  className="max-h-[76vh] w-auto object-contain"
                 />
               </div>
-              {activeLightboxItem.caption && (
-                <p className="mt-3 text-center text-xs text-white/75 md:text-sm">
-                  {activeLightboxItem.caption}
-                </p>
-              )}
             </div>
           </motion.div>
         )}

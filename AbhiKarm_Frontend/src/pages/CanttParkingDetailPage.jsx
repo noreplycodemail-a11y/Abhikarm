@@ -7,14 +7,16 @@ import {
 import PageHero from '../components/PageHero';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { CANTT_PARKING_PROJECT } from '../data/canttParkingData';
+import { CATEGORY_HEADER_BANNERS } from '../data/categoryHeaders';
 
 export default function CanttParkingDetailPage() {
 
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
       <PageHero
-        image={CANTT_PARKING_PROJECT.heroImage}
-        imageAlt="Proposed site layout plan for Sadar Cantt Robotic Car Parking"
+        image={CATEGORY_HEADER_BANNERS['Government Projects'].image}
+        imagePositionClass={CATEGORY_HEADER_BANNERS['Government Projects'].positionClass}
+        imageAlt="Government and civic architectural banner"
         projectCredit={CANTT_PARKING_PROJECT.code}
         backTo="/work"
         backLabel="Back to Selected Work"

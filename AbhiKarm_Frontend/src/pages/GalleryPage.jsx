@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero';
 import SmartImage from '../components/SmartImage';
 import { CurtainPlate, RevealBlock } from '../components/ArchitecturalMotion';
 import { GALLERY_PAGE_ITEMS } from '../data/studioData';
-import galleryHeroImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
+import galleryHeroImg from '../assets/headers/gallery-header.webp';
 
 function getGallerySpanClass(idx) {
   const cycleIdx = idx % 8;
@@ -41,6 +41,7 @@ function GalleryPage({ onOpenContact }) {
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
       <PageHero
         image={galleryHeroImg}
+        imagePositionClass="object-top"
         imageAlt="Double-height dome chandelier atrium at Hardoi Residence"
         projectCredit="Hardoi Residence Atrium · Uttar Pradesh"
         breadcrumb="Gallery"
@@ -117,44 +118,33 @@ function GalleryPage({ onOpenContact }) {
                   onClick={(e) => e.stopPropagation()}
                   className="relative max-h-[92vh] w-full max-w-6xl border border-white/15 bg-[#0B0F17] p-3 md:p-5"
                 >
-                  <div className="mb-3 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-                    <div>
-                      <p className="font-mono text-[11px] tracking-[0.14em] text-white/95 uppercase">
-                        {activeItem.caption}
-                      </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-[#E6C59C]">
-                        {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
-                        {String(totalImages).padStart(2, '0')}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setLightboxIndex((lightboxIndex - 1 + totalImages) % totalImages)
-                        }
-                        className="inline-flex h-9 w-9 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] cursor-pointer"
-                        aria-label="Previous image"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setLightboxIndex((lightboxIndex + 1) % totalImages)}
-                        className="inline-flex h-9 w-9 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] cursor-pointer"
-                        aria-label="Next image"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setLightboxIndex(null)}
-                        className="inline-flex h-9 w-9 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] cursor-pointer"
-                        aria-label="Close image preview"
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
-                    </div>
+                  <div className="mb-3 flex items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setLightboxIndex((lightboxIndex - 1 + totalImages) % totalImages)
+                      }
+                      className="inline-flex h-9 w-9 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] cursor-pointer"
+                      aria-label="Previous image"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex((lightboxIndex + 1) % totalImages)}
+                      className="inline-flex h-9 w-9 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] cursor-pointer"
+                      aria-label="Next image"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(null)}
+                      className="inline-flex h-9 w-9 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#B4834E] hover:bg-[#B4834E] cursor-pointer"
+                      aria-label="Close image preview"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
                   </div>
                   <div className="flex max-h-[76vh] items-center justify-center overflow-hidden bg-[#070A10]">
                     <img

@@ -10,6 +10,7 @@ import {
 import PageHero from '../components/PageHero';
 import { CurtainPlate } from '../components/ArchitecturalMotion';
 import { WAR_MUSEUM_PROJECT } from '../data/warMuseumData';
+import { CATEGORY_HEADER_BANNERS } from '../data/categoryHeaders';
 
 export default function WarMuseumDetailPage({ onOpenContact }) {
   const [activeSpaceId, setActiveSpaceId] = useState(WAR_MUSEUM_PROJECT.architecturalSpaces[0].id);
@@ -34,8 +35,9 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
       <PageHero
-        image={WAR_MUSEUM_PROJECT.secondaryBanner}
-        imageAlt="Proposed War Museum ceremonial entrance axis view in Lucknow"
+        image={CATEGORY_HEADER_BANNERS['Government Projects'].image}
+        imagePositionClass={CATEGORY_HEADER_BANNERS['Government Projects'].positionClass}
+        imageAlt="Government and civic architectural banner"
         projectCredit={WAR_MUSEUM_PROJECT.code}
         backTo="/work"
         backLabel="Back to Selected Work"
@@ -354,10 +356,7 @@ export default function WarMuseumDetailPage({ onOpenContact }) {
               onClick={(e) => e.stopPropagation()}
               className="relative max-h-[92vh] w-full max-w-6xl border border-white/15 bg-[#0B0F17] p-3 md:p-5"
             >
-              <div className="mb-3 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-white/85 uppercase">
-                  {lightboxImage.title}
-                </p>
+              <div className="mb-3 flex items-center justify-end">
                 <button
                   type="button"
                   onClick={() => setLightboxImage(null)}

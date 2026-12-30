@@ -5,7 +5,7 @@ import { STUDIO_INFO, STUDIO_STATS } from '../data/studioData';
 import { AnimatedNumber } from '../components/StudioStatement';
 import anshuPortrait from '../assets/media/anshu-solo.webp';
 import prashantPortrait from '../assets/media/prashant-solo.webp';
-import pristineTower from '../assets/Commercial/Pristine Tower/COMMERCIAL 3 (1).webp';
+import pristineTower from '../assets/headers/studio-header.webp';
 
 function StudioPage({ onOpenContact }) {
   return (

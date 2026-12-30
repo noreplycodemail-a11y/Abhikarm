@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero';
 import SmartImage from '../components/SmartImage';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { FEATURED_PROJECTS } from '../data/studioData';
-import workHeroImg from '../assets/csjm/facade-opt4-main.webp';
+import workHeroImg from '../assets/headers/work-header.webp';
 
 const PROJECT_CATEGORIES = [
   'All',
@@ -101,7 +101,6 @@ function WorkPage({ onOpenContact, onSelectProject }) {
                 <h2 className="mt-4 font-display text-2xl tracking-[-0.02em] transition-colors group-hover:text-[#8E6234]">
                   {project.title}
                 </h2>
-                <p className="mt-2 text-sm text-[#6A707A]">{project.location}</p>
               </>
             );
 

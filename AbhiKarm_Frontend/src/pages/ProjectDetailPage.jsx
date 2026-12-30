@@ -4,6 +4,7 @@ import { ArrowUpRight, Compass, Expand, Layers, X } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { CurtainPlate } from '../components/ArchitecturalMotion';
 import { CSJM_PROJECT } from '../data/csjmProjectData';
+import { CATEGORY_HEADER_BANNERS } from '../data/categoryHeaders';
 
 export default function ProjectDetailPage({ onOpenContact }) {
   const [activeProposalId, setActiveProposalId] = useState(CSJM_PROJECT.proposals[0].id);
@@ -26,8 +27,9 @@ export default function ProjectDetailPage({ onOpenContact }) {
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
       <PageHero
-        image={CSJM_PROJECT.secondaryBanner}
-        imageAlt="CSJM University Community Centre Facade Concept Study"
+        image={CATEGORY_HEADER_BANNERS.Institutional.image}
+        imagePositionClass={CATEGORY_HEADER_BANNERS.Institutional.positionClass}
+        imageAlt="Institutional campus architecture banner"
         projectCredit={CSJM_PROJECT.code}
         backTo="/work"
         backLabel="Back to Selected Work"
@@ -318,10 +320,7 @@ export default function ProjectDetailPage({ onOpenContact }) {
               onClick={(e) => e.stopPropagation()}
               className="relative max-h-[92vh] w-full max-w-6xl border border-white/15 bg-[#0B0F17] p-3 md:p-5"
             >
-              <div className="mb-3 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-white/85 uppercase">
-                  {lightboxImage.title}
-                </p>
+              <div className="mb-3 flex items-center justify-end">
                 <button
                   type="button"
                   onClick={() => setLightboxImage(null)}

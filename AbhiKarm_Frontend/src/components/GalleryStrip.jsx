@@ -94,11 +94,8 @@ export default function GalleryStrip() {
                   <img
                     src={selected.image}
                     alt={selected.caption}
-                    className="max-h-[78vh] w-full object-contain"
+                    className="max-h-[82vh] w-full object-contain"
                   />
-                  <p className="mt-3 font-mono text-xs tracking-[0.1em] uppercase text-white/75">
-                    {selected.caption}
-                  </p>
                 </motion.div>
               </motion.div>
             )}

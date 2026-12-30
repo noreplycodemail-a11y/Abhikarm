@@ -8,6 +8,7 @@ import interiorMaterialImg from '../assets/residential/dr.Sandeep tiwari/shortli
 import workingDrawingImg from '../assets/pdf-projects/ganga-sinchai-cover.webp';
 import handoverImg from '../assets/residential/HARDOI RESIDENCE/DVJ_9558 - Copy.webp';
 import siteInspectionImg from '../assets/site-inspection.webp';
+import servicesHeaderImg from '../assets/headers/services-header.webp';
 
 const PROCESS_PHASES = [
   {
@@ -88,7 +89,7 @@ function ProcessPage({ onOpenContact }) {
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
       <PageHero
-        image={workingDrawingImg}
+        image={servicesHeaderImg}
         imageAlt="Ganga Sinchai Bhawan architectural elevation by Abhikarm"
         projectCredit="Ganga Sinchai Bhawan · Lucknow"
         breadcrumb="Process"

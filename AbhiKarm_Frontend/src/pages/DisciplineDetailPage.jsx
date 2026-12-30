@@ -13,6 +13,7 @@ import SmartImage from '../components/SmartImage';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { DISCIPLINE_DETAILS } from '../data/disciplinesData';
 import { FEATURED_PROJECTS } from '../data/studioData';
+import { DISCIPLINE_HEADER_BANNERS } from '../data/categoryHeaders';
 
 const DISCIPLINE_PROJECT_FILTERS = {
   architecture: {
@@ -126,8 +127,11 @@ export default function DisciplineDetailPage({ onOpenContact }) {
   }
 
   const otherDisciplines = DISCIPLINE_DETAILS.filter((item) => item.slug !== discipline.slug);
-  const bannerImage = discipline.showcaseProjects?.[1]?.image || discipline.heroImage;
-  const bannerCaption = discipline.showcaseProjects?.[1]?.title || discipline.heroCaption;
+  const headerBanner = DISCIPLINE_HEADER_BANNERS[discipline.slug];
+  const bannerImage =
+    headerBanner?.image || discipline.showcaseProjects?.[1]?.image || discipline.heroImage;
+  const bannerPositionClass = headerBanner?.positionClass || 'object-center';
+  const bannerCaption = `${discipline.title} architectural showcase`;
 
   const currentFilterEntry = filterConfig
     ? filterConfig.filters.find((entry) => entry.label === activeFilter) || filterConfig.filters[0]
@@ -140,6 +144,7 @@ export default function DisciplineDetailPage({ onOpenContact }) {
     <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-28">
       <PageHero
         image={bannerImage}
+        imagePositionClass={bannerPositionClass}
         imageAlt={bannerCaption}
         projectCredit={bannerCaption}
         backTo="/disciplines"

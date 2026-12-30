@@ -7,6 +7,7 @@ import gangaOffice from '../assets/pdf-projects/ganga-sinchai-page-14.webp';
 import gangaConference from '../assets/pdf-projects/ganga-sinchai-page-16.webp';
 import gangaGate from '../assets/pdf-projects/ganga-sinchai-page-21.webp';
 import gangaSolar from '../assets/pdf-projects/ganga-sinchai-page-25.webp';
+import { CATEGORY_HEADER_BANNERS } from '../data/categoryHeaders';
 
 const majorWorks = [
   ['Repair / renovation works', '137.76'],
@@ -39,8 +40,9 @@ export default function GangaSinchaiProjectPage() {
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
       <PageHero
-        image={gangaGate}
-        imageAlt="Ganga Sinchai Bhawan thematic sluice gate inspired entrance"
+        image={CATEGORY_HEADER_BANNERS['Government Projects'].image}
+        imagePositionClass={CATEGORY_HEADER_BANNERS['Government Projects'].positionClass}
+        imageAlt="Government and civic architectural banner"
         projectCredit="Sinchai Nirmal Khand-I · Thelibagh, Lucknow"
         backTo="/work"
         backLabel="Back to Projects"
@@ -137,16 +139,11 @@ export default function GangaSinchaiProjectPage() {
             <p className="mb-3 font-mono text-[11px] tracking-[0.16em] text-[#E6C59C] uppercase">Design Direction</p>
             <h2 className="font-display text-3xl md:text-5xl">Clarity, flow, and civic presence</h2>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
             {[gangaConference, gangaLobby, gangaOffice].map((image, index) => (
-              <figure key={image} className="group overflow-hidden rounded-xl border border-white/10">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={image} alt={['Conference hall proposal', 'Proposed entrance lobby', 'Proposed office interior'][index]} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                </div>
-                <figcaption className="border-t border-white/10 px-5 py-4 font-mono text-[10px] tracking-[0.12em] text-white/70 uppercase">
-                  {['Conference hall', 'Entrance lobby', 'Officer interior'][index]}
-                </figcaption>
-              </figure>
+              <div key={image} className="group overflow-hidden bg-[#111722]">
+                <img src={image} alt={['Conference hall proposal', 'Proposed entrance lobby', 'Proposed office interior'][index]} className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+              </div>
             ))}
           </div>
         </div>

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import PageHero from '../components/PageHero';
 import { RevealBlock } from '../components/ArchitecturalMotion';
 import { CLIENTS_ROW_ONE, CLIENTS_ROW_TWO } from '../data/clientsData';
-import clientsHeroImg from '../assets/pdf-projects/ganga-sinchai-cover.webp';
+import clientsHeroImg from '../assets/headers/services-header.webp';
 
 const CLIENT_GROUPS = [
   {

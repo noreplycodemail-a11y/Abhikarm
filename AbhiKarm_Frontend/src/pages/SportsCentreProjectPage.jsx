@@ -5,6 +5,7 @@ import sportsEntry from '../assets/pdf-projects/sports-cantt-entry.webp';
 import sportsEntrance from '../assets/pdf-projects/sports-cantt-grand-entrance.webp';
 import sportsComplex from '../assets/pdf-projects/sports-cantt-sports-complex.webp';
 import sportsClubhouse from '../assets/pdf-projects/sports-cantt-clubhouse.webp';
+import { CATEGORY_HEADER_BANNERS } from '../data/categoryHeaders';
 
 const facilities = [
   'Cricket ground with 200 m, five-lane running track',
@@ -26,8 +27,9 @@ export default function SportsCentreProjectPage() {
   return (
     <main className="bg-[#F7F6F2] text-[#0B0F17]">
       <PageHero
-        image={sportsClubhouse}
-        imageAlt="Sports Centre Cantt Lucknow clubhouse and landscaped terraces"
+        image={CATEGORY_HEADER_BANNERS['Government Projects'].image}
+        imagePositionClass={CATEGORY_HEADER_BANNERS['Government Projects'].positionClass}
+        imageAlt="Government and civic architectural banner"
         projectCredit="Lucknow Cantonment · 16,324.26 sq.m"
         backTo="/work"
         backLabel="Back to Projects"
@@ -91,12 +93,11 @@ export default function SportsCentreProjectPage() {
           <p className="mb-3 font-mono text-[11px] tracking-[0.16em] text-[#8E6234] uppercase">Four Project Views</p>
           <h2 className="font-display text-3xl md:text-5xl">Architecture and sports planning</h2>
         </div>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
           {photos.map(([image, title]) => (
-            <figure key={title} className="group overflow-hidden rounded-xl border border-[#E2DFD7] bg-white">
-              <div className="aspect-[16/10] overflow-hidden"><img src={image} alt={title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
-              <figcaption className="p-5"><h3 className="truncate font-display text-xl">{title}</h3></figcaption>
-            </figure>
+            <div key={title} className="group overflow-hidden bg-[#D8D6D1]">
+              <img src={image} alt={title} className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+            </div>
           ))}
         </div>
       </section>
