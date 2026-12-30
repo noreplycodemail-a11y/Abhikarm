@@ -14,10 +14,11 @@ function HomePage({ ready, onOpenContact, onSelectProject, onToggleBlogModal }) 
       <div className="relative z-[2] bg-[#F7F6F2] shadow-[0_-18px_40px_rgba(7,10,16,0.14)]">
         <StudioStatement />
         <DisciplinesIndex />
-        <FoundersSection />
+        {/* <FoundersSection /> */}
         {/* <ProjectsShowcase onSelectProject={onSelectProject} />
-        <OurProcessSection />
-        <ClientsSlider /> */}
+        <OurProcessSection />*/}
+        <ClientsSlider /> 
+        {/* <OurProcessSection /> */}
         <BlogSection onModalToggle={onToggleBlogModal} />
       </div>
     </main>

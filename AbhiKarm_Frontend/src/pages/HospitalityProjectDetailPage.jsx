@@ -175,13 +175,16 @@ export default function HospitalityProjectDetailPage() {
   };
 
   const categoryHeader = getProjectCategoryHeader(project);
+  const isOfficersNishatganj = slug === 'officers-residences-nishatganj';
+  const heroImage = isOfficersNishatganj ? project.image : categoryHeader.image;
+  const heroPositionClass = isOfficersNishatganj ? 'object-center' : categoryHeader.positionClass;
 
   return (
     <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-16">
       <PageHero
-        image={categoryHeader.image}
-        imagePositionClass={categoryHeader.positionClass}
-        imageAlt={`${project.category} architectural banner`}
+        image={heroImage}
+        imagePositionClass={heroPositionClass}
+        imageAlt={isOfficersNishatganj ? project.title : `${project.category} architectural banner`}
         projectCredit={`${project.location} · ${project.area}`}
         backTo="/work"
         backLabel="Back to Projects"
@@ -379,28 +382,28 @@ export default function HospitalityProjectDetailPage() {
             className={
               visibleGallery.length === 2
                 ? 'grid grid-cols-1 items-start gap-4 sm:grid-cols-2'
-                : 'columns-1 gap-4 space-y-4 sm:columns-2 lg:columns-3'
+                : 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
             }
           >
             {visibleGallery.map((item, idx) => (
               <CurtainPlate
                 key={`${item.title}-${idx}`}
                 delay={(idx % 3) * 0.05}
-                className="group relative break-inside-avoid overflow-hidden bg-[#D8D6D1]"
+                className="group relative aspect-[4/3] overflow-hidden bg-[#D8D6D1]"
               >
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   data-cursor="ZOOM"
                   aria-label={`Open full preview: ${item.title}`}
-                  className="relative block w-full cursor-pointer text-left focus:outline-none"
+                  className="relative block h-full w-full cursor-pointer text-left focus:outline-none"
                 >
                   <img
                     src={item.src}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
-                    className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                   <div className="pointer-events-none absolute inset-0 z-10 bg-[#070A10]/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </button>

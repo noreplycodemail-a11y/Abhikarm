@@ -97,7 +97,7 @@ export default function StudioStatement() {
               showBg ? 'text-white' : 'text-[#0B0F17]'
             }`}
           >
-            <span className="block">Spaces That Shape the Way We Live.</span>
+            {/* <span className="block">Spaces That Shape the Way We Live.</span> */}
             <span
               className={`mt-2 block transition-colors duration-500 ${
                 showBg ? 'text-[#F0CFA4]' : 'text-[#8E6234]'
@@ -119,11 +119,11 @@ export default function StudioStatement() {
               <br className="hidden lg:block" /> environmental sensitivity, technical precision
               and architectural permanence.
             </span>
-            <span className="mt-2 block">
+            {/* <span className="mt-2 block">
               Our approach goes beyond the physical structure — bringing together people,
               <br className="hidden lg:block" /> purpose and place to create environments that
               inspire, connect and endure.
-            </span>
+            </span> */}
           </h2>
         </motion.div>
 

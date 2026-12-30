@@ -62,6 +62,13 @@ export default function CanttParkingDetailPage() {
           </div>
 
           <div className="border border-[#E2DFD7] bg-[#F7F6F2] p-6 md:p-8">
+            <div className="mb-5 overflow-hidden border border-[#E2DFD7] bg-white">
+              <img
+                src={CANTT_PARKING_PROJECT.heroImage}
+                alt="Proposed multilevel parking site plan"
+                className="h-[220px] w-full object-cover md:h-[320px]"
+              />
+            </div>
             <div className="space-y-4">
               {CANTT_PARKING_PROJECT.areaAndParkingSchedule.map((row) => (
                 <div
