@@ -3,9 +3,13 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  Building2,
   ChevronLeft,
   ChevronRight,
   Expand,
+  Layers,
+  MapPin,
+  Sparkles,
   X,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -52,6 +56,13 @@ import {
   URBAN_PLANNING_PROJECT_BY_SLUG,
 } from '../data/urbanPlanningProjectsData';
 import { getProjectCategoryHeader } from '../data/categoryHeaders';
+
+const STAT_ICONS = {
+  location: MapPin,
+  building: Building2,
+  layers: Layers,
+  sparkles: Sparkles,
+};
 
 const NON_PHOTO_GROUPS = new Set([
   'CAD Drawings',
@@ -166,7 +177,7 @@ export default function HospitalityProjectDetailPage() {
   const categoryHeader = getProjectCategoryHeader(project);
 
   return (
-    <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-24">
+    <main className="bg-[#F7F6F2] pb-20 text-[#0B0F17] md:pb-16">
       <PageHero
         image={categoryHeader.image}
         imagePositionClass={categoryHeader.positionClass}
@@ -240,8 +251,8 @@ export default function HospitalityProjectDetailPage() {
       </section>
 
       {/* Compact Project Statement */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-10 md:px-10 md:pt-12">
-        <RevealBlock className="border-b border-[#E2DFD7] pb-8 md:pb-10">
+      <section className="mx-auto max-w-[1380px] px-5 py-10 md:px-10 md:py-12">
+        <RevealBlock>
           <p className="font-mono text-[11px] tracking-[0.18em] text-[#8E6234] uppercase">
             {project.clientLabel}
           </p>
@@ -251,8 +262,33 @@ export default function HospitalityProjectDetailPage() {
         </RevealBlock>
       </section>
 
+      {/* Metrics Strip */}
+      <section className="border-y border-[#E2DFD7] bg-white">
+        <div className="mx-auto grid max-w-[1380px] grid-cols-1 divide-y divide-[#E2DFD7] px-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x md:px-10">
+          {project.stats.map((stat, idx) => {
+            const Icon = STAT_ICONS[stat.icon] || Building2;
+            return (
+              <div
+                key={stat.label}
+                className={`flex items-center gap-4 py-6 sm:px-6 lg:py-7 lg:px-7 lg:first:pl-0 lg:last:pr-0 ${
+                  idx < 2 ? 'sm:border-b sm:border-[#E2DFD7] lg:border-b-0' : ''
+                } ${idx % 2 === 0 ? 'sm:border-r sm:border-[#E2DFD7] lg:border-r-0 sm:pl-0' : 'sm:pr-0'}`}
+              >
+                <Icon className="h-5 w-5 shrink-0 text-[#8E6234]" />
+                <div>
+                  <p className="font-display text-xl md:text-2xl">{stat.value}</p>
+                  <p className="mt-1 font-mono text-[9px] tracking-[0.12em] text-[#5A606D] uppercase">
+                    {stat.label}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Project Gallery */}
-      <section className="mx-auto max-w-[1380px] px-5 pt-8 pb-12 md:px-10 md:pt-10 md:pb-16">
+      <section className="mx-auto max-w-[1380px] px-5 py-12 md:px-10 md:py-16">
         <div className="mb-8 flex flex-col justify-between gap-6 border-b border-[#E2DFD7] pb-6 lg:flex-row lg:items-end">
           <div>
             <p className="mb-2 font-mono text-[11px] tracking-[0.16em] text-[#8E6234] uppercase">

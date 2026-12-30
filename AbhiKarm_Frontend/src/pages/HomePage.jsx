@@ -6,33 +6,20 @@ import ProjectsShowcase from '../components/ProjectsShowcase';
 import OurProcessSection from '../components/OurProcessSection';
 import ClientsSlider from '../components/ClientsSlider';
 import BlogSection from '../components/BlogSection';
-import StickyCurtain from '../components/StickyCurtain';
 
 function HomePage({ ready, onOpenContact, onSelectProject, onToggleBlogModal }) {
   return (
     <main>
       <Hero ready={ready} onOpenContact={onOpenContact} />
-      <StickyCurtain zIndex={2}>
+      <div className="relative z-[2] bg-[#F7F6F2] shadow-[0_-18px_40px_rgba(7,10,16,0.14)]">
         <StudioStatement />
-      </StickyCurtain>
-      <StickyCurtain zIndex={3}>
         <DisciplinesIndex />
-      </StickyCurtain>
-      <StickyCurtain zIndex={4}>
         <FoundersSection />
-      </StickyCurtain>
-      {/* <StickyCurtain zIndex={5}>
-        <ProjectsShowcase onSelectProject={onSelectProject} />
-      </StickyCurtain>
-      <StickyCurtain zIndex={6}>
+        {/* <ProjectsShowcase onSelectProject={onSelectProject} />
         <OurProcessSection />
-      </StickyCurtain>
-      <StickyCurtain zIndex={7}>
-        <ClientsSlider />
-      </StickyCurtain> */}
-      <StickyCurtain zIndex={8} isLast>
+        <ClientsSlider /> */}
         <BlogSection onModalToggle={onToggleBlogModal} />
-      </StickyCurtain>
+      </div>
     </main>
   );
 }

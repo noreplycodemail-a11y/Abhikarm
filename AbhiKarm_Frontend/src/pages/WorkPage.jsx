@@ -80,28 +80,50 @@ function WorkPage({ onOpenContact, onSelectProject }) {
           </div>
         </div>
 
-        <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, idx) => {
+            const cardNumber = String(idx + 1).padStart(2, '0');
             const cardInner = (
-              <>
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#E4E1D9]">
-                  <SmartImage
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    decoding="async"
-                    positionClass={project.imagePositionClass || 'object-center'}
-                    className="transition-transform duration-700 group-hover:scale-105"
+              <div className="relative flex w-full flex-col pt-4 pl-4 md:pt-5 md:pl-5">
+                {/* Oversized Counting Number in Top-Left Notch */}
+                <span className="pointer-events-none absolute top-0 left-0 z-20 font-display text-[2.6rem] font-semibold leading-[0.82] tracking-[-0.04em] tabular-nums text-[#8E6234] md:text-[3.25rem]">
+                  {cardNumber}
+                </span>
+
+                {/* Notched Outer Architectural Frame */}
+                <div className="relative p-2.5 md:p-3">
+                  {/* Top hairline starting right of the number */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 right-0 left-[3.65rem] h-[1.5px] bg-[#0B0F17]/75 md:left-[4.55rem]"
                   />
-                  <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#070A10]/75 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
-                  <span className="absolute bottom-5 left-5 z-10 font-mono text-[10px] tracking-[0.16em] text-white uppercase">
-                    View project <span aria-hidden="true">↗</span>
-                  </span>
+                  {/* Right hairline */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 right-0 bottom-0 w-[1.5px] bg-[#0B0F17]/75"
+                  />
+                  {/* Bottom hairline */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-0 bottom-0 left-0 h-[1.5px] bg-[#0B0F17]/75"
+                  />
+                  {/* Left hairline starting below the number */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[1.75rem] bottom-0 left-0 w-[1.5px] bg-[#0B0F17]/75 md:top-[2.1rem]"
+                  />
+
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#E4E1D9]">
+                    <SmartImage
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      positionClass={project.imagePositionClass || 'object-center'}
+                    />
+                  </div>
                 </div>
-                <h2 className="mt-4 font-display text-2xl tracking-[-0.02em] transition-colors group-hover:text-[#8E6234]">
-                  {project.title}
-                </h2>
-              </>
+              </div>
             );
 
             return (
